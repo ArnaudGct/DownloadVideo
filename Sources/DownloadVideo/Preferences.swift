@@ -12,7 +12,10 @@ struct PreferencesView: View {
       VStack(alignment: .leading, spacing: 20) {
         Text("Réglages").font(Studio.font(30, .semibold)).accessibilityAddTraits(.isHeader)
         VStack(alignment: .leading, spacing: 18) {
-          SettingsTabs(section: $section).frame(width: 268, height: 24)
+          StudioSegments(title: "Réglages", selection: $section, options: [
+            SegmentOption("Général", "Général", icon: "slider.horizontal.3"),
+            SegmentOption("Moteurs", "Moteurs", icon: "cpu"),
+          ])
           VStack(alignment: .leading, spacing: 16) {
             if section == "Général" {
               StudioSettingsSection("Téléchargements") {
@@ -89,7 +92,7 @@ struct PreferencesView: View {
                 Text("Version installée : " + updates.installed)
                 Button(updates.checking ? "Vérification…" : "Rechercher les mises à jour") {
                   Task { await updates.check(manual: true) }
-                }.disabled(updates.checking)
+                }.buttonStyle(StudioButton(primary: false)).disabled(updates.checking)
               }
               StudioSettingsSection("RemuxFast") {
                 Button("Importer depuis RemuxFast…") {
@@ -138,7 +141,7 @@ struct PreferencesView: View {
                     Button("Mettre à jour les moteurs…") { confirmUpgrade = true }.disabled(
                       !model.canUpgrade)
                   }
-                }
+                }.buttonStyle(StudioButton(primary: false))
               }.alert("Mettre à jour les moteurs ?", isPresented: $confirmUpgrade) {
                 Button("Annuler", role: .cancel) {}
                 Button("Installer") { Task { await model.upgradeEngines() } }
