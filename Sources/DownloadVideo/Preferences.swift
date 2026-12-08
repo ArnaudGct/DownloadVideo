@@ -49,7 +49,7 @@ struct PreferencesView: View {
                 }
                 if let browser = YouTubeBrowser(rawValue: model.preferences.youtubeBrowser ?? "") {
                   Text(
-                    "Connecte-toi une fois dans la fenêtre dédiée de ce navigateur, puis ferme-la. DownloadVideo utilise ta session si la vidéo demande un compte. Les vidéos publiques démarrent sans connexion."
+                    "Les vidéos démarrent sans connexion. Si une vidéo publique demande un compte, DownloadVideo utilise la session choisie ici."
                   )
                   .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                   Button("Ouvrir la session YouTube") {
@@ -59,6 +59,30 @@ struct PreferencesView: View {
                       }
                     }
                   }.buttonStyle(StudioButton(primary: false))
+                  if browser == .chrome {
+                    FieldLabel("Cookies YouTube")
+                    Text(model.preferences.youtubeCookiesFile.map {
+                      URL(fileURLWithPath: $0).lastPathComponent
+                    } ?? "Profil Chrome dédié").foregroundStyle(.secondary)
+                    HStack {
+                      Button("Choisir un fichier…") {
+                        let panel = NSOpenPanel()
+                        panel.title = "Fichier de cookies YouTube au format Netscape"
+                        panel.canChooseDirectories = false
+                        panel.allowsMultipleSelection = false
+                        if panel.runModal() == .OK, let file = panel.url {
+                          model.preferences.youtubeCookiesFile = file.path
+                          model.save()
+                        }
+                      }
+                      if model.preferences.youtubeCookiesFile != nil {
+                        Button("Revenir au profil Chrome") {
+                          model.preferences.youtubeCookiesFile = nil
+                          model.save()
+                        }
+                      }
+                    }.buttonStyle(StudioButton(primary: false))
+                  }
                 }
               }
               StudioSettingsSection("Mises à jour de DownloadVideo") {

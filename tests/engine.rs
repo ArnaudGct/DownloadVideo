@@ -75,7 +75,7 @@ async fn annulation_ffmpeg() {
 
 #[test]
 fn session_restraint_et_resolution() {
-    assert!(account_required(
+    assert!(!account_required(
         "Private video. Sign in if you have been granted access."
     ));
     assert!(account_required("Sign in to confirm your age"));
@@ -103,17 +103,23 @@ fn session_restraint_et_resolution() {
         assert!(youtube_video(url).is_none());
     }
     let mut cmd = ytdlp();
-    let other = "https://www.example.org/video.mp4";
-    assert_eq!(
-        use_session(&mut cmd, other, Some("firefox")).unwrap(),
-        other
-    );
-    assert_eq!(use_session(&mut cmd, canonical, None).unwrap(), canonical);
+    let session = YouTubeSession::default();
+    assert!(session.configure(&mut cmd, canonical).unwrap().is_none());
+    let session = YouTubeSession {
+        browser: Some("invalid".into()),
+        ..session
+    };
+    assert!(session.configure(&mut cmd, canonical).is_err());
     assert!(!cmd
         .as_std()
         .get_args()
-        .any(|a| a == "--cookies-from-browser"));
-    assert!(use_session(&mut cmd, canonical, Some("invalid")).is_err());
+        .any(|a| a == "--cookies-from-browser" || a == "--cookies"));
+    assert!(!account_required(
+        "Join this channel to get access to members-only content."
+    ));
+    assert!(!account_required(
+        "This video is private. Sign in to confirm your age."
+    ));
     let info = json!({"streams":[{"codec_type":"video","width":3840,"height":2160}]});
     assert_eq!(video_filter(&info, "best"), None);
     assert_eq!(video_filter(&info, "2160"), None);
@@ -144,4 +150,66 @@ fn validate_reported_path() {
     }
     fs::write(&real, b"").unwrap();
     assert!(verified_input(&stage, Some(real)).is_err());
+}
+#[test]
+fn fichier_chrome_limite_a_youtube_et_isole_par_tache() {
+    use std::os::unix::fs::PermissionsExt;
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("export.txt");
+    let row = "#HttpOnly_.youtube.com\tTRUE\t/\tTRUE\t0\tfixture\tvalue";
+    let header = "# Netscape HTTP Cookie File";
+    let sample =
+        format!("{header}\r\n{row}\r\n.youtube.com.invalid\tTRUE\t/\tTRUE\t0\tother\tvalue\r\n");
+    fs::write(&path, &sample).unwrap();
+    let session = YouTubeSession {
+        browser: Some("chrome".into()),
+        youtube_cookies_file: Some(path.clone()),
+    };
+    let url = "https://www.youtube.com/watch?v=abcdefghijk";
+    let mut cmd = ytdlp();
+    let first = session.configure(&mut cmd, url).unwrap().unwrap();
+    let second = session.configure(&mut ytdlp(), url).unwrap().unwrap();
+    assert_ne!(first.path(), second.path());
+    assert_eq!(
+        fs::read_to_string(first.path()).unwrap(),
+        format!("{header}\n{row}\n")
+    );
+    assert_eq!(
+        first.as_file().metadata().unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert!(cmd.as_std().get_args().any(|a| a == "--cookies"));
+    assert!(!cmd
+        .as_std()
+        .get_args()
+        .any(|a| a == "--cookies-from-browser"));
+    let first_path = first.path().to_owned();
+    drop(first);
+    assert!(!first_path.exists());
+    assert_eq!(fs::read_to_string(&path).unwrap(), sample);
+    assert!(session
+        .configure(&mut ytdlp(), "https://example.org/")
+        .is_err());
+    let failure = Failure {
+        needs_account: true,
+        ..fail("Analyse", "essai")
+    };
+    assert_eq!(
+        session
+            .retry_url("https://youtu.be/abcdefghijk", &failure)
+            .as_deref(),
+        Some(url)
+    );
+    assert!(session
+        .retry_url("https://example.org/", &failure)
+        .is_none());
+    assert!(session.retry_url(url, &fail("Analyse", "quota")).is_none());
+    for bad in [
+        "pas un fichier de cookies",
+        "# HTTP Cookie File\n.youtube.com\tTRUE",
+        "# HTTP Cookie File\n# vide",
+    ] {
+        fs::write(&path, bad).unwrap();
+        assert!(youtube_cookie_file(&path).is_err());
+    }
 }

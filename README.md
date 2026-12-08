@@ -26,7 +26,9 @@ brew install yt-dlp ffmpeg deno
 
 ## Session YouTube
 
-Dans **Réglages → Général → Session YouTube**, choisis un navigateur installé et clique sur **Ouvrir la session YouTube**. Connecte-toi au compte qui a accès à la vidéo, puis ferme cette fenêtre. L’app réserve un profil distinct à cet usage. Le choix **Sans connexion** utilise l’accès public. Si YouTube indique qu’un compte autorisé est nécessaire pour le lien vidéo, le moteur transmet le nom du navigateur et le chemin de ce profil à yt-dlp. Si yt-dlp signale un problème de compatibilité avec les cookies de Chrome ou Brave, une session Firefox dédiée peut être utilisée. Une vérification humaine ou une limitation du site interrompt la tâche et affiche son motif. [Documentation de yt-dlp](https://github.com/yt-dlp/yt-dlp#filesystem-options)
+Dans **Réglages → Général → Session YouTube**, sélectionne ton navigateur et clique sur **Ouvrir la session YouTube** pour te connecter dans le profil dédié. Le téléchargement commence en accès public. Si YouTube demande un compte pour une vidéo publique, par exemple pour confirmer l’âge, DownloadVideo réessaie avec la session choisie. Une vidéo identifiée comme privée ou réservée aux membres, une vérification humaine ou une limitation du site interrompt la tâche.
+
+Si yt-dlp ne peut pas lire le profil Chrome sur ton Mac et que tu disposes déjà d’un fichier de cookies au format Netscape, sélectionne **Google Chrome → Choisir un fichier…**. Le moteur utilise les entrées YouTube de ce fichier lors du prochain téléchargement qui demande une connexion. Le fichier reste à son emplacement. **Revenir au profil Chrome** retire sa sélection. [Documentation de yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp)
 
 ## Mises à jour
 

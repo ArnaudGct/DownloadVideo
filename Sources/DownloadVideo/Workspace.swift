@@ -201,8 +201,8 @@ final class Workspace: ObservableObject {
         Media.self,
         [
           "action": "download", "id": id, "url": entry.url, "directory": entry.directory,
-          "options": options, "key": clipKey, "browser": preferences.youtubeBrowser ?? "",
-        ], id: id
+          "options": options, "key": clipKey,
+        ].merging(preferences.youtubeSession) { _, value in value }, id: id
       ) { [weak self] event in
         guard let self, let i = self.index(id), self.operations[i].state == "running" else {
           return

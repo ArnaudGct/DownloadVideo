@@ -33,6 +33,14 @@ struct Preferences: Codable {
   var options = Options()
   var keep = true
   var youtubeBrowser: String?
+  var youtubeCookiesFile: String?
+  var youtubeSession: [String: String] {
+    var session = ["browser": youtubeBrowser ?? ""]
+    if youtubeBrowser == "chrome", let youtubeCookiesFile {
+      session["youtubeCookiesFile"] = youtubeCookiesFile
+    }
+    return session
+  }
 }
 struct DraftRow: Codable {
   var selected = true

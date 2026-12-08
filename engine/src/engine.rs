@@ -61,6 +61,19 @@ pub(crate) fn stopped(stage: &str) -> Failure {
         ..fail(stage, "Arrêt demandé.")
     }
 }
+fn non_public(message: &str) -> bool {
+    [
+        "private video",
+        "video is private",
+        "members-only",
+        "members only",
+        "join this channel",
+        "requires payment",
+        "premium-only",
+    ]
+    .iter()
+    .any(|needle| message.contains(needle))
+}
 fn account_required(stderr: &str) -> bool {
     let lower = stderr.to_lowercase();
     let blocked = [
@@ -71,12 +84,9 @@ fn account_required(stderr: &str) -> bool {
         "too many requests",
         "rate limit",
     ];
-    !blocked.iter().any(|needle| lower.contains(needle))
+    !non_public(&lower)
+        && !blocked.iter().any(|needle| lower.contains(needle))
         && [
-            "private video",
-            "members-only",
-            "members only",
-            "join this channel",
             "confirm your age",
             "age-restricted",
             "only available to registered users",
@@ -91,12 +101,16 @@ fn classify(s: &str) -> &'static str {
         || s.contains("confirm you're human")
     {
         "YouTube demande une vérification humaine. Ouvre la vidéo dans ton navigateur et réessaie plus tard."
+    } else if non_public(&s) {
+        "Cette vidéo est privée ou réservée aux abonnés payants. Choisis une vidéo publique."
+    } else if account_required(&s) {
+        "YouTube demande un compte autorisé pour cette vidéo publique. Vérifie la session YouTube dans Réglages."
     } else if s.contains("videotoolbox") || s.contains("unknown encoder 'h264_videotoolbox'") {
         "Encodeur matériel H.264 indisponible."
     } else if s.contains("startswith first arg must be bytes")
         || s.contains("string pattern on a bytes-like object")
     {
-        "Cette version de yt-dlp ne peut pas utiliser la session de ce navigateur. Vérifie les mises à jour des moteurs ou choisis Firefox dans Réglages."
+        "yt-dlp ne peut pas lire la session de ce navigateur sur ce Mac. Dans Réglages → Session YouTube, choisis Firefox ou un fichier de cookies YouTube pour Chrome."
     } else if (s.contains("cookie")
         && ["permission", "decrypt", "copy", "database", "keychain"]
             .iter()
@@ -226,36 +240,134 @@ fn youtube_video(url: &str) -> Option<String> {
     .then(|| format!("https://www.youtube.com/watch?v={id}"))
 }
 
-fn use_session(cmd: &mut Command, url: &str, browser: Option<&str>) -> Result<String, Failure> {
-    let Some(browser) = browser.filter(|b| !b.is_empty()) else {
-        return Ok(url.into());
-    };
-    let Some(video) = youtube_video(url) else {
-        return Ok(url.into());
-    };
-    if !matches!(
-        browser,
-        "firefox" | "chrome" | "brave" | "edge" | "chromium" | "vivaldi"
-    ) {
-        return Err(fail("Session YouTube", "Navigateur non pris en charge."));
-    }
-    let root = std::env::var_os("DOWNLOADVIDEO_YOUTUBE_SESSIONS")
-        .map(PathBuf::from)
-        .ok_or_else(|| fail("Session YouTube", "Dossier de session indisponible."))?;
-    let mut profile = root.join(browser);
-    if browser != "firefox" {
-        profile.push("Default");
-    }
-    if !profile.is_dir() {
-        return Err(fail(
-            "Session YouTube",
-            "Ouvre d’abord la session YouTube du navigateur dans Réglages.",
-        ));
-    }
-    cmd.args(["--use-extractors", "youtube", "--cookies-from-browser"])
-        .arg(format!("{browser}:{}", profile.display()));
-    Ok(video)
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct YouTubeSession {
+    browser: Option<String>,
+    youtube_cookies_file: Option<PathBuf>,
 }
+
+impl YouTubeSession {
+    fn retry_url(&self, url: &str, failure: &Failure) -> Option<String> {
+        if failure.needs_account && self.browser.as_deref().is_some_and(|s| !s.is_empty()) {
+            youtube_video(url)
+        } else {
+            None
+        }
+    }
+
+    fn configure(
+        &self,
+        cmd: &mut Command,
+        canonical: &str,
+    ) -> Result<Option<tempfile::NamedTempFile>, Failure> {
+        let Some(browser) = self.browser.as_deref().filter(|v| !v.is_empty()) else {
+            return Ok(None);
+        };
+        if youtube_video(canonical).as_deref() != Some(canonical) {
+            return Err(fail("Session YouTube", "Lien YouTube non reconnu."));
+        }
+        if !matches!(
+            browser,
+            "firefox" | "chrome" | "brave" | "edge" | "chromium" | "vivaldi"
+        ) {
+            return Err(fail("Session YouTube", "Navigateur non pris en charge."));
+        }
+        if browser == "chrome" {
+            if let Some(path) = &self.youtube_cookies_file {
+                let cookies = youtube_cookie_file(path)?;
+                cmd.args(["--use-extractors", "youtube", "--cookies"])
+                    .arg(cookies.path());
+                return Ok(Some(cookies));
+            }
+        }
+        let root = std::env::var_os("DOWNLOADVIDEO_YOUTUBE_SESSIONS")
+            .map(PathBuf::from)
+            .ok_or_else(|| fail("Session YouTube", "Dossier de session indisponible."))?;
+        let mut profile = root.join(browser);
+        if browser != "firefox" {
+            profile.push("Default");
+        }
+        if !profile.is_dir() {
+            return Err(fail(
+                "Session YouTube",
+                "Ouvre d’abord la session YouTube du navigateur dans Réglages.",
+            ));
+        }
+        cmd.args(["--use-extractors", "youtube", "--cookies-from-browser"])
+            .arg(format!("{browser}:{}", profile.display()));
+        Ok(None)
+    }
+}
+
+// yt-dlp writes its jar on exit. Give each job a private, disposable copy of
+// the YouTube entries, leaving the user-selected Netscape file intact.
+fn youtube_cookie_file(path: &Path) -> Result<tempfile::NamedTempFile, Failure> {
+    use std::io::{Read, Write};
+    const LIMIT: u64 = 4 * 1024 * 1024;
+    let invalid = || {
+        fail(
+            "Session YouTube",
+            "Choisis un fichier de cookies YouTube valide au format Netscape dans Réglages.",
+        )
+    };
+    use std::os::unix::fs::OpenOptionsExt;
+    let input = fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NONBLOCK)
+        .open(path)
+        .map_err(|_| invalid())?;
+    if !input
+        .metadata()
+        .is_ok_and(|m| m.is_file() && m.len() <= LIMIT)
+    {
+        return Err(invalid());
+    }
+    let mut buffer = String::new();
+    input
+        .take(LIMIT + 1)
+        .read_to_string(&mut buffer)
+        .map_err(|_| invalid())?;
+    if buffer.len() as u64 > LIMIT {
+        return Err(invalid());
+    }
+    let mut rows = buffer.lines();
+    if !matches!(
+        rows.next(),
+        Some("# Netscape HTTP Cookie File" | "# HTTP Cookie File")
+    ) {
+        return Err(invalid());
+    }
+    let mut jar = tempfile::NamedTempFile::new().map_err(file_error)?;
+    writeln!(jar, "# Netscape HTTP Cookie File").map_err(file_error)?;
+    let mut used = false;
+    for original in rows {
+        let row = original.strip_prefix("#HttpOnly_").unwrap_or(original);
+        if row.starts_with('#') || row.is_empty() {
+            continue;
+        }
+        let fields: Vec<_> = row.split('\t').collect();
+        let domain = fields[0].trim_start_matches('.').to_ascii_lowercase();
+        if domain != "youtube.com" && !domain.ends_with(".youtube.com") {
+            continue;
+        }
+        if fields.len() != 7
+            || !matches!(fields[1], "TRUE" | "FALSE")
+            || !matches!(fields[3], "TRUE" | "FALSE")
+            || fields[5].is_empty()
+            || (!fields[4].is_empty() && fields[4].parse::<u64>().is_err())
+        {
+            return Err(invalid());
+        }
+        writeln!(jar, "{original}").map_err(file_error)?;
+        used = true;
+    }
+    if !used {
+        return Err(invalid());
+    }
+    Ok(jar)
+}
+
 fn event(id: &str, stage: &str, info: Value) {
     crate::send(json!({"event":{"id":id,"stage":stage,"info":info}}))
 }
@@ -499,7 +611,7 @@ async fn transfer(
     dir: &Path,
     o: &Options,
     clip_key: Option<&str>,
-    browser: Option<&str>,
+    session: Option<&YouTubeSession>,
     j: &Job,
 ) -> Result<Value, Failure> {
     validate(url)?;
@@ -514,7 +626,9 @@ async fn transfer(
     let (media_url, clip_title) = crate::clipcafe::resolve(url, clip_key, &o.quality, j).await?;
     let root = temp.path();
     let mut c = ytdlp();
-    let media_url = use_session(&mut c, &media_url, browser)?;
+    let cookie_jar = session
+        .map(|s| s.configure(&mut c, &media_url))
+        .transpose()?;
     c.args(["--no-simulate","--newline","--progress","--progress-delta","0.3","--progress-template",r#"download:DV {"bytes":%(progress.downloaded_bytes)j,"total":%(progress.total_bytes)j,"estimate":%(progress.total_bytes_estimate)j,"speed":%(progress.speed)j,"eta":%(progress.eta)j}"#,"--progress-template","postprocess:PP %(progress.postprocessor)s","--print",r#"before_dl:TITLE %(title)j"#,"--print",r#"after_move:FILE %(filepath)j"#,"--merge-output-format","mkv","-P"]).arg(root);
     c.args([
         "-o",
@@ -565,6 +679,7 @@ async fn transfer(
         }
     })
     .await;
+    drop(cookie_jar);
     result.map_err(|mut e| {
         e.stage = phase.into();
         e
@@ -751,24 +866,21 @@ pub async fn download_video(
     directory: String,
     options: Options,
     clip_key: Option<String>,
-    browser: Option<String>,
+    session: &YouTubeSession,
     j: &Job,
 ) -> Result<Value, Failure> {
     let dest = Path::new(&directory);
     let public = transfer(&id, &url, dest, &options, clip_key.as_deref(), None, j).await;
     if let Err(failure) = &public {
-        if failure.needs_account
-            && browser.as_deref().is_some_and(|b| !b.is_empty())
-            && youtube_video(&url).is_some()
-        {
+        if let Some(video) = session.retry_url(&url, failure) {
             event(&id, "Accès avec la session YouTube", Value::Null);
             return transfer(
                 &id,
-                &url,
+                &video,
                 dest,
                 &options,
                 clip_key.as_deref(),
-                browser.as_deref(),
+                Some(session),
                 j,
             )
             .await;
