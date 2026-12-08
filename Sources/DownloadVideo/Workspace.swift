@@ -8,6 +8,8 @@ final class Workspace: ObservableObject {
   @Published var operations = [Operation]()
   @Published var progress = [String: ProgressInfo]()
   @Published var metadata = ""
+  @Published private(set) var youtubePause: YouTubePause?
+  private var resumeTimer: Task<Void, Never>?
   @Published var versions = [EngineVersion]()
   @Published var notice: String?
   @Published var ready = false
@@ -56,11 +58,17 @@ final class Workspace: ObservableObject {
         if let options = draft.rows[url]?.options { draft.rows[url]?.options = options.forDownload }
       }
       operations = preferences.keep ? (profile.history ?? []) : []
-      for i in operations.indices where operations[i].active {
+      let waiting = Set(operations.filter { $0.state == "waiting" }.map(\.id))
+      var restored = Set<String>()
+      queue = (profile.pendingIDs ?? []).filter { waiting.contains($0) && restored.insert($0).inserted }
+      youtubePause = profile.youtubePause
+      for i in operations.indices where operations[i].active && !restored.contains(operations[i].id) {
         operations[i].state = "interrupted"
         operations[i].stage = "Interrompu à la fermeture"
       }
       ready = true
+      scheduleYouTubeResume()
+      pump()
       updateDraft(draft.text)
       save()
       await refreshAvailability()
@@ -70,9 +78,11 @@ final class Workspace: ObservableObject {
     delayedSave?.cancel()
     guard ready else { return }
     do {
+      let history = preferences.keep ? operations.filter { $0.sessionOnly != true } : []
+      let savedIDs = Set(history.map(\.id))
       let profile = Profile(
-        preferences: preferences, draft: draft,
-        history: preferences.keep ? operations.filter { $0.sessionOnly != true } : [])
+        preferences: preferences, draft: draft, history: history,
+        pendingIDs: preferences.keep ? queue.filter(savedIDs.contains) : nil, youtubePause: youtubePause)
       try FileManager.default.createDirectory(
         at: profileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
       try JSONEncoder().encode(profile).write(to: profileURL, options: .atomic)
@@ -94,6 +104,7 @@ final class Workspace: ObservableObject {
       if !Task.isCancelled { self.save() }
     }
     guard !upgradingEngines, running.isEmpty, urls.count == 1, let url = urls.first else { return }
+    guard youtubePause == nil || !SourceLinks.isYouTube(url) else { return }
     let id = UUID().uuidString
     analysisID = id
     metadata = "Analyse du lien…"
@@ -103,16 +114,34 @@ final class Workspace: ObservableObject {
         struct Metadata: Decodable {
           let title: String?
           let creator: String?
+          let requiresAccount: Bool?
           let duration: Double?
         }
         let info = try await engine.request(
           Metadata.self, ["action": "analyze", "url": url, "key": clipKey], id: id)
         guard analysisID == id else { return }
+        if info.requiresAccount == true {
+          if let browser = YouTubeBrowser(rawValue: preferences.youtubeBrowser ?? "") {
+            metadata = "La session " + browser.app.name + " sera utilisée au téléchargement."
+          } else {
+            metadata = "Cette vidéo demande une connexion. Choisis un navigateur dans Réglages."
+          }
+          return
+        }
         analyzedTitle = info.title ?? ""
         metadata = [info.title, info.creator, info.duration.map { "\(Int($0)) s" }].compactMap {
           $0
         }.joined(separator: " · ")
-      } catch { if analysisID == id && !Task.isCancelled { metadata = error.localizedDescription } }
+      } catch {
+        guard analysisID == id, !Task.isCancelled else { return }
+        if SourceLinks.isYouTube(url), let problem = error as? Problem, let limit = problem.limit {
+          pauseYouTube(limit, retryAfter: problem.retryAfter)
+          metadata = ""
+          save()
+        } else {
+          metadata = error.localizedDescription
+        }
+      }
     }
   }
   func toggle(_ url: String) {
@@ -140,9 +169,10 @@ final class Workspace: ObservableObject {
   }
   func launch() {
     guard ready, !closing, !upgradingEngines, !selected.isEmpty else { return }
+    let title = links.count == 1 ? analyzedTitle : ""
     let entries = selected.map {
       Operation(
-        url: $0, title: links.count == 1 ? analyzedTitle : "",
+        url: $0, title: title,
         directory: preferences.directory,
         options: (draft.rows[$0]?.options ?? preferences.options).forDownload,
         sessionOnly: !preferences.keep)
@@ -172,16 +202,53 @@ final class Workspace: ObservableObject {
     pump()
   }
   private func index(_ id: String) -> Int? { operations.firstIndex { $0.id == id } }
+  private func pauseYouTube(_ limit: YouTubeLimit, retryAfter: String?) {
+    youtubePause = YouTubePause(reason: limit, retryAfter: retryAfter)
+    scheduleYouTubeResume()
+  }
+  private func scheduleYouTubeResume() {
+    resumeTimer?.cancel()
+    guard let until = youtubePause?.until, !closing else { return }
+    let delay = until.timeIntervalSinceNow
+    if delay <= 0 {
+      youtubePause = nil
+      return
+    }
+    resumeTimer = Task { [weak self] in
+      do { try await Task.sleep(nanoseconds: UInt64(min(delay, 3600) * 1_000_000_000)) }
+      catch { return }
+      guard let self, !self.closing else { return }
+      self.scheduleYouTubeResume()
+      self.save()
+      self.pump()
+    }
+  }
+  func resumeAfterVerification() {
+    guard youtubePause?.reason == .verification else { return }
+    youtubePause = nil
+    save()
+    pump()
+  }
   private func pump() {
-    while !closing && running.count < 3 && !queue.isEmpty {
-      let id = queue.removeFirst()
+    var started = false
+    while !closing && running.count < 3 {
+      let youtubeBusy = youtubePause != nil || operations.contains {
+        running.contains($0.id) && SourceLinks.isYouTube($0.url)
+      }
+      guard let next = queue.firstIndex(where: { id in
+        guard let i = index(id) else { return true }
+        return !youtubeBusy || !SourceLinks.isYouTube(operations[i].url)
+      }) else { break }
+      let id = queue.remove(at: next)
       guard let i = index(id), operations[i].state == "waiting" else { continue }
       running.insert(id)
       operations[i].state = "running"
       operations[i].stage = "Analyse"
       let entry = operations[i]
+      started = true
       Task { await execute(entry) }
     }
+    if started { save() }
   }
   private func execute(_ entry: Operation) async {
     let id = entry.id
@@ -220,6 +287,13 @@ final class Workspace: ObservableObject {
     } catch {
       guard let i = index(id) else { return }
       let problem = error as? Problem ?? Problem(message: error.localizedDescription)
+      if !closing, !stopping.contains(id), SourceLinks.isYouTube(entry.url), let limit = problem.limit {
+        operations[i].state = "waiting"
+        operations[i].stage = "En attente"
+        queue.insert(id, at: 0)
+        pauseYouTube(limit, retryAfter: problem.retryAfter)
+        return
+      }
       operations[i].error = problem
       operations[i].state =
         closing ? "interrupted" : (problem.stopped == true ? "stopped" : "error")
@@ -239,6 +313,7 @@ final class Workspace: ObservableObject {
   }
   func shutdown() {
     closing = true
+    resumeTimer?.cancel()
     analysis?.cancel()
     engine.stopAll()
     save()

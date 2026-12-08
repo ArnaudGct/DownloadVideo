@@ -43,6 +43,10 @@ pub struct Failure {
     message: String,
     diagnostic: String,
     stopped: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    limit: Option<&'static str>,
+    #[serde(rename = "retryAfter", skip_serializing_if = "Option::is_none")]
+    retry_after: Option<String>,
     #[serde(skip)]
     needs_account: bool,
 }
@@ -53,6 +57,8 @@ pub(crate) fn fail(stage: &str, message: &str) -> Failure {
         diagnostic: format!("{stage} · {message}"),
         stopped: false,
         needs_account: false,
+        limit: None,
+        retry_after: None,
     }
 }
 pub(crate) fn stopped(stage: &str) -> Failure {
@@ -74,18 +80,40 @@ fn non_public(message: &str) -> bool {
     .iter()
     .any(|needle| message.contains(needle))
 }
-fn account_required(stderr: &str) -> bool {
+fn site_limit(stderr: &str) -> Option<&'static str> {
     let lower = stderr.to_lowercase();
-    let blocked = [
+    if [
         "not a bot",
-        "human",
+        "confirm you’re human",
+        "confirm you're human",
         "captcha",
+        "verify you are human",
+    ]
+    .iter()
+    .any(|key| lower.contains(key))
+    {
+        Some("verification")
+    } else if [
         "http error 429",
         "too many requests",
         "rate limit",
-    ];
+        "rate-limit",
+        "this content isn't available, try again later",
+        "this content isn’t available, try again later",
+    ]
+    .iter()
+    .any(|key| lower.contains(key))
+    {
+        Some("rate")
+    } else {
+        None
+    }
+}
+fn account_required(stderr: &str) -> bool {
+    let lower = stderr.to_lowercase();
     !non_public(&lower)
-        && !blocked.iter().any(|needle| lower.contains(needle))
+        && site_limit(stderr).is_none()
+        && !lower.contains("human")
         && [
             "confirm your age",
             "age-restricted",
@@ -443,7 +471,25 @@ async fn run<F: FnMut(&str)>(
     // Only structured, allow-listed facts leave this layer. Extractors may print signed URLs and credentials.
     let mut e = fail(stage, message);
     let stderr = String::from_utf8_lossy(&err);
-    e.needs_account = tool == "yt-dlp" && account_required(&stderr);
+    if tool == "yt-dlp" {
+        e.needs_account = account_required(&stderr);
+        e.limit = site_limit(&stderr);
+        if e.limit == Some("rate") {
+            e.retry_after = stderr.lines().find_map(|line| {
+                let (header, value) = line.trim().split_once(':')?;
+                let value = value.trim();
+                // Only pass a duration or an HTTP date, never arbitrary extractor output.
+                let seconds = value.parse::<u32>().is_ok();
+                let date = value.len() == 29
+                    && value.ends_with(" GMT")
+                    && value
+                        .bytes()
+                        .all(|c| c.is_ascii_alphanumeric() || b", :".contains(&c));
+                (header.eq_ignore_ascii_case("retry-after") && (seconds || date))
+                    .then(|| value.to_owned())
+            });
+        }
+    }
     let http = ["404", "410", "429", "401", "403", "500", "503"]
         .iter()
         .find(|code| stderr.contains(&format!("HTTP Error {code}")))
@@ -484,7 +530,12 @@ pub async fn analyze_url(url: String, clip_key: Option<String>, j: &Job) -> Resu
     })
     .await;
 
-    result?;
+    if let Err(failure) = result {
+        if failure.needs_account && youtube_video(&url).is_some() {
+            return Ok(json!({"requiresAccount":true}));
+        }
+        return Err(failure);
+    }
     info.ok_or_else(|| fail("Analyse", "Métadonnées indisponibles."))
 }
 #[derive(Deserialize, Clone)]

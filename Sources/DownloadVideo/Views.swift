@@ -157,6 +157,28 @@ struct OperationList: View {
   var items: [Operation], show: (Sheet) -> Void, empty: String
   var body: some View {
     LazyVStack(alignment: .leading, spacing: 0) {
+      if let pause = model.youtubePause {
+        VStack(alignment: .leading, spacing: 6) {
+          if let until = pause.until {
+            Text("Limite temporaire de YouTube").font(Studio.font(14, .medium))
+            Text("Reprise automatique " + until.formatted(date: .abbreviated, time: .shortened) + ".")
+          } else {
+            Text("YouTube demande une vérification humaine.").font(Studio.font(14, .medium))
+            Text("Ouvre YouTube dans ton navigateur, puis reprends la file après la vérification.")
+            HStack {
+              if let browser = YouTubeBrowser(rawValue: model.preferences.youtubeBrowser ?? "") {
+                Button("Ouvrir " + browser.app.name) {
+                  Task {
+                    do { try await browser.openSession() }
+                    catch { model.notice = error.localizedDescription }
+                  }
+                }
+              }
+              Button("Reprendre la file YouTube") { model.resumeAfterVerification() }
+            }.buttonStyle(StudioButton(primary: false))
+          }
+        }.padding(.vertical, 8)
+      }
       if items.isEmpty { Text(empty).foregroundStyle(.secondary).padding(.vertical, 10) }
       ForEach(items) { op in
         HStack(spacing: 12) {

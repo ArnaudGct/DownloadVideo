@@ -69,6 +69,8 @@ struct Problem: Codable, Error, LocalizedError {
   var diagnostic: String?
   var stage: String?
   var stopped: Bool?
+  var limit: YouTubeLimit?
+  var retryAfter: String?
   var errorDescription: String? { message }
 }
 struct ProgressInfo: Decodable {
@@ -121,10 +123,39 @@ struct Operation: Identifiable, Codable {
     }
   }
 }
+enum YouTubeLimit: String, Codable { case rate, verification }
+
+struct YouTubePause: Codable {
+  let reason: YouTubeLimit
+  let until: Date?
+
+  init(reason: YouTubeLimit, retryAfter: String?, now: Date = Date()) {
+    self.reason = reason
+    guard reason == .rate else {
+      until = nil
+      return
+    }
+    let minimum = now.addingTimeInterval(3600)
+    if let retryAfter, let seconds = UInt32(retryAfter) {
+      until = max(minimum, now.addingTimeInterval(Double(seconds)))
+    } else if let retryAfter {
+      let formatter = DateFormatter()
+      formatter.locale = Locale(identifier: "en_US_POSIX")
+      formatter.timeZone = TimeZone(secondsFromGMT: 0)
+      formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+      until = max(minimum, formatter.date(from: retryAfter) ?? minimum)
+    } else {
+      until = minimum
+    }
+  }
+}
+
 struct Profile: Codable {
   var preferences: Preferences?
   var draft: Draft?
   var history: [Operation]?
+  var pendingIDs: [String]?
+  var youtubePause: YouTubePause?
 }
 struct EngineVersion: Decodable, Identifiable {
   let target: String?
@@ -155,6 +186,11 @@ struct OldProfile: Decodable {
 enum SourceLinks {
   private static let regex = try! NSRegularExpression(
     pattern: #"https?://[^\s<>"`«»“”]+"#, options: .caseInsensitive)
+  static func isYouTube(_ source: String) -> Bool {
+    guard let host = URLComponents(string: source)?.host?.lowercased() else { return false }
+    return host == "youtu.be" || host == "youtube.com" || host.hasSuffix(".youtube.com")
+      || host == "youtube-nocookie.com" || host.hasSuffix(".youtube-nocookie.com")
+  }
   static func parse(_ text: String) -> [String] {
     let ns = text as NSString
     var seen = Set<String>()

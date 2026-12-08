@@ -82,6 +82,20 @@ fn session_restraint_et_resolution() {
     assert!(!account_required(
         "Private video: sign in to confirm you’re not a bot"
     ));
+    for message in [
+        "HTTP Error 429: Too Many Requests",
+        "This content isn't available, try again later",
+        "YouTube rate-limited this session",
+    ] {
+        assert_eq!(site_limit(message), Some("rate"));
+        assert!(!account_required(message));
+    }
+    assert_eq!(
+        site_limit("Sign in to confirm you're not a bot"),
+        Some("verification")
+    );
+    assert_eq!(site_limit("Sign in to confirm your age"), None);
+    assert_eq!(site_limit("HTTP Error 403: Forbidden"), None);
     assert!(!account_required("HTTP Error 429: too many requests"));
     assert!(!account_required("HTTP Error 403: Forbidden"));
     let canonical = "https://www.youtube.com/watch?v=abcdefghijk";

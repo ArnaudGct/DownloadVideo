@@ -8,9 +8,26 @@ private func check<T: Equatable>(_ actual: T, _ expected: T, line: UInt = #line)
 struct SourceTests {
   static func main() throws {
     testScriptAndMarkdown()
+    try testYouTubeQueue()
     try testVersionOneProfile()
     try testFormatsAndRelease()
     print("Liens, dédoublonnage et profil 1.0 validés.")
+  }
+  static func testYouTubeQueue() throws {
+    let now = Date(timeIntervalSince1970: 0)
+    check(YouTubePause(reason: .rate, retryAfter: nil, now: now).until, now.addingTimeInterval(3600))
+    check(YouTubePause(reason: .rate, retryAfter: "7200", now: now).until, now.addingTimeInterval(7200))
+    check(YouTubePause(reason: .rate, retryAfter: "Thu, 01 Jan 1970 03:00:00 GMT", now: now).until,
+          now.addingTimeInterval(10800))
+    check(YouTubePause(reason: .verification, retryAfter: nil, now: now).until, nil)
+    check(SourceLinks.isYouTube("https://www.youtube.com/watch?v=fixture"), true)
+    check(SourceLinks.isYouTube("https://youtu.be/fixture"), true)
+    check(SourceLinks.isYouTube("https://youtube.com.example.org/video"), false)
+    let ids = (1...46).map { String($0) }
+    let backup = Profile(pendingIDs: ids, youtubePause: YouTubePause(reason: .verification, retryAfter: nil))
+    let copy = try JSONDecoder().decode(Profile.self, from: JSONEncoder().encode(backup))
+    check(copy.pendingIDs, ids)
+    check(copy.youtubePause?.reason, .verification)
   }
   static func testFormatsAndRelease() throws {
     let old = Data(#"{"mode":"edit","container":"mp4","quality":"best","audio":"wav"}"#.utf8)
