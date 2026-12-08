@@ -14,16 +14,19 @@ brew install yt-dlp ffmpeg deno
 
 1. Choisis la **Destination** en haut de la fenêtre.
 2. Colle un lien ou un script dans **Sources**. Les adresses répétées sont regroupées. Dans un lot, tu peux décocher des sources et modifier les choix d’une seule ligne.
-3. Choisis directement la sortie, le conteneur, le codec et la résolution voulus. **Entrée** lance les sources cochées. **Maj-Entrée** ajoute une ligne.
+3. Choisis directement la sortie, le format et la résolution. Le bouton **Télécharger** se trouve sous ces choix. **Entrée** lance les sources cochées. **Maj-Entrée** ajoute une ligne.
 4. **Afficher dans le Finder** sélectionne le fichier vérifié. Une ligne en échec peut être corrigée et relancée individuellement.
 
 | Sortie | Choix disponibles |
 | --- | --- |
-| Vidéo | MP4 ou MKV en H.264, HEVC, VP9 ou AV1. MOV en H.264 ou HEVC. WebM en VP9 ou AV1 avec son Opus. Les autres conteneurs vidéo utilisent AAC. |
-| Pistes d’origine | Pistes vidéo et audio assemblées en MKV avec leurs codecs d’origine. |
-| Audio seul | WAV PCM 24 bits, M4A AAC, MP3 ou FLAC. |
+| Vidéo | MP4, MOV ou MKV en H.264 avec son AAC. |
+| Audio | WAV PCM 24 bits, M4A AAC, MP3 ou FLAC. |
 
-La résolution est une préférence de sélection parmi les flux proposés par le site. Les pistes compatibles sont recopiées et les autres sont encodées. L’app vérifie les codecs et la durée, puis décode un extrait avant de publier le fichier dans la destination. Elle attribue un nom distinct aux fichiers homonymes.
+**Source** conserve la définition maximale disponible. À définition et cadence égales, le moteur privilégie une piste H.264. Il vérifie ensuite le codec du fichier reçu avec ffprobe. Il copie la vidéo H.264 et le son AAC déjà compatibles. Pour une autre piste vidéo ou une réduction de résolution nécessaire, il essaie l’encodeur H.264 du Mac puis l’encodeur logiciel si le matériel est indisponible. Les détails de l’opération indiquent le codec reçu et le traitement appliqué. Jusqu’à trois opérations s’exécutent en parallèle. Les liens suivants restent en attente. L’app vérifie les codecs et la durée, puis décode un extrait avant de publier le fichier dans la destination. Elle attribue un nom distinct aux fichiers homonymes.
+
+## Session YouTube
+
+Dans **Réglages → Général → Session YouTube**, choisis un navigateur installé et clique sur **Ouvrir la session YouTube**. Connecte-toi au compte qui a accès à la vidéo, puis ferme cette fenêtre. L’app réserve un profil distinct à cet usage. Le choix **Sans connexion** utilise l’accès public. Si YouTube indique qu’un compte autorisé est nécessaire pour le lien vidéo, le moteur transmet le nom du navigateur et le chemin de ce profil à yt-dlp. Si yt-dlp signale un problème de compatibilité avec les cookies de Chrome ou Brave, une session Firefox dédiée peut être utilisée. Une vérification humaine ou une limitation du site interrompt la tâche et affiche son motif. [Documentation de yt-dlp](https://github.com/yt-dlp/yt-dlp#filesystem-options)
 
 ## Mises à jour
 

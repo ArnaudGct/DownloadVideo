@@ -27,6 +27,40 @@ struct PreferencesView: View {
                   "Conserver l’historique sur ce Mac",
                   isOn: Binding(get: { model.preferences.keep }, set: model.setKeep))
               }
+              StudioSettingsSection("Session YouTube") {
+                Picker(
+                  "Navigateur",
+                  selection: Binding(
+                    get: { model.preferences.youtubeBrowser ?? "" },
+                    set: {
+                      model.preferences.youtubeBrowser = $0.isEmpty ? nil : $0
+                      model.save()
+                    }
+                  )
+                ) {
+                  Text("Sans connexion").tag("")
+                  ForEach(
+                    YouTubeBrowser.allCases.filter {
+                      $0.application != nil || $0.rawValue == model.preferences.youtubeBrowser
+                    }, id: \.self
+                  ) { browser in
+                    Text(browser.app.name).tag(browser.rawValue)
+                  }
+                }
+                if let browser = YouTubeBrowser(rawValue: model.preferences.youtubeBrowser ?? "") {
+                  Text(
+                    "Connecte-toi une fois dans la fenêtre dédiée de ce navigateur, puis ferme-la. DownloadVideo utilise ta session si la vidéo demande un compte. Les vidéos publiques démarrent sans connexion."
+                  )
+                  .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                  Button("Ouvrir la session YouTube") {
+                    Task {
+                      do { try await browser.openSession() } catch {
+                        model.notice = error.localizedDescription
+                      }
+                    }
+                  }.buttonStyle(StudioButton(primary: false))
+                }
+              }
               StudioSettingsSection("Mises à jour de DownloadVideo") {
                 Text("Version installée : " + updates.installed)
                 Button(updates.checking ? "Vérification…" : "Rechercher les mises à jour") {

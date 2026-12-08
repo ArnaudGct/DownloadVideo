@@ -21,6 +21,7 @@ enum Request {
         directory: String,
         options: Options,
         key: Option<String>,
+        browser: Option<String>,
     },
     Versions,
     UpgradeEngines {
@@ -48,7 +49,8 @@ async fn execute(request: Request, job: &Job) -> Result<Value, Failure> {
             directory,
             options,
             key,
-        } => engine::download_video(id, url, directory, options, key, job).await,
+            browser,
+        } => engine::download_video(id, url, directory, options, key, browser, job).await,
         Request::UpgradeEngines { packages } => {
             Ok(storage::upgrade_packages(&packages).await?.into())
         }

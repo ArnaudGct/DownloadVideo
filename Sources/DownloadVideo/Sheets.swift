@@ -26,8 +26,15 @@ struct SheetContent: View {
       switch item {
       case .source, .retry: EditOptions(item: item, model: model)
       case .details(let op):
-        let diagnostic = [op.error?.diagnostic ?? op.status, op.options.label, op.result?.summary]
-          .compactMap { $0 }.joined(separator: "\n")
+        let processing = op.result.flatMap { media in
+          media.videoProcessing.map { method in
+            [media.sourceVideo?.uppercased(), method].compactMap { $0 }.joined(separator: " → ")
+          }
+        }
+        let diagnostic = [
+          op.error?.diagnostic ?? op.status, op.options.label, op.result?.summary, processing,
+        ]
+        .compactMap { $0 }.joined(separator: "\n")
         VStack(alignment: .leading, spacing: 16) {
           Text("Détails du téléchargement").font(Studio.font(20, .semibold))
           Text(op.label).lineLimit(3).textSelection(.enabled)
@@ -97,7 +104,7 @@ struct EditOptions: View {
     case .retry(let op):
       url = op.url
       folder = op.directory
-      opts = op.options
+      opts = op.options.forDownload
     default: break
     }
     _options = ViewState(initialValue: opts)

@@ -16,13 +16,15 @@ struct SourceTests {
     let old = Data(#"{"mode":"edit","container":"mp4","quality":"best","audio":"wav"}"#.utf8)
     var options = try JSONDecoder().decode(Options.self, from: old)
     check(options.videoCodec, "h264")
-    options.selectContainer("webm")
-    check(options.videoCodec, "vp9")
+    options.container = "webm"
     options.codec = "av1"
-    options.selectContainer("mkv")
+    check(options.forDownload.container, "mp4")
+    check(options.forDownload.videoCodec, "h264")
     check(options.videoCodec, "av1")
-    options.selectContainer("mov")
-    check(options.videoCodec, "h264")
+    options.mode = "source"
+    options.container = "mkv"
+    check(options.forDownload.mode, "edit")
+    check(options.forDownload.container, "mkv")
     let release = Data(
       #"{"tag_name":"v1.2.0","draft":false,"prerelease":false,"assets":[{"name":"DownloadVideo-1.2.0-macOS-arm64.zip","size":20,"state":"uploaded"}]}"#
         .utf8)

@@ -20,18 +20,7 @@ struct DownloadView: View {
   let show: (Sheet) -> Void
   var body: some View {
     VStack(spacing: 0) {
-      PageBar(title: "Télécharger") {
-        Spacer()
-        Button {
-          model.launch()
-        } label: {
-          Label(
-            model.links.count > 1 ? "Télécharger (\(model.selected.count))" : "Télécharger",
-            systemImage: "arrow.down.to.line")
-        }
-        .buttonStyle(StudioButton(primary: true)).disabled(
-          model.selected.isEmpty || model.upgradingEngines)
-      }
+      PageBar(title: "Télécharger") { EmptyView() }
       ScrollView {
         VStack(alignment: .leading, spacing: 20) {
           VStack(alignment: .leading, spacing: 6) {
@@ -70,6 +59,15 @@ struct DownloadView: View {
           }
           OutputControls(
             options: Binding(get: { model.visibleOptions }, set: model.changeVisibleOptions))
+          Button {
+            model.launch()
+          } label: {
+            Label(
+              model.links.count > 1 ? "Télécharger (\(model.selected.count))" : "Télécharger",
+              systemImage: "arrow.down.to.line")
+          }
+          .buttonStyle(StudioButton(primary: true)).disabled(
+            model.selected.isEmpty || model.upgradingEngines)
           Divider()
           VStack(alignment: .leading, spacing: 10) {
             Text("Opérations récentes").font(Studio.font(15, .semibold))

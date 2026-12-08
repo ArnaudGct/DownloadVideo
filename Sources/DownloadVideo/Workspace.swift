@@ -50,7 +50,11 @@ final class Workspace: ObservableObject {
         profile = try await engine.request(Profile.self, ["action": "previousProfile"])
       }
       preferences = profile.preferences ?? Preferences()
+      preferences.options = preferences.options.forDownload
       draft = profile.draft ?? Draft()
+      for url in Array(draft.rows.keys) {
+        if let options = draft.rows[url]?.options { draft.rows[url]?.options = options.forDownload }
+      }
       operations = preferences.keep ? (profile.history ?? []) : []
       for i in operations.indices where operations[i].active {
         operations[i].state = "interrupted"
@@ -89,7 +93,7 @@ final class Workspace: ObservableObject {
       try? await Task.sleep(nanoseconds: 160_000_000)
       if !Task.isCancelled { self.save() }
     }
-    guard !upgradingEngines, urls.count == 1, let url = urls.first else { return }
+    guard !upgradingEngines, running.isEmpty, urls.count == 1, let url = urls.first else { return }
     let id = UUID().uuidString
     analysisID = id
     metadata = "Analyse du lien…"
@@ -139,7 +143,8 @@ final class Workspace: ObservableObject {
     let entries = selected.map {
       Operation(
         url: $0, title: links.count == 1 ? analyzedTitle : "",
-        directory: preferences.directory, options: draft.rows[$0]?.options ?? preferences.options,
+        directory: preferences.directory,
+        options: (draft.rows[$0]?.options ?? preferences.options).forDownload,
         sessionOnly: !preferences.keep)
     }
     operations.insert(contentsOf: entries, at: 0)
@@ -155,7 +160,7 @@ final class Workspace: ObservableObject {
       operations[i].title = ""
     }
     if let directory { operations[i].directory = directory }
-    if let options { operations[i].options = options }
+    operations[i].options = (options ?? operations[i].options).forDownload
     operations[i].sessionOnly = !preferences.keep
     operations[i].state = "waiting"
     operations[i].stage = "En attente"
@@ -168,7 +173,7 @@ final class Workspace: ObservableObject {
   }
   private func index(_ id: String) -> Int? { operations.firstIndex { $0.id == id } }
   private func pump() {
-    while !closing && running.count < 2 && !queue.isEmpty {
+    while !closing && running.count < 3 && !queue.isEmpty {
       let id = queue.removeFirst()
       guard let i = index(id), operations[i].state == "waiting" else { continue }
       running.insert(id)
@@ -196,7 +201,7 @@ final class Workspace: ObservableObject {
         Media.self,
         [
           "action": "download", "id": id, "url": entry.url, "directory": entry.directory,
-          "options": options, "key": clipKey,
+          "options": options, "key": clipKey, "browser": preferences.youtubeBrowser ?? "",
         ], id: id
       ) { [weak self] event in
         guard let self, let i = self.index(id), self.operations[i].state == "running" else {

@@ -27,6 +27,8 @@ final class Engine {
     let process = Process()
     process.executableURL = Bundle.main.bundleURL.appendingPathComponent(
       "Contents/Helpers/downloadvideo-engine")
+    process.environment = ProcessInfo.processInfo.environment.merging(
+      ["DOWNLOADVIDEO_YOUTUBE_SESSIONS": YouTubeBrowser.root.path]) { _, new in new }
     process.standardInput = input
     process.standardOutput = output
     var data = try JSONSerialization.data(withJSONObject: fields)

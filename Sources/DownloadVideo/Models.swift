@@ -10,20 +10,17 @@ struct Options: Codable, Equatable {
   static func codecName(_ value: String) -> String {
     ["h264": "H.264", "hevc": "HEVC", "vp9": "VP9", "av1": "AV1"][value] ?? value
   }
-  var codecs: [String] {
-    switch container {
-    case "mov": return ["h264", "hevc"]
-    case "webm": return ["vp9", "av1"]
-    default: return ["h264", "hevc", "vp9", "av1"]
-    }
-  }
-  mutating func selectContainer(_ value: String) {
-    container = value
-    if !codecs.contains(videoCodec) { codec = codecs[0] }
+  // Historical records keep their original codec. New jobs always use the editing format.
+  var forDownload: Options {
+    var value = self
+    value.mode = mode == "audio" ? "audio" : "edit"
+    value.container = ["mp4", "mov", "mkv"].contains(container) ? container : "mp4"
+    value.codec = nil
+    return value
   }
   var label: String {
     switch mode {
-    case "audio": return "Audio seul · " + audio.uppercased()
+    case "audio": return "Audio · " + audio.uppercased()
     case "source": return "Pistes d’origine · MKV"
     default:
       return container.uppercased() + " · " + Self.codecName(videoCodec)
@@ -35,6 +32,7 @@ struct Preferences: Codable {
   var directory = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0].path
   var options = Options()
   var keep = true
+  var youtubeBrowser: String?
 }
 struct DraftRow: Codable {
   var selected = true
@@ -51,6 +49,8 @@ struct Media: Codable {
   var duration: Double?
   var video: String?
   var audio: String?
+  var sourceVideo: String?
+  var videoProcessing: String?
   var summary: String {
     ([duration.map { String(format: "%.1f s", $0) }] + [video, audio].map { $0?.uppercased() })
       .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")

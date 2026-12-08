@@ -43,6 +43,8 @@ pub struct Failure {
     message: String,
     diagnostic: String,
     stopped: bool,
+    #[serde(skip)]
+    needs_account: bool,
 }
 pub(crate) fn fail(stage: &str, message: &str) -> Failure {
     Failure {
@@ -50,6 +52,7 @@ pub(crate) fn fail(stage: &str, message: &str) -> Failure {
         message: message.into(),
         diagnostic: format!("{stage} · {message}"),
         stopped: false,
+        needs_account: false,
     }
 }
 pub(crate) fn stopped(stage: &str) -> Failure {
@@ -58,9 +61,50 @@ pub(crate) fn stopped(stage: &str) -> Failure {
         ..fail(stage, "Arrêt demandé.")
     }
 }
+fn account_required(stderr: &str) -> bool {
+    let lower = stderr.to_lowercase();
+    let blocked = [
+        "not a bot",
+        "human",
+        "captcha",
+        "http error 429",
+        "too many requests",
+        "rate limit",
+    ];
+    !blocked.iter().any(|needle| lower.contains(needle))
+        && [
+            "private video",
+            "members-only",
+            "members only",
+            "join this channel",
+            "confirm your age",
+            "age-restricted",
+            "only available to registered users",
+        ]
+        .iter()
+        .any(|needle| lower.contains(needle))
+}
 fn classify(s: &str) -> &'static str {
     let s = s.to_lowercase();
-    if s.contains("http error 404") || s.contains("410 gone") {
+    if s.contains("not a bot")
+        || s.contains("confirm you’re human")
+        || s.contains("confirm you're human")
+    {
+        "YouTube demande une vérification humaine. Ouvre la vidéo dans ton navigateur et réessaie plus tard."
+    } else if s.contains("videotoolbox") || s.contains("unknown encoder 'h264_videotoolbox'") {
+        "Encodeur matériel H.264 indisponible."
+    } else if s.contains("startswith first arg must be bytes")
+        || s.contains("string pattern on a bytes-like object")
+    {
+        "Cette version de yt-dlp ne peut pas utiliser la session de ce navigateur. Vérifie les mises à jour des moteurs ou choisis Firefox dans Réglages."
+    } else if (s.contains("cookie")
+        && ["permission", "decrypt", "copy", "database", "keychain"]
+            .iter()
+            .any(|k| s.contains(k)))
+        || s.contains("safe storage")
+    {
+        "Session du navigateur inaccessible. Ouvre la session YouTube depuis Réglages, puis ferme sa fenêtre et réessaie."
+    } else if s.contains("http error 404") || s.contains("410 gone") {
         "Source introuvable. Vérifie ou corrige le lien."
     } else if s.contains("http error 429")
         || s.contains("rate limit")
@@ -73,7 +117,6 @@ fn classify(s: &str) -> &'static str {
         "sign in",
         "login",
         "private video",
-        "not a bot",
         "members-only",
         "authentication",
         "drm",
@@ -153,6 +196,66 @@ fn ytdlp() -> Command {
     }
     c
 }
+// Restrict an authenticated request to a canonical YouTube video and this app's dedicated profile.
+fn youtube_video(url: &str) -> Option<String> {
+    let u = url::Url::parse(url).ok()?;
+    if u.scheme() != "https"
+        || u.port().is_some()
+        || !u.username().is_empty()
+        || u.password().is_some()
+    {
+        return None;
+    }
+    let id = match u.host_str()? {
+        "youtu.be" => u.path().strip_prefix('/')?.to_owned(),
+        "youtube.com" | "www.youtube.com" | "m.youtube.com" | "music.youtube.com" => match u.path()
+        {
+            "/watch" => u.query_pairs().find(|(k, _)| k == "v")?.1.into_owned(),
+            path => path
+                .strip_prefix("/shorts/")
+                .or_else(|| path.strip_prefix("/live/"))
+                .or_else(|| path.strip_prefix("/embed/"))?
+                .to_owned(),
+        },
+        _ => return None,
+    };
+    (id.len() == 11
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_')))
+    .then(|| format!("https://www.youtube.com/watch?v={id}"))
+}
+
+fn use_session(cmd: &mut Command, url: &str, browser: Option<&str>) -> Result<String, Failure> {
+    let Some(browser) = browser.filter(|b| !b.is_empty()) else {
+        return Ok(url.into());
+    };
+    let Some(video) = youtube_video(url) else {
+        return Ok(url.into());
+    };
+    if !matches!(
+        browser,
+        "firefox" | "chrome" | "brave" | "edge" | "chromium" | "vivaldi"
+    ) {
+        return Err(fail("Session YouTube", "Navigateur non pris en charge."));
+    }
+    let root = std::env::var_os("DOWNLOADVIDEO_YOUTUBE_SESSIONS")
+        .map(PathBuf::from)
+        .ok_or_else(|| fail("Session YouTube", "Dossier de session indisponible."))?;
+    let mut profile = root.join(browser);
+    if browser != "firefox" {
+        profile.push("Default");
+    }
+    if !profile.is_dir() {
+        return Err(fail(
+            "Session YouTube",
+            "Ouvre d’abord la session YouTube du navigateur dans Réglages.",
+        ));
+    }
+    cmd.args(["--use-extractors", "youtube", "--cookies-from-browser"])
+        .arg(format!("{browser}:{}", profile.display()));
+    Ok(video)
+}
 fn event(id: &str, stage: &str, info: Value) {
     crate::send(json!({"event":{"id":id,"stage":stage,"info":info}}))
 }
@@ -228,6 +331,7 @@ async fn run<F: FnMut(&str)>(
     // Only structured, allow-listed facts leave this layer. Extractors may print signed URLs and credentials.
     let mut e = fail(stage, message);
     let stderr = String::from_utf8_lossy(&err);
+    e.needs_account = tool == "yt-dlp" && account_required(&stderr);
     let http = ["404", "410", "429", "401", "403", "500", "503"]
         .iter()
         .find(|code| stderr.contains(&format!("HTTP Error {code}")))
@@ -277,20 +381,10 @@ pub struct Options {
     container: String,
     quality: String,
     audio: String,
-    #[serde(default = "default_codec")]
-    codec: String,
-}
-fn default_codec() -> String {
-    "h264".into()
 }
 fn allowed(o: &Options) -> bool {
-    ["edit", "source", "audio"].contains(&o.mode.as_str())
-        && match o.container.as_str() {
-            "mp4" | "mkv" => ["h264", "hevc", "vp9", "av1"].contains(&o.codec.as_str()),
-            "mov" => ["h264", "hevc"].contains(&o.codec.as_str()),
-            "webm" => ["vp9", "av1"].contains(&o.codec.as_str()),
-            _ => false,
-        }
+    ["edit", "audio"].contains(&o.mode.as_str())
+        && ["mp4", "mov", "mkv"].contains(&o.container.as_str())
         && ["best", "2160", "1440", "1080", "720", "480"].contains(&o.quality.as_str())
         && ["wav", "m4a", "mp3", "flac"].contains(&o.audio.as_str())
 }
@@ -335,10 +429,30 @@ fn duration(v: &Value) -> f64 {
         .filter(|n| n.is_finite() && *n > 0.)
         .unwrap_or(0.)
 }
+fn image_size(info: &Value) -> Option<(u64, u64)> {
+    let stream = info["streams"]
+        .as_array()?
+        .iter()
+        .find(|s| s["codec_type"] == "video" && s["disposition"]["attached_pic"] != 1)?;
+    Some((stream["width"].as_u64()?, stream["height"].as_u64()?))
+}
+
+fn video_filter(info: &Value, quality: &str) -> Option<String> {
+    let cap: u64 = quality.parse().ok()?;
+    let (width, height) = image_size(info)?;
+    (width.min(height) > cap).then(|| {
+        if width >= height {
+            format!("scale=-2:{cap}")
+        } else {
+            format!("scale={cap}:-2")
+        }
+    })
+}
+
 fn media_error() -> Failure {
     fail(
         "Vérification",
-        "La sortie vidéo exige une image et un son. Vérifie la source ou choisis Audio seul.",
+        "La sortie vidéo exige une image et un son. Vérifie la source ou choisis Audio.",
     )
 }
 fn file_error(e: io::Error) -> Failure {
@@ -385,6 +499,7 @@ async fn transfer(
     dir: &Path,
     o: &Options,
     clip_key: Option<&str>,
+    browser: Option<&str>,
     j: &Job,
 ) -> Result<Value, Failure> {
     validate(url)?;
@@ -399,19 +514,33 @@ async fn transfer(
     let (media_url, clip_title) = crate::clipcafe::resolve(url, clip_key, &o.quality, j).await?;
     let root = temp.path();
     let mut c = ytdlp();
+    let media_url = use_session(&mut c, &media_url, browser)?;
     c.args(["--no-simulate","--newline","--progress","--progress-delta","0.3","--progress-template",r#"download:DV {"bytes":%(progress.downloaded_bytes)j,"total":%(progress.total_bytes)j,"estimate":%(progress.total_bytes_estimate)j,"speed":%(progress.speed)j,"eta":%(progress.eta)j}"#,"--progress-template","postprocess:PP %(progress.postprocessor)s","--print",r#"before_dl:TITLE %(title)j"#,"--print",r#"after_move:FILE %(filepath)j"#,"--merge-output-format","mkv","-P"]).arg(root);
     c.args([
         "-o",
         "%(title).100B [%(id).40B].%(ext)s",
         "-f",
-        if o.mode == "audio" { "ba/b" } else { "bv+ba/b" },
+        if o.mode == "audio" {
+            "ba/b"
+        } else {
+            "bv*+ba/b"
+        },
     ]);
     let sort = if o.quality == "best" {
         "res".into()
     } else {
         format!("res:{}", o.quality)
     };
-    c.args(["-S", &sort, "--", &media_url]);
+    let sort = if o.mode == "audio" {
+        if o.audio == "m4a" {
+            "acodec:aac,abr".into()
+        } else {
+            "abr".into()
+        }
+    } else {
+        format!("{sort},fps,hdr:sdr,vcodec:h264,acodec:aac")
+    };
+    c.args(["--format-sort-force", "-S", &sort, "--", &media_url]);
     let mut input = None;
     let mut title = String::new();
     let mut phase = "Analyse";
@@ -443,7 +572,7 @@ async fn transfer(
     let input = verified_input(root, input)?;
     event(id, "Vérification", Value::Null);
     let info = probe(j, &input).await?;
-    let (video, audio, pix) = streams(&info);
+    let (video, audio, _) = streams(&info);
     if audio.is_empty() {
         return Err(if o.mode == "audio" {
             fail(
@@ -457,112 +586,116 @@ async fn transfer(
     if o.mode != "audio" && video.is_empty() {
         return Err(media_error());
     }
-    let ext = match o.mode.as_str() {
-        "audio" => o.audio.as_str(),
-        "source" => "mkv",
-        _ => o.container.as_str(),
+    let audio_only = o.mode == "audio";
+    let ext = if audio_only {
+        o.audio.as_str()
+    } else {
+        o.container.as_str()
     };
     let result_dir = root.join("final");
     fs::create_dir(&result_dir).map_err(file_error)?;
     let out = result_dir.join("media").with_extension(ext);
-    event(id, "Préparation du fichier", Value::Null);
-    let mut f = Command::new(FF);
-    f.args([
-        "-nostdin",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-xerror",
-        "-i",
-    ])
-    .arg(&input);
-    if o.mode == "audio" {
-        f.args([
-            "-map",
-            "0:a:0",
-            "-vn",
-            "-c:a",
-            match ext {
-                "wav" => "pcm_s24le",
-                "mp3" => "libmp3lame",
-                "flac" => "flac",
-                _ => "aac",
-            },
-        ]);
+    let audio_codec = if audio_only {
+        match ext {
+            "wav" => "pcm_s24le",
+            "mp3" => "mp3",
+            "flac" => "flac",
+            _ => "aac",
+        }
     } else {
-        f.args(["-map", "0:V:0", "-map", "0:a:0"]);
-        if o.mode == "source" {
-            f.args(["-c", "copy"]);
+        "aac"
+    };
+    let filter = video_filter(&info, &o.quality);
+    let copy_video = video == "h264" && filter.is_none();
+    let mut method = None;
+    let encode = |hardware: bool| {
+        let mut f = Command::new(FF);
+        f.args([
+            "-nostdin",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-xerror",
+            "-y",
+            "-i",
+        ])
+        .arg(&input);
+        if audio_only {
+            f.args(["-vn"]);
         } else {
-            if video == o.codec && pix == "yuv420p" {
+            f.args(["-map", "0:V:0"]);
+            if copy_video {
                 f.args(["-c:v", "copy"]);
             } else {
-                let encoder: &[&str] = match o.codec.as_str() {
-                    "hevc" => &["-c:v", "libx265", "-preset", "veryfast", "-crf", "23"],
-                    "vp9" => &[
-                        "-c:v",
-                        "libvpx-vp9",
-                        "-row-mt",
-                        "1",
-                        "-cpu-used",
-                        "5",
-                        "-crf",
-                        "32",
-                        "-b:v",
-                        "0",
-                    ],
-                    "av1" => &["-c:v", "libsvtav1", "-preset", "9", "-crf", "32"],
-                    _ => &["-c:v", "libx264", "-preset", "veryfast", "-crf", "18"],
-                };
-                f.args(encoder).args([
+                if hardware {
+                    f.args(["-c:v", "h264_videotoolbox", "-q:v", "70", "-allow_sw", "0"]);
+                } else {
+                    f.args(["-c:v", "libx264", "-preset", "veryfast", "-crf", "18"]);
+                }
+                f.args([
                     "-vf",
-                    "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+                    filter.as_deref().unwrap_or("pad=ceil(iw/2)*2:ceil(ih/2)*2"),
                     "-pix_fmt",
                     "yuv420p",
                 ]);
             }
-            let webm = o.container == "webm";
-            if audio == if webm { "opus" } else { "aac" } {
-                f.args(["-c:a", "copy"]);
+        }
+        f.args([
+            "-map",
+            "0:a:0",
+            "-c:a",
+            if audio == audio_codec {
+                "copy"
+            } else if audio_codec == "mp3" {
+                "libmp3lame"
             } else {
-                f.args([
-                    "-c:a",
-                    if webm { "libopus" } else { "aac" },
-                    "-b:a",
-                    if webm { "160k" } else { "256k" },
-                ]);
+                audio_codec
+            },
+        ]);
+        if audio != audio_codec && audio_codec == "aac" {
+            f.args(["-b:a", "256k"]);
+        }
+        if matches!(ext, "mp4" | "mov" | "m4a") {
+            f.args(["-movflags", "+faststart"]);
+        }
+        f.arg(&out);
+        f
+    };
+    if audio_only || copy_video {
+        let stage = if audio_only {
+            "Préparation audio"
+        } else {
+            "Copie vidéo H.264"
+        };
+        event(id, stage, Value::Null);
+        run(j, encode(false), "FFmpeg", stage, |_| {}).await?;
+        if !audio_only {
+            method = Some("H.264 copié");
+        }
+    } else {
+        let stage = "Conversion H.264 matérielle";
+        event(id, stage, Value::Null);
+        match run(j, encode(true), "FFmpeg", stage, |_| {}).await {
+            Ok(()) => method = Some("H.264 matériel"),
+            Err(e) if !e.stopped && e.message == "Encodeur matériel H.264 indisponible." => {
+                let stage = "Conversion H.264 logicielle";
+                event(id, stage, Value::Null);
+                run(j, encode(false), "FFmpeg", stage, |_| {}).await?;
+                method = Some("H.264 logiciel");
             }
-            if ["mp4", "mov"].contains(&o.container.as_str()) {
-                f.args(["-movflags", "+faststart"]);
-                if o.codec == "hevc" {
-                    f.args(["-tag:v", "hvc1"]);
-                }
-            }
+            Err(e) => return Err(e),
         }
     }
-    f.arg(&out);
-    run(j, f, "FFmpeg", "Préparation du fichier", |_| {}).await?;
     event(id, "Vérification", Value::Null);
     let check = probe(j, &out).await?;
     let (v, a, p) = streams(&check);
     let seconds = duration(&check);
-    let valid = match o.mode.as_str() {
-        "edit" => {
-            v == o.codec
-                && p == "yuv420p"
-                && a == if o.container == "webm" { "opus" } else { "aac" }
-        }
-        "audio" => {
+    let valid = a == audio_codec
+        && if audio_only {
             v.is_empty()
-                && a == match ext {
-                    "wav" => "pcm_s24le",
-                    "mp3" => "mp3",
-                    "flac" => "flac",
-                    _ => "aac",
-                }
-        }
-        _ => v == video && a == audio,
-    };
+        } else {
+            v == "h264" && (copy_video || p == "yuv420p")
+        };
     if !valid || seconds == 0. {
         return Err(fail(
             "Vérification",
@@ -599,7 +732,7 @@ async fn transfer(
         if unsafe { libc::renamex_np(from.as_ptr(), to.as_ptr(), libc::RENAME_EXCL) } == 0 {
             c.published = true;
             return Ok(
-                json!({"path":path,"title":title,"fingerprint":fingerprint(&path),"duration":seconds,"video":v,"audio":a}),
+                json!({"path":path,"title":title,"fingerprint":fingerprint(&path),"duration":seconds,"video":v,"audio":a,"sourceVideo":if audio_only {None} else {Some(video)},"videoProcessing":method}),
             );
         }
         let err = io::Error::last_os_error();
@@ -618,17 +751,30 @@ pub async fn download_video(
     directory: String,
     options: Options,
     clip_key: Option<String>,
+    browser: Option<String>,
     j: &Job,
 ) -> Result<Value, Failure> {
-    transfer(
-        &id,
-        &url,
-        Path::new(&directory),
-        &options,
-        clip_key.as_deref(),
-        &j,
-    )
-    .await
+    let dest = Path::new(&directory);
+    let public = transfer(&id, &url, dest, &options, clip_key.as_deref(), None, j).await;
+    if let Err(failure) = &public {
+        if failure.needs_account
+            && browser.as_deref().is_some_and(|b| !b.is_empty())
+            && youtube_video(&url).is_some()
+        {
+            event(&id, "Accès avec la session YouTube", Value::Null);
+            return transfer(
+                &id,
+                &url,
+                dest,
+                &options,
+                clip_key.as_deref(),
+                browser.as_deref(),
+                j,
+            )
+            .await;
+        }
+    }
+    public
 }
 
 #[cfg(test)]
