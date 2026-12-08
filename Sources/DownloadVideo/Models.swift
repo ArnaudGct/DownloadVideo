@@ -1,0 +1,206 @@
+import Foundation
+
+struct Options: Codable, Equatable {
+  var mode = "edit"
+  var container = "mp4"
+  var quality = "best"
+  var audio = "wav"
+  var codec: String?
+  var videoCodec: String { codec ?? "h264" }
+  static func codecName(_ value: String) -> String {
+    ["h264": "H.264", "hevc": "HEVC", "vp9": "VP9", "av1": "AV1"][value] ?? value
+  }
+  var codecs: [String] {
+    switch container {
+    case "mov": return ["h264", "hevc"]
+    case "webm": return ["vp9", "av1"]
+    default: return ["h264", "hevc", "vp9", "av1"]
+    }
+  }
+  mutating func selectContainer(_ value: String) {
+    container = value
+    if !codecs.contains(videoCodec) { codec = codecs[0] }
+  }
+  var label: String {
+    switch mode {
+    case "audio": return "Audio seul · " + audio.uppercased()
+    case "source": return "Pistes d’origine · MKV"
+    default:
+      return container.uppercased() + " · " + Self.codecName(videoCodec)
+        + (container == "webm" ? " / Opus" : " / AAC")
+    }
+  }
+}
+struct Preferences: Codable {
+  var directory = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0].path
+  var options = Options()
+  var keep = true
+}
+struct DraftRow: Codable {
+  var selected = true
+  var options: Options?
+}
+struct Draft: Codable {
+  var text = ""
+  var rows: [String: DraftRow] = [:]
+}
+struct Media: Codable {
+  var path: String
+  var fingerprint: String?
+  var title: String?
+  var duration: Double?
+  var video: String?
+  var audio: String?
+  var summary: String {
+    ([duration.map { String(format: "%.1f s", $0) }] + [video, audio].map { $0?.uppercased() })
+      .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+  }
+}
+struct Problem: Codable, Error, LocalizedError {
+  var message: String
+  var diagnostic: String?
+  var stage: String?
+  var stopped: Bool?
+  var errorDescription: String? { message }
+}
+struct ProgressInfo: Decodable {
+  var title: String?
+  var bytes: Double?
+  var total: Double?
+  var estimate: Double?
+  var speed: Double?
+  var eta: Double?
+  var fraction: Double? {
+    guard let bytes, let goal = total ?? estimate, goal > 0 else { return nil }
+    return max(0, min(1, bytes / goal))
+  }
+  var summary: String {
+    var parts = [String]()
+    if let fraction { parts.append("\(Int(fraction * 100)) %") }
+    if let speed, speed > 0 {
+      parts.append(ByteCountFormatter.string(fromByteCount: Int64(speed), countStyle: .file) + "/s")
+    }
+    if let eta, eta >= 0 { parts.append("\(Int(eta)) s restantes") }
+    return parts.joined(separator: " · ")
+  }
+}
+struct Operation: Identifiable, Codable {
+  var id = UUID().uuidString
+  var url: String
+  var title: String = ""
+  var directory: String
+  var options: Options
+  var state = "waiting"
+  var stage = "En attente"
+  var result: Media?
+  var error: Problem?
+  var legacy: Bool?
+  var sessionOnly: Bool?
+  var available: Bool?
+  var created: Double? = Date().timeIntervalSince1970 * 1000
+  var active: Bool { state == "waiting" || state == "running" }
+  var label: String { title.isEmpty ? url : title }
+  var status: String {
+    switch state {
+    case "done":
+      return available == false
+        ? "Fichier déplacé ou supprimé"
+        : (legacy == true ? "Fichier importé" : "Fichier disponible")
+    case "error": return "Échec · " + stage
+    case "stopped": return "Arrêté"
+    case "interrupted": return "Interrompu"
+    default: return stage
+    }
+  }
+}
+struct Profile: Codable {
+  var preferences: Preferences?
+  var draft: Draft?
+  var history: [Operation]?
+}
+struct EngineVersion: Decodable, Identifiable {
+  let target: String?
+  let name: String
+  let path: String
+  let version: String?
+  var id: String { name }
+}
+struct OldEntry: Decodable {
+  var id: String?
+  var url: String?
+  var title: String?
+  var directory: String?
+  var outputDir: String?
+  var outputPath: String?
+  var mode: String?
+  var format: String?
+  var quality: String?
+  var videoContainer: String?
+  var state: String?
+}
+struct OldProfile: Decodable {
+  let keep: Bool
+  let directory: String?
+  let tasks: [OldEntry]
+}
+
+enum SourceLinks {
+  private static let regex = try! NSRegularExpression(
+    pattern: #"https?://[^\s<>"`«»“”]+"#, options: .caseInsensitive)
+  static func parse(_ text: String) -> [String] {
+    let ns = text as NSString
+    var seen = Set<String>()
+    var result = [String]()
+    for match in regex.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
+      var raw = ns.substring(with: match.range)
+      let start = match.range.location
+      let end = NSMaxRange(match.range)
+      let before = start > 0 ? ns.substring(with: NSRange(location: start - 1, length: 1)) : ""
+      let after = end < ns.length ? ns.substring(with: NSRange(location: end, length: 1)) : ""
+      if !(before == "<" && after == ">") {
+        var round = 0
+        var square = 0
+        var wrapped = false
+        for i in raw.indices {
+          switch raw[i] {
+          case "(": round += 1
+          case ")": round -= 1
+          case "[": square += 1
+          case "]": square -= 1
+          default: break
+          }
+          if round < 0 || square < 0 {
+            raw = String(raw[..<i])
+            wrapped = true
+            break
+          }
+        }
+        if !wrapped { while let last = raw.last, ".,!;:…。，".contains(last) { raw.removeLast() } }
+        if ["'", "‘"].contains(before), let last = raw.last, "'’".contains(last) {
+          raw.removeLast()
+        }
+      }
+      guard var url = URLComponents(string: raw), let host = url.host?.lowercased(), !host.isEmpty,
+        url.user == nil, url.password == nil
+      else { continue }
+      url.host = host
+      url.scheme = url.scheme?.lowercased()
+      if (url.scheme == "https" && url.port == 443) || (url.scheme == "http" && url.port == 80) {
+        url.port = nil
+      }
+      if url.path.isEmpty { url.path = "/" }
+      guard let source = url.string else { continue }
+      if host == "youtu.be", url.path.split(separator: "/").count == 1 {
+        let video = String(url.path.dropFirst())
+        url.host = "www.youtube.com"
+        url.scheme = "https"
+        url.path = "/watch"
+        url.queryItems = [URLQueryItem(name: "v", value: video)] + (url.queryItems ?? [])
+      } else if ["youtube.com", "m.youtube.com"].contains(host), url.path == "/watch" {
+        url.host = "www.youtube.com"
+      }
+      if seen.insert(url.string ?? source).inserted { result.append(source) }
+    }
+    return result
+  }
+}

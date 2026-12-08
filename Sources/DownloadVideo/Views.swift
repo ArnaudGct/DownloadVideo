@@ -1,0 +1,207 @@
+import AppKit
+import SwiftUI
+
+struct DirectoryButton: View {
+  var path: String
+  var choose: () -> Void
+  var body: some View {
+    Button(action: choose) {
+      HStack(spacing: 9) {
+        Image(systemName: "externaldrive").foregroundStyle(Studio.link).frame(width: 17)
+        Text(path).lineLimit(1).truncationMode(.middle)
+        Spacer(minLength: 0)
+      }.studioControl()
+    }.buttonStyle(.plain).help(path).accessibilityLabel("Choisir la destination")
+      .accessibilityValue(path)
+  }
+}
+struct DownloadView: View {
+  @ObservedObject var model: Workspace
+  let show: (Sheet) -> Void
+  var body: some View {
+    VStack(spacing: 0) {
+      PageBar(title: "Télécharger") {
+        Spacer()
+        Button {
+          model.launch()
+        } label: {
+          Label(
+            model.links.count > 1 ? "Télécharger (\(model.selected.count))" : "Télécharger",
+            systemImage: "arrow.down.to.line")
+        }
+        .buttonStyle(StudioButton(primary: true)).disabled(
+          model.selected.isEmpty || model.upgradingEngines)
+      }
+      ScrollView {
+        VStack(alignment: .leading, spacing: 20) {
+          VStack(alignment: .leading, spacing: 6) {
+            FieldLabel("Destination")
+            DirectoryButton(path: model.preferences.directory) {
+              if let folder = model.chooseFolder(model.preferences.directory) {
+                model.preferences.directory = folder
+                model.save()
+              }
+            }
+          }
+          VStack(alignment: .leading, spacing: 8) {
+            Text("Sources").font(Studio.font(15, .semibold))
+            ZStack(alignment: .topLeading) {
+              RoundedRectangle(cornerRadius: 6).fill(Studio.panel)
+              SourceEditor(text: model.draft.text, change: model.updateDraft, submit: model.launch)
+              if model.draft.text.isEmpty {
+                Text("Colle un lien ou un passage de script…").foregroundStyle(.secondary)
+                  .padding(.leading, 13).padding(.top, 9).allowsHitTesting(false)
+                  .accessibilityHidden(true)
+              }
+            }.frame(height: 72).overlay(
+              RoundedRectangle(cornerRadius: 6).strokeBorder(Studio.line).allowsHitTesting(false))
+            if model.links.count > 1 {
+              BatchView(model: model, show: show)
+            } else if !model.metadata.isEmpty {
+              Text(model.metadata).font(Studio.font(13)).foregroundStyle(.secondary).textSelection(
+                .enabled)
+            }
+            if model.links.contains(where: { $0.contains("list=") || $0.contains("/playlist") }) {
+              Text(
+                "Une vidéo par lien. Pour une playlist seule, le premier élément sera téléchargé."
+              )
+              .font(Studio.font(12)).foregroundStyle(.secondary)
+            }
+          }
+          OutputControls(
+            options: Binding(get: { model.visibleOptions }, set: model.changeVisibleOptions))
+          Divider()
+          VStack(alignment: .leading, spacing: 10) {
+            Text("Opérations récentes").font(Studio.font(15, .semibold))
+            OperationList(
+              model: model, items: model.recent, show: show, empty: "Aucun téléchargement en cours."
+            )
+          }
+        }.padding(.horizontal, 24).padding(.top, 22).padding(.bottom, 32)
+      }
+    }.font(Studio.font(14))
+  }
+}
+private struct BatchView: View {
+  @ObservedObject var model: Workspace
+  let show: (Sheet) -> Void
+  var body: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 9) {
+        MixedCheck(
+          included: model.selected.count, total: model.links.count,
+          title: "Inclure toutes les sources", toggle: model.toggleAll)
+        Text("\(model.selected.count) sur \(model.links.count) sources").font(
+          Studio.font(13, .medium))
+        Spacer()
+      }.padding(.horizontal, 10).frame(height: 30).background(Studio.settingsPanel)
+      ScrollView {
+        LazyVStack(spacing: 0) {
+          ForEach(model.links, id: \.self) { url in
+            HStack(spacing: 9) {
+              MixedCheck(
+                included: model.draft.rows[url]?.selected == false ? 0 : 1, total: 1,
+                title: "Inclure " + url
+              ) { model.toggle(url) }
+              Button {
+                show(.source(url))
+              } label: {
+                HStack {
+                  Text(url).lineLimit(1).truncationMode(.middle)
+                  Spacer()
+                  Text(model.draft.rows[url]?.options?.label ?? "Options…").font(Studio.font(12))
+                    .foregroundStyle(.secondary)
+                }.contentShape(Rectangle())
+              }.buttonStyle(.plain).help(url).accessibilityLabel("Options de " + url)
+            }.padding(.horizontal, 10).frame(height: 30)
+          }
+        }
+      }.frame(height: CGFloat(min(4, model.links.count)) * 30)
+    }.overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Studio.line).allowsHitTesting(false))
+  }
+}
+struct MixedCheck: View {
+  let included: Int, total: Int, title: String
+  let toggle: () -> Void
+  var body: some View {
+    let allIncluded = Binding(get: { included == total }, set: { _ in toggle() })
+    let anyIncluded = Binding<Bool>.constant(included > 0)
+    Toggle(title, sources: [allIncluded, anyIncluded], isOn: \.self)
+      .labelsHidden().toggleStyle(.checkbox).frame(width: 18)
+      .help(title)
+
+  }
+}
+struct HistoryView: View {
+  @ObservedObject var model: Workspace
+  let show: (Sheet) -> Void
+  var body: some View {
+    VStack(spacing: 0) {
+      PageBar(title: "Historique") {
+        Spacer()
+        Button("Effacer l’historique…") { show(.clear) }.buttonStyle(StudioButton(primary: false))
+          .disabled(!model.operations.contains { !$0.active })
+      }
+      ScrollView {
+        OperationList(
+          model: model, items: model.operations, show: show,
+          empty: model.preferences.keep
+            ? "Aucun téléchargement enregistré." : "La conservation de l’historique est désactivée."
+        )
+        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 24).padding(
+          .vertical, 18)
+      }
+    }.font(Studio.font(14))
+  }
+}
+struct OperationList: View {
+  @ObservedObject var model: Workspace
+  var items: [Operation], show: (Sheet) -> Void, empty: String
+  var body: some View {
+    LazyVStack(alignment: .leading, spacing: 0) {
+      if items.isEmpty { Text(empty).foregroundStyle(.secondary).padding(.vertical, 10) }
+      ForEach(items) { op in
+        HStack(spacing: 12) {
+          VStack(alignment: .leading, spacing: 4) {
+            Text(op.label).font(Studio.font(14, .medium)).lineLimit(1).help(op.label)
+            HStack(spacing: 6) {
+              Circle().fill(
+                op.state == "error" || op.available == false
+                  ? Color.orange : op.state == "done" ? .green : Studio.link
+              ).frame(width: 6, height: 6)
+              Text(op.status)
+              if op.state == "done", let media = op.result { Text(media.summary) }
+            }.font(Studio.font(12)).foregroundStyle(.secondary)
+            if let p = model.progress[op.id], op.active {
+              if !p.summary.isEmpty {
+                Text(p.summary).font(Studio.font(12)).foregroundStyle(.secondary)
+              }
+              if let f = p.fraction {
+                ProgressView(value: f).tint(Studio.primary).frame(maxWidth: 200)
+              }
+            }
+            if op.state == "error" {
+              Text(op.url).lineLimit(1).truncationMode(.middle).help(op.url)
+              Text(op.error?.message ?? "Vérifie le lien.").foregroundStyle(.secondary)
+            }
+          }
+          Spacer(minLength: 4)
+          if op.active {
+            Button("Arrêter") { model.cancel(op) }
+          } else if op.state == "done" && op.available != false {
+            Button("Afficher dans le Finder") { Task { await model.reveal(op) } }
+          } else {
+            Button("Réessayer") { model.retry(op.id) }
+            Button("Corriger…") { show(.retry(op)) }
+          }
+          Button {
+            show(.details(op))
+          } label: {
+            Image(systemName: "ellipsis").accessibilityLabel("Détails de " + op.label)
+          }.help("Détails")
+        }.buttonStyle(StudioButton(primary: false)).padding(.vertical, 10)
+        Divider()
+      }
+    }
+  }
+}
