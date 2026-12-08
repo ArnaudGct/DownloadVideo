@@ -657,6 +657,74 @@ fn reserve_and_rename(source: &Path, destination: &Path) -> io::Result<()> {
         }
     }
 }
+// Across volumes, publish the complete file before removing its source.
+pub fn move_media(source: &Path, expected: Option<&str>, folder: &Path) -> Result<Value, Failure> {
+    let absent = || {
+        fail(
+            "Déplacement",
+            "Le fichier d’origine est introuvable ou a été remplacé.",
+        )
+    };
+    let original = fingerprint(source).ok_or_else(absent)?;
+    if !source.is_absolute()
+        || !folder.is_absolute()
+        || !fs::symlink_metadata(source).is_ok_and(|m| m.is_file())
+        || expected.is_some_and(|id| id != original)
+    {
+        return Err(absent());
+    }
+    let folder = fs::canonicalize(folder).map_err(file_error)?;
+    let target = folder.join(source.file_name().ok_or_else(absent)?);
+    let unchanged = || fingerprint(source).as_ref() == Some(&original);
+    let move_error = |e: io::Error| {
+        if e.kind() == io::ErrorKind::AlreadyExists {
+            fail("Déplacement", "Un fichier du même nom existe déjà dans ce dossier. Choisis un autre dossier ou renomme le fichier existant.")
+        } else {
+            fail("Déplacement", &format!("Déplacement impossible. {e}"))
+        }
+    };
+    let ok = |id: String| json!({"path":target,"fingerprint":id});
+    if fs::canonicalize(source).map_err(file_error)? == target {
+        return Ok(ok(original));
+    }
+    match publish_new(source, &target) {
+        Ok(()) => return Ok(ok(fingerprint(&target).unwrap_or(original))),
+        Err(e) if e.raw_os_error() == Some(libc::EXDEV) => (),
+        Err(e) => return Err(move_error(e)),
+    }
+    let temp = tempfile::Builder::new()
+        .prefix(".downloadvideo-move-")
+        .tempdir_in(&folder)
+        .map_err(move_error)?;
+    let staged = temp.path().join("media");
+    let bytes = fs::copy(source, &staged).map_err(move_error)?;
+    fs::File::open(&staged)
+        .and_then(|f| f.sync_all())
+        .map_err(move_error)?;
+    if fs::metadata(source).map_err(move_error)?.len() != bytes || !unchanged() {
+        return Err(absent());
+    }
+    publish_new(&staged, &target).map_err(move_error)?;
+    let target_id = fingerprint(&target).ok_or_else(absent)?;
+    let removal = if unchanged() {
+        fs::remove_file(source).map_err(move_error)
+    } else {
+        Err(absent())
+    };
+    if let Err(failure) = removal {
+        if fingerprint(&target).as_ref() == Some(&target_id) {
+            fs::remove_file(&target).map_err(|_| {
+                fail(
+                    "Déplacement",
+                    "La suppression n’a pas abouti. Vérifie les deux dossiers avant de réessayer.",
+                )
+            })?;
+        }
+        return Err(failure);
+    }
+    Ok(ok(target_id))
+}
+
 pub fn fingerprint(path: &Path) -> Option<String> {
     let m = fs::metadata(path).ok()?;
     if !m.is_file() || m.len() == 0 {

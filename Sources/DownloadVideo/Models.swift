@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 struct Options: Codable, Equatable {
   var mode = "edit"
@@ -59,6 +60,25 @@ struct Media: Codable {
   var audio: String?
   var sourceVideo: String?
   var videoProcessing: String?
+  var premiereDropDate: Date?
+
+  // Match the file identity recorded by the engine before handing its URL to another app.
+  var readableDragURL: URL? {
+    guard path.hasPrefix("/") else { return nil }
+    let url = URL(fileURLWithPath: path)
+    var info = stat()
+    guard stat(path, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG, info.st_size > 0,
+      FileManager.default.isReadableFile(atPath: path) else { return nil }
+    if let fingerprint {
+      let actual = "\(UInt64(truncatingIfNeeded: info.st_dev))-\(info.st_ino)-\(info.st_size)-\(info.st_mtimespec.tv_nsec)"
+      guard actual == fingerprint else { return nil }
+    }
+    return url
+  }
+  static func isPremiereApplication(_ identifier: String) -> Bool {
+    identifier.range(of: #"^com\.adobe\.premierepro(?:beta)?(?:\.[0-9]+)?$"#,
+      options: [.regularExpression, .caseInsensitive]) != nil
+  }
   var summary: String {
     ([duration.map { String(format: "%.1f s", $0) }] + [video, audio].map { $0?.uppercased() })
       .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")

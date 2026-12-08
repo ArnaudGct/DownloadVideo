@@ -11,8 +11,34 @@ struct SourceTests {
     try testYouTubeQueue()
     try testVersionOneProfile()
     try testFormatsAndRelease()
+    try testPremiereDrag()
     print("Liens, dédoublonnage et profil 1.0 validés.")
   }
+  static func testPremiereDrag() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let file = dir.appendingPathComponent("Plan été #1.mp4")
+    try Data([1]).write(to: file)
+    var media = try JSONDecoder().decode(Media.self, from: JSONEncoder().encode(["path": file.path]))
+    check(media.premiereDropDate, nil)
+    check(media.readableDragURL?.path, file.path)
+    check(Media(path: dir.path).readableDragURL, nil)
+    media.fingerprint = "autre-fichier"
+    check(media.readableDragURL, nil)
+    media.premiereDropDate = Date(timeIntervalSince1970: 100)
+    let stored = try JSONDecoder().decode(Media.self, from: JSONEncoder().encode(media))
+    check(stored.premiereDropDate, media.premiereDropDate)
+    try FileManager.default.removeItem(at: file)
+    check(Media(path: file.path).readableDragURL, nil)
+    for id in ["com.adobe.PremierePro.26", "com.adobe.PremierePro.27", "com.adobe.PremiereProBeta"] {
+      check(Media.isPremiereApplication(id), true)
+    }
+    for id in ["com.apple.finder", "com.adobe.MediaEncoder.26", "com.adobe.PremierePro.27.helper"] {
+      check(Media.isPremiereApplication(id), false)
+    }
+  }
+
   static func testYouTubeQueue() throws {
     let now = Date(timeIntervalSince1970: 0)
     check(YouTubePause(reason: .rate, retryAfter: nil, now: now).until, now.addingTimeInterval(3600))

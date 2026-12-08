@@ -17,6 +17,12 @@ enum Page: String, CaseIterable {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+  weak var workspace: Workspace?
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    guard let workspace, !workspace.movingPaths.isEmpty else { return .terminateNow }
+    workspace.onMovesFinished = { sender.reply(toApplicationShouldTerminate: true) }
+    return .terminateLater
+  }
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
@@ -33,6 +39,7 @@ struct DownloadVideoApp: App {
   var body: some Scene {
     Window("DownloadVideo", id: "main") {
       MainView(model: model)
+        .onAppear { delegate.workspace = model }
         .environmentObject(updates)
         .modifier(UpdatePrompt(updates: updates))
         .environment(\.locale, Locale(identifier: "fr"))

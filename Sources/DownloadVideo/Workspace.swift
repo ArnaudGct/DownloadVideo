@@ -11,6 +11,8 @@ final class Workspace: ObservableObject {
   @Published private(set) var youtubePause: YouTubePause?
   private var resumeTimer: Task<Void, Never>?
   @Published var versions = [EngineVersion]()
+  @Published private(set) var movingPaths = Set<String>()
+  var onMovesFinished: (() -> Void)?
   @Published var notice: String?
   @Published var ready = false
   @Published var clipKey = ""
@@ -184,7 +186,8 @@ final class Workspace: ObservableObject {
     pump()
   }
   func retry(_ id: String, url: String? = nil, directory: String? = nil, options: Options? = nil) {
-    guard !upgradingEngines, let i = index(id), !operations[i].active else { return }
+    guard !upgradingEngines, let i = index(id), !operations[i].active,
+      !isMoving(operations[i]) else { return }
     if let url {
       operations[i].url = url
       operations[i].title = ""
@@ -333,6 +336,20 @@ final class Workspace: ObservableObject {
       }
     } catch { notice = error.localizedDescription }
   }
+  func setPremiereDrop(_ date: Date?, for id: String, media: Media) {
+    guard let i = index(id), operations[i].state == "done",
+      operations[i].result?.path == media.path, operations[i].result?.fingerprint == media.fingerprint
+    else { return }
+    operations[i].result?.premiereDropDate = date
+    save()
+  }
+
+  func missingDragFile(_ id: String, media: Media) {
+    guard let i = index(id), operations[i].result?.path == media.path,
+      operations[i].result?.fingerprint == media.fingerprint else { return }
+    operations[i].available = false
+    notice = "Le fichier a été déplacé, remplacé ou supprimé."
+  }
   func reveal(_ op: Operation) async {
     guard let media = op.result else { return }
     do {
@@ -347,9 +364,46 @@ final class Workspace: ObservableObject {
       NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: media.path)])
     } catch { notice = error.localizedDescription }
   }
-  func chooseFolder(_ initial: String) -> String? {
+  func isMoving(_ op: Operation) -> Bool {
+    op.result.map { movingPaths.contains($0.path) } ?? false
+  }
+
+  func changeLocation(_ op: Operation) async {
+    guard !closing, let i = index(op.id), operations[i].state == "done",
+      let media = operations[i].result, !movingPaths.contains(media.path) else { return }
+    guard let source = media.readableDragURL else { missingDragFile(op.id, media: media); return }
+    let message = media.premiereDropDate == nil ? source.lastPathComponent :
+      "\(source.lastPathComponent)\nSi Premiere Pro signale ce média hors ligne, relie-le à son nouvel emplacement."
+    guard let folder = chooseFolder(source.deletingLastPathComponent().path,
+      title: "Modifier l’emplacement", prompt: "Déplacer", message: message),
+      movingPaths.insert(media.path).inserted else { return }
+    defer {
+      movingPaths.remove(media.path)
+      if movingPaths.isEmpty { onMovesFinished?() }
+    }
+    do {
+      let moved = try await engine.request(Media.self, ["action": "moveMedia", "path": media.path,
+        "fingerprint": media.fingerprint as Any? ?? NSNull(), "directory": folder])
+      for j in operations.indices where operations[j].result?.path == media.path &&
+        (operations[j].result?.fingerprint == nil || operations[j].result?.fingerprint == media.fingerprint) {
+        operations[j].result?.path = moved.path
+        operations[j].result?.fingerprint = moved.fingerprint
+        operations[j].directory = URL(fileURLWithPath: moved.path).deletingLastPathComponent().path
+        operations[j].available = true
+      }
+      save()
+    } catch {
+      notice = error.localizedDescription
+      await refreshAvailability()
+    }
+  }
+
+  func chooseFolder(_ initial: String, title: String = "Dossier de destination",
+    prompt: String? = nil, message: String? = nil) -> String? {
     let panel = NSOpenPanel()
-    panel.title = "Dossier de destination"
+    panel.title = title
+    if let prompt { panel.prompt = prompt }
+    if let message { panel.message = message }
     panel.canChooseDirectories = true
     panel.canChooseFiles = false
     panel.canCreateDirectories = true

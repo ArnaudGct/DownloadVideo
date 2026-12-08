@@ -259,3 +259,27 @@ fn publication_exfat_concurrente_et_nettoyage() {
         _ => panic!("La réservation doit avoir un seul gagnant."),
     }
 }
+
+#[test]
+fn deplacement_fichier_historique() {
+    let source_dir = tempfile::tempdir().unwrap();
+    let dest_dir = tempfile::tempdir().unwrap();
+    let source = source_dir.path().join("Plan été #1.mp4");
+    let target = dest_dir.path().join(source.file_name().unwrap());
+    fs::write(&source, b"source").unwrap();
+    let id = fingerprint(&source).unwrap();
+    let result = move_media(&source, Some(&id), source_dir.path()).unwrap();
+    assert_eq!(result["fingerprint"], id);
+    fs::write(&target, b"homonyme").unwrap();
+    assert!(move_media(&source, Some(&id), dest_dir.path()).is_err());
+    assert_eq!(fs::read(&target).unwrap(), b"homonyme");
+    assert_eq!(fs::read(&source).unwrap(), b"source");
+    fs::remove_file(&target).unwrap();
+    assert!(move_media(&source, Some("remplacé"), dest_dir.path()).is_err());
+    assert!(!target.exists());
+    let moved = move_media(&source, None, dest_dir.path()).unwrap();
+    assert_eq!(fs::read(&target).unwrap(), b"source");
+    assert_eq!(moved["fingerprint"], fingerprint(&target).unwrap());
+    assert!(!source.exists());
+    assert!(move_media(&source, Some(&id), dest_dir.path()).is_err());
+}

@@ -28,6 +28,11 @@ enum Request {
     UpgradeEngines {
         packages: Vec<String>,
     },
+    MoveMedia {
+        path: PathBuf,
+        fingerprint: Option<String>,
+        directory: PathBuf,
+    },
     Availability {
         files: Vec<(PathBuf, Option<String>)>,
     },
@@ -56,6 +61,11 @@ async fn execute(request: Request, job: &Job) -> Result<Value, Failure> {
             Ok(storage::upgrade_packages(&packages).await?.into())
         }
         Request::Versions => Ok(storage::engines().await.into()),
+        Request::MoveMedia {
+            path,
+            fingerprint,
+            directory,
+        } => engine::move_media(&path, fingerprint.as_deref(), &directory),
         Request::Availability { files } => Ok(files
             .iter()
             .map(|(p, expected)| {

@@ -182,6 +182,11 @@ struct OperationList: View {
       if items.isEmpty { Text(empty).foregroundStyle(.secondary).padding(.vertical, 10) }
       ForEach(items) { op in
         HStack(spacing: 12) {
+          if op.state == "done", op.available != false, !model.isMoving(op), let media = op.result {
+            MediaDragHandle(media: media, title: op.label,
+              missing: { model.missingDragFile(op.id, media: media) },
+              delivered: { model.setPremiereDrop(Date(), for: op.id, media: media) })
+          }
           VStack(alignment: .leading, spacing: 4) {
             Text(op.label).font(Studio.font(14, .medium)).lineLimit(1).help(op.label)
             HStack(spacing: 6) {
@@ -189,9 +194,14 @@ struct OperationList: View {
                 op.state == "error" || op.available == false
                   ? Color.orange : op.state == "done" ? .green : Studio.link
               ).frame(width: 6, height: 6)
-              Text(op.status)
+              Text(model.isMoving(op) ? "Déplacement en cours…" : op.status)
               if op.state == "done", let media = op.result { Text(media.summary) }
             }.font(Studio.font(12)).foregroundStyle(.secondary)
+            if let date = op.result?.premiereDropDate {
+              Label("Déposé dans Premiere Pro", systemImage: "checkmark.circle.fill")
+                .font(Studio.font(12, .medium)).foregroundStyle(Studio.link)
+                .help(date.formatted(date: .abbreviated, time: .shortened))
+            }
             if let p = model.progress[op.id], op.active {
               if !p.summary.isEmpty {
                 Text(p.summary).font(Studio.font(12)).foregroundStyle(.secondary)
@@ -206,7 +216,9 @@ struct OperationList: View {
             }
           }
           Spacer(minLength: 4)
-          if op.active {
+          if model.isMoving(op) {
+            ProgressView().controlSize(.small)
+          } else if op.active {
             Button("Arrêter") { model.cancel(op) }
           } else if op.state == "done" && op.available != false {
             Button("Afficher dans le Finder") { Task { await model.reveal(op) } }
@@ -214,12 +226,27 @@ struct OperationList: View {
             Button("Réessayer") { model.retry(op.id) }
             Button("Corriger…") { show(.retry(op)) }
           }
-          Button {
-            show(.details(op))
+          Menu {
+            if op.state == "done", op.available != false, op.result != nil {
+              Button("Modifier l’emplacement…") { Task { await model.changeLocation(op) } }
+            }
+            Button("Détails du téléchargement…") { show(.details(op)) }
+            if let media = op.result, media.premiereDropDate != nil {
+              Button("Effacer le repère Premiere Pro") {
+                model.setPremiereDrop(nil, for: op.id, media: media)
+              }
+            }
           } label: {
-            Image(systemName: "ellipsis").accessibilityLabel("Détails de " + op.label)
-          }.help("Détails")
+            Image(systemName: "ellipsis")
+          }.menuStyle(.button).menuIndicator(.hidden).buttonStyle(StudioButton(primary: false)).fixedSize()
+            .disabled(model.isMoving(op))
+            .accessibilityLabel("Actions de " + op.label).help("Actions du téléchargement")
         }.buttonStyle(StudioButton(primary: false)).padding(.vertical, 10)
+        .contextMenu {
+          if let media = op.result, media.premiereDropDate != nil {
+            Button("Effacer le repère Premiere Pro") { model.setPremiereDrop(nil, for: op.id, media: media) }
+          }
+        }
         Divider()
       }
     }

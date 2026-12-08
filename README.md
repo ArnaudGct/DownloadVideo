@@ -30,6 +30,10 @@ Dans **Réglages → Général → Session YouTube**, sélectionne ton navigateu
 
 Si yt-dlp ne peut pas lire le profil Chrome sur ton Mac et que tu disposes déjà d’un fichier de cookies au format Netscape, sélectionne **Google Chrome → Choisir un fichier…**. Le moteur utilise les entrées YouTube de ce fichier lors du prochain téléchargement qui demande une connexion. Le fichier reste à son emplacement. **Revenir au profil Chrome** retire sa sélection. [Documentation de yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp)
 
+## Glisser un média dans Premiere Pro
+
+Dans Télécharger ou Historique, saisis la vignette du fichier terminé et dépose-la dans un chutier ou sur une timeline. Le geste transmet le fichier local à son emplacement de montage. DownloadVideo affiche **Déposé dans Premiere Pro** lorsque Premiere accepte le dépôt. Le repère appartient à ce téléchargement et reste dans l’historique après relance. Un clic droit sur la ligne permet de l’effacer si tu retires le média du montage.
+
 ## Mises à jour
 
 **Application.** DownloadVideo vérifie sa dernière release stable sur GitHub à l’ouverture, puis au plus toutes les six heures en usage normal. **Réglages → Général → Rechercher les mises à jour** lance une vérification immédiate. Le dialogue propose **Télécharger la mise à jour** ou **Plus tard**. Le second choix reporte le rappel de cette version de 24 heures. Le premier ouvre l’archive dans le navigateur. Après téléchargement, quitte l’app, décompresse l’archive et remplace l’ancien bundle. Le profil est stocké séparément dans Application Support.
@@ -50,3 +54,5 @@ bash scripts/test.sh
 La première commande dépose le bundle signé dans `Essai/DownloadVideo.app`. La seconde teste les modèles Swift, les formats, la lecture de la release, le moteur Rust et la maintenance Homebrew avec un exécutable de test. Pour servir une mire locale, un manifeste DASH et des URL de test, utilise `python3 tests/demo.py`.
 
 La release utilise un tag stable `vX.Y.Z` et une archive nommée `DownloadVideo-X.Y.Z-macOS-arm64.zip` contenant `DownloadVideo.app`. Le bundle embarque la police Outfit et sa licence OFL.
+
+Dans le menu **…** de la ligne, **Modifier l’emplacement…** déplace le fichier vers le dossier choisi. L’historique, la vignette et le Finder utilisent ensuite ce dossier. Un homonyme dans le dossier choisi interrompt le déplacement. Pour un média déjà utilisé dans Premiere, le projet peut demander de relier le fichier.
