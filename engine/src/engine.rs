@@ -621,6 +621,42 @@ fn media_error() -> Failure {
 fn file_error(e: io::Error) -> Failure {
     fail("Destination",&format!("Dossier inaccessible ou écriture impossible ({:?}). Reconnecte le volume ou change le dossier.",e.kind()))
 }
+// Keep the verified media on the same volume and never choose an occupied name.
+fn publish_new(source: &Path, destination: &Path) -> io::Result<()> {
+    use std::{ffi::CString, os::unix::ffi::OsStrExt};
+    let from = CString::new(source.as_os_str().as_bytes())?;
+    let to = CString::new(destination.as_os_str().as_bytes())?;
+    if unsafe { libc::renamex_np(from.as_ptr(), to.as_ptr(), libc::RENAME_EXCL) } == 0 {
+        return Ok(());
+    }
+    let error = io::Error::last_os_error();
+    if error.raw_os_error() != Some(libc::ENOTSUP) && error.raw_os_error() != Some(libc::EOPNOTSUPP)
+    {
+        return Err(error);
+    }
+    reserve_and_rename(source, destination)
+}
+
+// exFAT on macOS supports ordinary rename and exclusive creation, but not RENAME_EXCL.
+fn reserve_and_rename(source: &Path, destination: &Path) -> io::Result<()> {
+    let reservation = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(destination)?;
+    match fs::rename(source, destination) {
+        Ok(()) => Ok(()),
+        Err(error) => {
+            if let (Ok(owned), Ok(current)) =
+                (reservation.metadata(), fs::symlink_metadata(destination))
+            {
+                if owned.dev() == current.dev() && owned.ino() == current.ino() {
+                    let _ = fs::remove_file(destination);
+                }
+            }
+            Err(error)
+        }
+    }
+}
 pub fn fingerprint(path: &Path) -> Option<String> {
     let m = fs::metadata(path).ok()?;
     if !m.is_file() || m.len() == 0 {
@@ -880,9 +916,6 @@ async fn transfer(
     if c.stopped {
         return Err(stopped("Publication"));
     }
-    // renamex_np(RENAME_EXCL) atomically publishes on the destination volume, including external disks.
-    use std::{ffi::CString, os::unix::ffi::OsStrExt};
-    let from = CString::new(out.as_os_str().as_bytes()).unwrap();
     let stem = input
         .file_stem()
         .and_then(|s| s.to_str())
@@ -894,16 +927,15 @@ async fn transfer(
             format!("{stem} ({n}).{ext}")
         };
         let path = dest.join(name);
-        let to = CString::new(path.as_os_str().as_bytes()).unwrap();
-        if unsafe { libc::renamex_np(from.as_ptr(), to.as_ptr(), libc::RENAME_EXCL) } == 0 {
-            c.published = true;
-            return Ok(
-                json!({"path":path,"title":title,"fingerprint":fingerprint(&path),"duration":seconds,"video":v,"audio":a,"sourceVideo":if audio_only {None} else {Some(video)},"videoProcessing":method}),
-            );
-        }
-        let err = io::Error::last_os_error();
-        if err.kind() != io::ErrorKind::AlreadyExists {
-            return Err(file_error(err));
+        match publish_new(&out, &path) {
+            Ok(()) => {
+                c.published = true;
+                return Ok(
+                    json!({"path":path,"title":title,"fingerprint":fingerprint(&path),"duration":seconds,"video":v,"audio":a,"sourceVideo":if audio_only {None} else {Some(video)},"videoProcessing":method}),
+                );
+            }
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(file_error(error)),
         }
     }
     Err(fail(

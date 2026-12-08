@@ -227,3 +227,35 @@ fn fichier_chrome_limite_a_youtube_et_isole_par_tache() {
         assert!(youtube_cookie_file(&path).is_err());
     }
 }
+
+#[test]
+fn publication_exfat_concurrente_et_nettoyage() {
+    let tmp = tempfile::tempdir().unwrap();
+    let output = tmp.path().join("meme-nom.mp4");
+    let missing = tmp.path().join("absent");
+    assert!(reserve_and_rename(&missing, &output).is_err());
+    assert!(!output.exists());
+    let a = tmp.path().join("a");
+    let b = tmp.path().join("b");
+    fs::write(&a, b"A").unwrap();
+    fs::write(&b, b"B").unwrap();
+    let (left, right) = std::thread::scope(|s| {
+        let first = s.spawn(|| reserve_and_rename(&a, &output));
+        let second = s.spawn(|| reserve_and_rename(&b, &output));
+        (first.join().unwrap(), second.join().unwrap())
+    });
+    let content = fs::read(&output).unwrap();
+    match (left, right) {
+        (Ok(()), Err(e)) => {
+            assert_eq!(content, b"A");
+            assert_eq!(e.kind(), io::ErrorKind::AlreadyExists);
+            assert!(b.exists());
+        }
+        (Err(e), Ok(())) => {
+            assert_eq!(content, b"B");
+            assert_eq!(e.kind(), io::ErrorKind::AlreadyExists);
+            assert!(a.exists());
+        }
+        _ => panic!("La réservation doit avoir un seul gagnant."),
+    }
+}
