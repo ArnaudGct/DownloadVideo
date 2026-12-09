@@ -32,7 +32,8 @@ struct SheetContent: View {
           }
         }
         let diagnostic = [
-          op.error?.diagnostic ?? op.status, op.options.label, op.result?.summary, processing,
+          op.error?.diagnostic ?? op.status, op.options.label, op.result?.summary, processing, op.dateText,
+          op.previousError.map { "Dernier échec avant relance — " + ($0.diagnostic ?? $0.message) },
         ]
         .compactMap { $0 }.joined(separator: "\n")
         VStack(alignment: .leading, spacing: 16) {

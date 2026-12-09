@@ -1,0 +1,1759 @@
+yt-dlp 2026.12.06 — 1753 extracteurs, dont 135 signalés en panne.
+2635 hôtes ciblés par le bouton. Les hôtes viennent des exemples d’URL reconnus localement.
+Disponible signifie que l’extracteur est présent et non signalé en panne. Le résultat dépend de la vidéo.
+Une ligne sans domaine peut fonctionner via le clic droit. Les extracteurs génériques peuvent reconnaître d’autres sites.
+
+Extracteur	État	Hôtes repérés
+10play	Disponible	10.com.au, 10play.com.au
+10play:season	Disponible	10.com.au, 10play.com.au
+17live	Disponible	17.live, www.17.live
+17live:clip	Disponible	17.live, www.17.live
+17live:vod	Disponible	17.live, www.17.live
+1News	Disponible	1news.co.nz, onenews.co.nz, www.1news.co.nz, www.onenews.co.nz
+1tv	Disponible	1tv.ru, sport1tv.ru, www.1tv.ru, www.sport1tv.ru
+1tv:live	Disponible	1tv.ru, www.1tv.ru
+20min	En panne	—
+23video	Disponible	bonnier-publications-danmark.23video.com, video.twentythree.net
+247sports	En panne	—
+24tv.ua	Disponible	24tv.ua
+3qsdn	Disponible	playout.3qsdn.com
+3sat	Disponible	3sat.de, www.3sat.de
+4tube	Disponible	4tube.com, m.4tube.com, www.4tube.com
+56.com	Disponible	56.com, www.56.com
+7plus	Disponible	7plus.com.au
+9c9media	Disponible	—
+9gag	Disponible	9gag.com, www.9gag.com
+9News	Disponible	9news.com.au, www.9news.com.au
+9now.com.au	Disponible	9now.com.au, www.9now.com.au
+abc.net.au	Disponible	abc.net.au, www.abc.net.au
+abc.net.au:iview	Disponible	iview.abc.net.au
+abc.net.au:iview:showseries	Disponible	iview.abc.net.au
+abcnews	Disponible	abcnews.go.com
+abcnews:video	Disponible	abcnews.go.com
+abcotvs	Disponible	6abc.com, abc7news.com
+abcotvs:clips	Disponible	clips.abcotvs.com
+AbemaTV	Disponible	abema.tv
+AbemaTVTitle	Disponible	abema.tv
+AcademicEarth:Course	Disponible	academicearth.org, www.academicearth.org
+acast	Disponible	acast.com, embed.acast.com, play.acast.com, shows.acast.com, www.acast.com
+acast:channel	Disponible	acast.com, play.acast.com, shows.acast.com, www.acast.com
+AcFunBangumi	Disponible	www.acfun.cn
+AcFunVideo	Disponible	www.acfun.cn
+ADN	Disponible	animationdigitalnetwork.com, www.animationdigitalnetwork.com
+ADNSeason	Disponible	animationdigitalnetwork.com, www.animationdigitalnetwork.com
+AdobeConnect	En panne	—
+adobetv	Disponible	video.tv.adobe.com
+AdultSwim	Disponible	adultswim.com, www.adultswim.com
+aenetworks	Disponible	aetv.com, fyi.tv, history.com, mylifetime.com, play.aetv.com, play.mylifetime.com, watch.lifetimemovieclub.com, www.aetv.com, www.fyi.tv, www.history.com, www.mylifetime.com
+aenetworks:collection	Disponible	historyvault.com, watch.historyvault.com, www.historyvault.com
+aenetworks:show	Disponible	history.com, www.history.com
+AeonCo	Disponible	aeon.co, www.aeon.co
+agalega:videos	Disponible	agalega.gal, www.agalega.gal
+AitubeKZVideo	Disponible	aitube.kz
+Alibaba	Disponible	alibaba.com, www.alibaba.com
+AliExpressLive	Disponible	live.aliexpress.com
+AlJazeera	Disponible	balkans.aljazeera.net
+Allocine	Disponible	allocine.fr, www.allocine.fr
+Allstar	Disponible	allstar.gg, www.allstar.gg
+AllstarProfile	Disponible	allstar.gg, www.allstar.gg
+AlphaPorno	Disponible	alphaporno.com, www.alphaporno.com
+altcensored	Disponible	altcensored.com, www.altcensored.com
+altcensored:channel	Disponible	altcensored.com, www.altcensored.com
+Alura	Disponible	cursos.alura.com.br
+AluraCourse	Disponible	cursos.alura.com.br
+AmadeusTV	Disponible	amadeus.tv, www.amadeus.tv
+Amara	Disponible	amara.org, www.amara.org
+AmazonMiniTV	Disponible	amazon.in, www.amazon.in
+amazonminitv:season	Disponible	—
+amazonminitv:series	Disponible	—
+AmazonReviews	Disponible	amazon.com, amazon.in, www.amazon.com, www.amazon.in
+AmazonStore	Disponible	amazon.co.uk, amazon.com, amazon.es, amazon.in, www.amazon.co.uk, www.amazon.com, www.amazon.es, www.amazon.in
+AMCNetworks	Disponible	amc.com, bbcamerica.com, ifc.com, sundancetv.com, wetv.com, www.amc.com, www.bbcamerica.com, www.ifc.com, www.sundancetv.com, www.wetv.com
+AmericasTestKitchen	Disponible	americastestkitchen.com, cookscountry.com, cooksillustrated.com, www.americastestkitchen.com, www.cookscountry.com, www.cooksillustrated.com
+AmericasTestKitchenSeason	Disponible	americastestkitchen.com, cookscountry.com, cooksillustrated.com, www.americastestkitchen.com, www.cookscountry.com, www.cooksillustrated.com
+AmHistoryChannel	Disponible	ahctv.com, www.ahctv.com
+anderetijden	Disponible	anderetijden.nl, www.anderetijden.nl
+Angel	Disponible	angel.com, www.angel.com
+AnimalPlanet	Disponible	animalplanet.com, www.animalplanet.com
+ant1newsgr:article	Disponible	ant1news.gr, www.ant1news.gr
+ant1newsgr:embed	Disponible	antenna.gr, www.antenna.gr
+antenna:watch	Disponible	ant1news.gr, antenna.gr, www.ant1news.gr, www.antenna.gr
+Anvato	Disponible	—
+aol.com	En panne	—
+APA	Disponible	uvp-apapublisher.sf.apa.at, uvp-kleinezeitung.sf.apa.at, uvp-rma.sf.apa.at, uvp.apa.at
+Aparat	Disponible	aparat.com, www.aparat.com
+apple:music:connect	Disponible	music.apple.com
+apple:podcasts	Disponible	podcasts.apple.com
+archive.org	Disponible	archive.org, www.archive.org
+ArcPublishing	Disponible	—
+ARDAudiothek	Disponible	ardaudiothek.de, ardsounds.de, www.ardaudiothek.de, www.ardsounds.de
+ARDAudiothekPlaylist	Disponible	ardaudiothek.de, ardsounds.de, www.ardaudiothek.de, www.ardsounds.de
+ARDMediathek	Disponible	ardmediathek.de, beta.ardmediathek.de, www.ardmediathek.de
+ARDMediathekCollection	Disponible	ardmediathek.de, www.ardmediathek.de
+Art19	Disponible	art19.com, rss.art19.com, www.art19.com
+Art19Show	Disponible	art19.com, rss.art19.com, www.art19.com
+arte.sky.it	Disponible	arte.sky.it
+ArteTV	Disponible	api.arte.tv, arte.tv, www.arte.tv
+ArteTVCategory	Disponible	arte.tv, www.arte.tv
+ArteTVEmbed	Disponible	arte.tv, www.arte.tv
+ArteTVPlaylist	Disponible	arte.tv, www.arte.tv
+asobichannel	Disponible	asobichannel.asobistore.jp
+asobichannel:tag	Disponible	asobichannel.asobistore.jp
+AsobiStage	Disponible	asobistage.asobistore.jp
+AtresPlayer	Disponible	atresplayer.com, www.atresplayer.com
+AtScaleConfEvent	Disponible	atscaleconference.com, www.atscaleconference.com
+AudiMedia	Disponible	audi-mediacenter.com, www.audi-mediacenter.com
+AudioBoom	Disponible	audioboom.com, www.audioboom.com
+Audiodraft:custom	Disponible	nokiatune.audiodraft.com, timferriss.audiodraft.com, vikinggrace.audiodraft.com
+Audiodraft:generic	Disponible	www.audiodraft.com
+audiomack	Disponible	audiomack.com, www.audiomack.com
+audiomack:album	Disponible	audiomack.com, www.audiomack.com
+Audius	Disponible	audius.co, www.audius.co
+audius:artist	Disponible	audius.co
+audius:playlist	Disponible	audius.co, www.audius.co
+audius:track	Disponible	—
+AZMedien	Disponible	telebaern.tv, tv.telezueri.ch, www.telebaern.tv
+BaiduVideo	Disponible	v.baidu.com
+BanBye	Disponible	banbye.com, www.banbye.com
+BanByeChannel	Disponible	banbye.com, www.banbye.com
+Bandcamp	Disponible	benprunty.bandcamp.com, diskotopia.bandcamp.com, relapsealumni.bandcamp.com, youtube-dl.bandcamp.com
+Bandcamp:album	Disponible	blazo.bandcamp.com, insulters.bandcamp.com, jstrecords.bandcamp.com, nightbringer.bandcamp.com
+Bandcamp:user	Disponible	adrianvonziegler.bandcamp.com, coldworldofficial.bandcamp.com, dotscale.bandcamp.com, nightcallofficial.bandcamp.com, nuclearwarnowproductions.bandcamp.com, steviasphere.bandcamp.com
+Bandcamp:weekly	Disponible	bandcamp.com, www.bandcamp.com
+Bandlab	Disponible	bandlab.com, www.bandlab.com
+BandlabPlaylist	Disponible	bandlab.com, www.bandlab.com
+BannedVideo	Disponible	banned.video, www.banned.video
+bbc	Disponible	bbc.co.uk, bbc.com, www.bbc.co.uk, www.bbc.com
+bbc.co.uk	Disponible	bbc.co.uk, www.bbc.co.uk
+bbc.co.uk:article	Disponible	bbc.co.uk, www.bbc.co.uk
+bbc.co.uk:iplayer:episodes	Disponible	bbc.co.uk, www.bbc.co.uk
+bbc.co.uk:iplayer:group	Disponible	bbc.co.uk, www.bbc.co.uk
+bbc.co.uk:playlist	Disponible	bbc.co.uk, www.bbc.co.uk
+BBVTV	Disponible	bbv-tv.net, www.bbv-tv.net
+BBVTVLive	Disponible	bbv-tv.net, www.bbv-tv.net
+BBVTVRecordings	Disponible	bbv-tv.net, www.bbv-tv.net
+BeaconTv	Disponible	beacon.tv, www.beacon.tv
+Beatport	Disponible	beatport.com, www.beatport.com
+Beeg	Disponible	beeg.com, www.beeg.com
+BehindKink	En panne	—
+BerufeTV	Disponible	web.arbeitsagentur.de
+Bet	Disponible	bet.com, www.bet.com
+bfi:player	En panne	—
+bfmtv	Disponible	bfmtv.com, www.bfmtv.com
+bfmtv:article	Disponible	bfmtv.com, rmc.bfmtv.com, www.bfmtv.com
+bfmtv:live	Disponible	bfmtv.com, www.bfmtv.com
+bibeltv:live	Disponible	bibeltv.de, www.bibeltv.de
+bibeltv:series	Disponible	bibeltv.de, www.bibeltv.de
+bibeltv:video	Disponible	bibeltv.de, www.bibeltv.de
+Bigo	Disponible	bigo.tv, www.bigo.tv
+Bild	Disponible	bild.de, www.bild.de
+BiliBili	Disponible	bilibili.com, www.bilibili.com
+Bilibili category extractor	Disponible	bilibili.com, www.bilibili.com
+BilibiliAudio	Disponible	bilibili.com, www.bilibili.com
+BilibiliAudioAlbum	Disponible	bilibili.com, www.bilibili.com
+BiliBiliBangumi	Disponible	bilibili.com, www.bilibili.com
+BiliBiliBangumiMedia	Disponible	bilibili.com, www.bilibili.com
+BiliBiliBangumiSeason	Disponible	bilibili.com, www.bilibili.com
+BilibiliCheese	Disponible	bilibili.com, www.bilibili.com
+BilibiliCheeseSeason	Disponible	bilibili.com, www.bilibili.com
+BilibiliCollectionList	Disponible	space.bilibili.com
+BiliBiliDynamic	Disponible	t.bilibili.com
+BilibiliFavoritesList	Disponible	bilibili.com, space.bilibili.com, www.bilibili.com
+BiliBiliPlayer	Disponible	player.bilibili.com
+BilibiliPlaylist	Disponible	bilibili.com, www.bilibili.com
+BiliBiliSearch	Disponible	—
+BilibiliSeriesList	Disponible	space.bilibili.com
+BilibiliSpaceAudio	Disponible	space.bilibili.com
+BilibiliSpaceVideo	Disponible	space.bilibili.com
+BilibiliWatchlater	Disponible	bilibili.com, www.bilibili.com
+BiliIntl	Disponible	bilibili.tv, biliintl.com, www.bilibili.tv, www.biliintl.com
+biliIntl:series	Disponible	bilibili.tv, biliintl.com, www.bilibili.tv, www.biliintl.com
+BiliLive	Disponible	live.bilibili.com
+BioBioChileTV	Disponible	tv.biobiochile.cl, www.biobiochile.cl
+Biography	Disponible	biography.com, www.biography.com
+BitChute	Disponible	bitchute.com, old.bitchute.com, www.bitchute.com
+BitChuteChannel	Disponible	bitchute.com, old.bitchute.com, www.bitchute.com
+Bitmovin	Disponible	streams.bitmovin.com
+BlackboardCollaborate	Disponible	au.bbcollab.com, ca.bbcollab.com, eu.bbcollab.com, us-lti.bbcollab.com, us.bbcollab.com
+BlackboardCollaborateLaunch	Disponible	au.bbcollab.com, eu.bbcollab.com, us.bbcollab.com
+BleacherReport	En panne	—
+BleacherReportCMS	En panne	—
+blerp	Disponible	blerp.com, www.blerp.com
+Blob	Disponible	—
+blogger.com	Disponible	blogger.com, www.blogger.com
+Bloomberg	Disponible	bloomberg.com, www.bloomberg.com
+Bluesky	Disponible	bsky.app, main.bsky.dev, www.bsky.app
+BongaCams	Disponible	cn.bongacams.com, de.bongacams.com, de.bongacams.net
+Boosty	Disponible	boosty.to, www.boosty.to
+BostonGlobe	Disponible	bostonglobe.com, www.bostonglobe.com
+Box	Disponible	mlssoccer.app.box.com, thejacksonlaboratory.ent.box.com, utexas.app.box.com
+BoxCastVideo	Disponible	boxcast.tv
+Bpb	Disponible	bpb.de, www.bpb.de
+BR	En panne	—
+BrainPOP	Disponible	brainpop.com, www.brainpop.com
+BrainPOPELL	Disponible	ell.brainpop.com
+BrainPOPEsp	Disponible	esp.brainpop.com
+BrainPOPFr	Disponible	fr.brainpop.com
+BrainPOPIl	Disponible	il.brainpop.com
+BrainPOPJr	Disponible	jr.brainpop.com
+BravoTV	Disponible	bravotv.com, oxygen.com, www.bravotv.com, www.oxygen.com
+BreitBart	Disponible	breitbart.com, www.breitbart.com
+brightcove:legacy	Disponible	c.brightcove.com, link.brightcove.com
+brightcove:new	Disponible	players.brightcove.net
+Brilliantpala:Classes	Disponible	classes.brilliantpala.org
+Brilliantpala:Elearn	Disponible	elearn.brilliantpala.org
+bt:article	Disponible	bt.no, www.bt.no
+bt:vestlendingen	Disponible	bt.no, www.bt.no
+BTVPlus	Disponible	btvplus.bg, www.btvplus.bg
+Bundesliga	Disponible	bundesliga.com, www.bundesliga.com
+Bundestag	Disponible	dbtg.tv, www.bundestag.de
+BunnyCdn	Disponible	iframe.mediadelivery.net, player.mediadelivery.net
+BusinessInsider	Disponible	businessinsider.com, businessinsider.nl, uk.businessinsider.com, www.businessinsider.com, www.businessinsider.nl
+BuzzFeed	Disponible	buzzfeed.com, www.buzzfeed.com
+BYUtv	En panne	—
+Caltrans	Disponible	cwwp2.dot.ca.gov
+CAM4	Disponible	cam4.com, www.cam4.com
+CamFMEpisode	Disponible	camfm.co.uk
+CamFMShow	Disponible	camfm.co.uk
+CamModels	Disponible	cammodels.com, www.cammodels.com
+Camsoda	Disponible	www.camsoda.com
+CamtasiaEmbed	Disponible	—
+Canal1	Disponible	canal1.com.co, noticias.canal1.com.co
+CanalAlpha	Disponible	canalalpha.ch, www.canalalpha.ch
+canalc2.tv	Disponible	archives-canalc2.u-strasbg.fr, canalc2.tv, www.canalc2.tv
+Canalplus	Disponible	mycanal.fr, piwiplus.fr, www.mycanal.fr, www.piwiplus.fr
+Canalsurmas	Disponible	canalsurmas.es, www.canalsurmas.es
+CaracolTvPlay	Disponible	play.caracoltv.com
+cbc.ca	Disponible	cbc.ca, www.cbc.ca
+cbc.ca:listen	Disponible	cbc.ca, www.cbc.ca
+cbc.ca:player	Disponible	cbc.ca, www.cbc.ca
+cbc.ca:player:playlist	Disponible	cbc.ca, www.cbc.ca
+CBS	En panne	—
+CBSLocal	Disponible	cbsnews.com, www.cbsnews.com
+CBSLocalArticle	Disponible	cbsnews.com, www.cbsnews.com
+CBSLocalLive	Disponible	cbsnews.com, www.cbsnews.com
+cbsnews	Disponible	cbsnews.com, www.cbsnews.com
+cbsnews:embed	Disponible	cbsnews.com, www.cbsnews.com
+cbsnews:live	Disponible	cbsnews.com, www.cbsnews.com
+cbsnews:livevideo	Disponible	cbsnews.com, www.cbsnews.com
+cbssports	En panne	—
+cbssports:embed	En panne	—
+CCMA	Disponible	3cat.cat, www.3cat.cat
+CCTV	Disponible	cctv.cntv.cn, english.cntv.cn, ent.cntv.cn, ncpa-classic.com, news.cctv.com, sports.cntv.cn, tv.cctv.com, tv.cntv.cn, www.ncpa-classic.com
+CDA	Disponible	cda.pl, ebd.cda.pl, m.cda.pl, www.cda.pl
+CDAFolder	Disponible	cda.pl, m.cda.pl, www.cda.pl
+Cellebrite	Disponible	cellebrite.com
+CeskaTelevize	Disponible	ceskatelevize.cz, www.ceskatelevize.cz
+CGTN	Disponible	news.cgtn.com
+CharlieRose	Disponible	charlierose.com, www.charlierose.com
+Chaturbate	Disponible	chaturbate.com, chaturbate.eu, chaturbate.global, en.chaturbate.com, www.chaturbate.com, www.chaturbate.eu, www.chaturbate.global
+Chilloutzone	Disponible	chilloutzone.net, www.chilloutzone.net
+chzzk:live	Disponible	chzzk.naver.com
+chzzk:video	Disponible	chzzk.naver.com
+cielotv.it	Disponible	cielotv.it, www.cielotv.it
+Cinemax	En panne	—
+CinetecaMilano	Disponible	cinetecamilano.it, www.cinetecamilano.it
+Cineverse	Disponible	www.asiancrush.com, www.retrocrush.tv
+CineverseDetails	Disponible	www.asiancrush.com, www.retrocrush.tv
+CiscoLiveSearch	Disponible	ciscolive.cisco.com, ciscolive.com, www.ciscolive.com
+CiscoLiveSession	Disponible	ciscolive.cisco.com, ciscolive.com, www.ciscolive.com
+ciscowebex	Disponible	demosubdomain.webex.com
+CJSW	Disponible	cjsw.com, www.cjsw.com
+Clipchamp	Disponible	clipchamp.com, www.clipchamp.com
+ClipRs	En panne	—
+CloserToTruth	En panne	—
+CloudflareStream	Disponible	cloudflarestream.com, customer-aw5py76sw8wyqzmh.cloudflarestream.com, embed.cloudflarestream.com, embed.videodelivery.net, watch.cloudflarestream.com
+CloudyCDN	Disponible	embed.backscreen.com, embed.cloudycdn.services
+Clubic	En panne	—
+Clyp	Disponible	clyp.it, www.clyp.it
+CNBCVideo	Disponible	cnbc.com, www.cnbc.com
+CNN	Disponible	cnn.com, cnnespanol.cnn.com, edition.cnn.com, www.cnn.com
+CNNIndonesia	Disponible	www.cnnindonesia.com
+ComedyCentral	Disponible	cc.com, www.cc.com
+CommonMistakes	Disponible	—
+ConanClassic	En panne	—
+CondeNast	Disponible	player-backend.cnevids.com, player.cnevids.com, video.gq.com, video.wired.com, www.vanityfair.com
+CookingChannel	Disponible	watch.cookingchanneltv.com
+Corus	Disponible	bigbrothercanada.ca, disneychannel.ca, etcanada.com, foodnetwork.ca, hgtv.ca, history.ca, seriesplus.com, showcase.ca, www.bigbrothercanada.ca, www.disneychannel.ca, www.etcanada.com, www.foodnetwork.ca, www.hgtv.ca, www.history.ca, www.seriesplus.com, www.showcase.ca
+Coub	Disponible	c-cdn.coub.com, coub.com
+CozyTV	Disponible	cozy.tv, www.cozy.tv
+cp24	Disponible	cp24.com, www.cp24.com
+cpac	Disponible	cpac.ca, www.cpac.ca
+cpac:playlist	Disponible	cpac.ca, www.cpac.ca
+Cracked	Disponible	cracked.com, www.cracked.com
+Craftsy	Disponible	www.craftsy.com
+croatian.film	Disponible	croatian.film, www.croatian.film
+CrooksAndLiars	Disponible	embed.crooksandliars.com
+CrowdBunker	Disponible	crowdbunker.com, www.crowdbunker.com
+CrowdBunkerChannel	Disponible	crowdbunker.com, www.crowdbunker.com
+Crtvg	Disponible	crtvg.es, www.crtvg.es
+CSpan	Disponible	c-span.org, www.c-span.org
+CSpanCongress	Disponible	c-span.org, www.c-span.org
+CtsNews	Disponible	news.cts.com.tw
+CTVNews	Disponible	barrie.ctvnews.ca, ctvnews.ca, ottawa.ctvnews.ca, stox.ctvnews.ca, vancouverisland.ctvnews.ca, www.ctvnews.ca
+cu.ntv.co.jp	Disponible	cu.ntv.co.jp
+CultureUnplugged	Disponible	cultureunplugged.com, www.cultureunplugged.com
+curiositystream	Disponible	app.curiositystream.com
+curiositystream:collections	Disponible	curiositystream.com
+curiositystream:series	Disponible	curiositystream.com
+Cybrary	Disponible	app.cybrary.it
+CybraryCourse	Disponible	app.cybrary.it
+DacastPlaylist	Disponible	iframe.dacast.com
+DacastVOD	Disponible	iframe.dacast.com
+DagelijkseKost	Disponible	dagelijksekost.een.be
+DailyMail	Disponible	dailymail.co.uk, www.dailymail.co.uk
+dailymotion	Disponible	dai.ly, dailymotion.com, geo.dailymotion.com, lequipe.fr, www.dailymotion.com, www.lequipe.fr
+dailymotion:playlist	Disponible	dailymotion.com, www.dailymotion.com
+dailymotion:search	Disponible	dailymotion.com, www.dailymotion.com
+dailymotion:user	Disponible	dailymotion.com, www.dailymotion.com
+DailyWire	Disponible	www.dailywire.com
+DailyWirePodcast	Disponible	www.dailywire.com
+damtomo:record	Disponible	clubdam.com, www.clubdam.com
+damtomo:video	Disponible	clubdam.com, www.clubdam.com
+dangalplay	Disponible	dangalplay.com, www.dangalplay.com
+dangalplay:season	Disponible	dangalplay.com, www.dangalplay.com
+daum.net	Disponible	m.tvpot.daum.net, tvpot.daum.net, videofarm.daum.net
+daum.net:clip	Disponible	m.tvpot.daum.net, tvpot.daum.net
+daum.net:playlist	Disponible	tvpot.daum.net
+daum.net:user	Disponible	m.tvpot.daum.net, tvpot.daum.net
+daystar:clip	Disponible	player.daystar.tv
+DBTV	Disponible	dagbladet.no, www.dagbladet.no
+DctpTv	Disponible	dctp.tv, www.dctp.tv
+democracynow	Disponible	democracynow.org, www.democracynow.org
+DestinationAmerica	Disponible	destinationamerica.com, www.destinationamerica.com
+DetikEmbed	Disponible	—
+DeuxM	Disponible	2m.ma, www.2m.ma
+DeuxMNews	Disponible	2m.ma, www.2m.ma
+DHM	En panne	—
+DigitalConcertHall	Disponible	digitalconcerthall.com, www.digitalconcerthall.com
+DigitallySpeaking	En panne	—
+Digiteka	Disponible	ultimedia.com, www.ultimedia.com
+Digiview	Disponible	ladigitale.dev, www.ladigitale.dev
+DiscogsReleasePlaylist	Disponible	discogs.com, www.discogs.com
+DiscoveryLife	Disponible	discoverylife.com, www.discoverylife.com
+DiscoveryNetworksDe	Disponible	dmax.de, tlc.de, www.dmax.de, www.tlc.de
+DiscoveryPlus	Disponible	discoveryplus.com, www.discoveryplus.com
+DiscoveryPlusIndia	Disponible	discoveryplus.in, www.discoveryplus.in
+DiscoveryPlusIndiaShow	Disponible	discoveryplus.in, www.discoveryplus.in
+DiscoveryPlusItaly	Disponible	discoveryplus.com, www.discoveryplus.com
+DiscoveryPlusItalyShow	Disponible	discoveryplus.it, www.discoveryplus.it
+Disney	Disponible	disneychannel.de, disneyjunior.disney.com, disneyjunior.en.disneyme.com, spiderman.marvelkids.com, starwars.com, video.disney.com, video.disneyturkiye.com.tr, video.en.disneyme.com, videos.disneylatino.com, www.disneychannel.de, www.starwars.com
+dlf	Disponible	deutschlandfunk.de, www.deutschlandfunk.de
+dlf:corpus	Disponible	deutschlandfunk.de, www.deutschlandfunk.de
+dlive:stream	Disponible	—
+dlive:vod	Disponible	dlive.tv, www.dlive.tv
+Douyin	Disponible	douyin.com, www.douyin.com
+DouyuShow	Disponible	v.douyu.com, vmobile.douyu.com
+DouyuTV	Disponible	douyu.com, douyutv.com, www.douyu.com, www.douyutv.com
+DPlay	Disponible	discoveryplus.dk, discoveryplus.es, discoveryplus.fi, discoveryplus.it, discoveryplus.no, discoveryplus.se, dplay.dk, dplay.fi, dplay.jp, dplay.no, dplay.se, es.dplay.com, it.dplay.com, www.discoveryplus.dk, www.discoveryplus.es, www.discoveryplus.fi, www.discoveryplus.it, www.discoveryplus.no, www.discoveryplus.se, www.dplay.dk, www.dplay.fi, www.dplay.jp, www.dplay.no, www.dplay.se
+DRBonanza	Disponible	dr.dk, www.dr.dk
+DRM	Disponible	6play.fr, aha.video, amazon.co.jp, artstation.com, b-ch.com, beta.crunchyroll.com, channel4.com, channel5.com, crackle.com, crunchyroll.com, ctv.ca, cwseed.com, cwtv.com, cwtvpr.com, deezer.com, disneyplus.com, fod.fujitv.co.jp, front.njpwworld.com, hsesn.apps.disneyplus.com, hulu.com, joyn.de, m.sonycrackle.com, mech-plus.com, mediasetinfinity.es, mubi.com, music.amazon.co.jp, noovo.ca, nowtv.it, oneplus.ch, open.spotify.com, paramountplus.com, peacocktv.com, philo.com, play.rtl.hr, plus.rtl.de, primevideo.com, qub.ca, resource.inkryptvideos.com, rtlmost.hu, rtlplay.be, tsn.ca, tv.apple.com, tv.rakuten.co.jp, tv5mondeplus.com, tvnz.co.nz, video.unext.jp, viki.com, vootkids.com, watch.mech-plus.com, watch.njpwworld.com, watch.telusoriginals.com, www.6play.fr, www.aha.video, www.amazon.co.jp, www.artstation.com, www.b-ch.com, www.channel4.com, www.channel5.com, www.crackle.com, www.crunchyroll.com, www.ctv.ca, www.cwseed.com, www.cwtv.com, www.cwtvpr.com, www.deezer.com, www.disneyplus.com, www.hulu.com, www.joyn.de, www.mech-plus.com, www.mediasetinfinity.es, www.mubi.com, www.noovo.ca, www.nowtv.it, www.oneplus.ch, www.paramountplus.com, www.peacocktv.com, www.philo.com, www.primevideo.com, www.qub.ca, www.rtlmost.hu, www.rtlplay.be, www.tsn.ca, www.tv5mondeplus.com, www.tvnz.co.nz, www.viki.com, www.vootkids.com, www.web.nhk, www.zee5.com, zee5.com
+Dropbox	Disponible	dropbox.com, www.dropbox.com
+Dropout	Disponible	watch.dropout.tv
+DropoutSeason	Disponible	watch.dropout.tv
+DrTalks	Disponible	drtalks.com, www.drtalks.com
+DrTuber	Disponible	drtuber.com, m.drtuber.com, www.drtuber.com
+drtv	Disponible	dr-massive.com, dr.dk, www.dr-massive.com, www.dr.dk
+drtv:live	Disponible	dr.dk, www.dr.dk
+drtv:season	Disponible	dr.dk, www.dr.dk
+drtv:series	Disponible	dr.dk, www.dr.dk
+DTube	En panne	—
+Dumpert	Disponible	dumpert.nl, legacy.dumpert.nl, www.dumpert.nl
+Duoplay	Disponible	duoplay.ee
+dvtv	Disponible	video.aktualne.cz
+dw	En panne	—
+dw:article	En panne	—
+dzen.ru	Disponible	dzen.ru, zen.yandex.ru
+dzen.ru:channel	Disponible	dzen.ru, zen.yandex.ru
+EbaumsWorld	Disponible	ebaumsworld.com, www.ebaumsworld.com
+Ebay	Disponible	ebay.com, www.ebay.com
+ebay:live	Disponible	ebay.com, www.ebay.com
+egghead:course	Disponible	app.egghead.io, egghead.io
+egghead:lesson	Disponible	app.egghead.io, egghead.io
+eggs:artist	Disponible	eggs.mu
+eggs:single	Disponible	eggs.mu
+EinsUndEinsTV	Disponible	1und1.tv, www.1und1.tv
+EinsUndEinsTVLive	Disponible	1und1.tv, www.1und1.tv
+EinsUndEinsTVRecordings	Disponible	1und1.tv, www.1und1.tv
+ElementorEmbed	Disponible	—
+Elonet	Disponible	elonet.finna.fi
+ElPais	Disponible	blogs.elpais.com, elcomidista.elpais.com, elpais.com, epv.elpais.com, www.elpais.com
+ElTreceTV	Disponible	eltrecetv.com.ar, www.eltrecetv.com.ar
+Embedly	Disponible	cdn.embedly.com
+EMPFlix	Disponible	empflix.com, www.empflix.com
+Epicon	Disponible	epicon.in, www.epicon.in
+EpiconSeries	Disponible	epicon.in, www.epicon.in
+EpidemicSound	Disponible	epidemicsound.com, www.epidemicsound.com
+eplus	Disponible	live.eplus.jp
+Epoch	Disponible	www.theepochtimes.com
+Eporner	Disponible	eporner.com, www.eporner.com
+Erocast	Disponible	erocast.me, www.erocast.me
+EroProfile	Disponible	eroprofile.com, www.eroprofile.com
+EroProfile:album	Disponible	eroprofile.com, www.eroprofile.com
+ERRArhiiv	Disponible	arhiiv.err.ee
+ERRJupiter	Disponible	jupiter.err.ee, jupiterpluss.err.ee, lasteekraan.err.ee
+ertflix	Disponible	www.ertflix.gr
+ertflix:codename	Disponible	—
+ertwebtv:embed	Disponible	www.ert.gr
+ESPN	Disponible	broadband.espn.go.com, cdn.espn.go.com, espn.com, espn.go.com, nonredline.sports.espn.go.com, www.espn.com, www.espnfc.com, www.espnfc.us
+ESPNArticle	Disponible	espn.go.com
+ESPNCricInfo	Disponible	espncricinfo.com, www.espncricinfo.com
+EttuTv	Disponible	ettu.tv, www.ettu.tv
+Europa	En panne	—
+EuroParlWebstream	Disponible	multimedia.europarl.europa.eu
+EuropeanTour	Disponible	europeantour.com, www.europeantour.com
+Eurosport	Disponible	eurosport.com, eurosport.com.tr, eurosport.de, eurosport.dk, eurosport.es, eurosport.fr, eurosport.hu, eurosport.it, eurosport.nl, eurosport.no, eurosport.ro, eurosport.tvn24.pl, www.eurosport.com, www.eurosport.com.tr, www.eurosport.de, www.eurosport.dk, www.eurosport.es, www.eurosport.fr, www.eurosport.hu, www.eurosport.it, www.eurosport.nl, www.eurosport.no, www.eurosport.ro
+EUScreen	Disponible	euscreen.eu, www.euscreen.eu
+EWETV	Disponible	tvonline.ewe.de
+EWETVLive	Disponible	tvonline.ewe.de
+EWETVRecordings	Disponible	tvonline.ewe.de
+Expressen	Disponible	di.se, expressen.se, www.di.se, www.expressen.se
+facebook	Disponible	facebook.com, m.facebook.com, www.facebook.com, zh-hk.facebook.com
+facebook:ads	Disponible	es-la.facebook.com, facebook.com, m.facebook.com, www.facebook.com
+facebook:reel	Disponible	facebook.com, www.facebook.com
+FacebookPluginsVideo	Disponible	facebook.com, www.facebook.com
+FacebookRedirectURL	Disponible	facebook.com, www.facebook.com
+fancode:live	En panne	—
+fancode:vod	En panne	—
+Fathom	Disponible	fathom.video, www.fathom.video
+Faulio	Disponible	aloula.sba.sa, bahry.com, maraya.sba.net.ae, sat7plus.org
+FaulioLive	Disponible	aloula.sba.sa, bahry.com, maraya.sba.net.ae, sat7plus.org
+faz.net	Disponible	faz.net, www.faz.net
+fc2	Disponible	video.fc2.com
+fc2:embed	Disponible	video.fc2.com
+fc2:live	Disponible	live.fc2.com
+Fczenit	Disponible	fc-zenit.ru, www.fc-zenit.ru
+Fifa	Disponible	www.fifa.com
+FilmArchiv	Disponible	filmarchiv.at, www.filmarchiv.at
+filmon	Disponible	filmon.com, www.filmon.com
+filmon:channel	Disponible	filmon.com, www.filmon.com
+Filmweb	Disponible	filmweb.no, www.filmweb.no
+FiveThirtyEight	Disponible	fivethirtyeight.com, www.fivethirtyeight.com
+FiveTV	Disponible	5-tv.ru, www.5-tv.ru
+Flickr	Disponible	flickr.com, www.flickr.com
+Floatplane	Disponible	beta.floatplane.com, floatplane.com, www.floatplane.com
+FloatplaneChannel	Disponible	beta.floatplane.com, floatplane.com, www.floatplane.com
+Folketinget	En panne	—
+FoodNetwork	Disponible	watch.foodnetwork.com
+FootyRoom	Disponible	footyroom.com
+Formula1	Disponible	formula1.com, www.formula1.com
+FOX	Disponible	fox.com, foxsports.com, www.fox.com, www.foxsports.com
+FOX9	Disponible	—
+FOX9News	Disponible	fox9.com, www.fox9.com
+foxnews	Disponible	video.foxbusiness.com, video.foxnews.com, video.insider.foxnews.com
+foxnews:article	Disponible	foxnews.com, insider.foxnews.com, www.foxnews.com
+FoxNewsVideo	Disponible	foxnews.com, www.foxnews.com
+FoxSports	Disponible	foxsports.com, www.foxsports.com
+fptplay	Disponible	fptplay.vn
+FrancaisFacile	Disponible	francaisfacile.rfi.fr
+FranceCulture	Disponible	radiofrance.fr, www.radiofrance.fr
+franceinfo	Disponible	france3-regions.francetvinfo.fr, www.franceinfo.fr, www.francetvinfo.fr
+francetv	Disponible	—
+francetv:site	Disponible	france.tv, mobile.france.tv, www.france.tv
+Freesound	Disponible	freesound.org, www.freesound.org
+freespeech.org	Disponible	freespeech.org, www.freespeech.org
+freetv:series	Disponible	freetv.com, www.freetv.com
+FreeTvMovies	Disponible	freetv.com, www.freetv.com
+FrontendMasters	Disponible	api.frontendmasters.com
+FrontendMastersCourse	Disponible	frontendmasters.com, www.frontendmasters.com
+FrontendMastersLesson	Disponible	frontendmasters.com, www.frontendmasters.com
+Funk	Disponible	funk.net, play.funk.net, www.funk.net
+Funker530	Disponible	funker530.com, www.funker530.com
+Fux	Disponible	fux.com, www.fux.com
+FuyinTV	Disponible	fuyin.tv, www.fuyin.tv
+Gab	Disponible	gab.com, www.gab.com
+Gaia	Disponible	gaia.com, www.gaia.com
+GameDevTVDashboard	Disponible	gamedev.tv, www.gamedev.tv
+GameJolt	Disponible	gamejolt.com, www.gamejolt.com
+GameJoltCommunity	Disponible	gamejolt.com, www.gamejolt.com
+GameJoltGame	Disponible	gamejolt.com, www.gamejolt.com
+GameJoltGameSoundtrack	Disponible	gamejolt.com, www.gamejolt.com
+GameJoltSearch	Disponible	gamejolt.com, www.gamejolt.com
+GameJoltUser	Disponible	gamejolt.com, www.gamejolt.com
+GameSpot	Disponible	gamespot.com, www.gamespot.com
+GameStar	Disponible	gamepro.de, gamestar.de, www.gamepro.de, www.gamestar.de
+Gaskrank	Disponible	gaskrank.tv, www.gaskrank.tv
+Gazeta	En panne	—
+GBNews	Disponible	gbnews.com, gbnews.uk, www.gbnews.com, www.gbnews.uk
+GDCVault	En panne	—
+GediDigital	Disponible	video.corrierealpi.gelocal.it, video.espresso.repubblica.it, video.gazzettadimantova.gelocal.it, video.gazzettadimodena.gelocal.it, video.huffingtonpost.it, video.ilpiccolo.gelocal.it, video.ilsecoloxix.it, video.iltirreno.gelocal.it, video.lanuovaferrara.gelocal.it, video.laprovinciapavese.gelocal.it, video.lasentinella.gelocal.it, video.lastampa.it, video.mattinopadova.gelocal.it, video.messaggeroveneto.gelocal.it, video.nuovavenezia.gelocal.it, video.repubblica.it, video.tribunatreviso.gelocal.it
+gem.cbc.ca	Disponible	gem.cbc.ca
+gem.cbc.ca:content	Disponible	gem.cbc.ca
+gem.cbc.ca:live	Disponible	gem.cbc.ca
+gem.cbc.ca:olympics	Disponible	gem.cbc.ca
+gem.cbc.ca:playlist	Disponible	gem.cbc.ca
+generic	Disponible	—
+generic:quoted-html	Disponible	—
+Genius	Disponible	genius.com, www.genius.com
+GeniusLyrics	Disponible	genius.com, www.genius.com
+Germanupa	Disponible	germanupa.de
+GetCourseRu	Disponible	academymel.getcourse.ru, academymel.online, gaismasmandalas.getcourse.io, manibeauty.getcourse.ru
+GetCourseRuPlayer	Disponible	cf-api-2.vhcdn.com, player02.getcourse.ru
+Gettr	Disponible	gettr.com, www.gettr.com
+GettrStreaming	Disponible	gettr.com, www.gettr.com
+GiantBomb	Disponible	giantbomb.com, www.giantbomb.com
+GlattvisionTV	Disponible	iptv.glattvision.ch
+GlattvisionTVLive	Disponible	iptv.glattvision.ch
+GlattvisionTVRecordings	Disponible	iptv.glattvision.ch
+Glide	Disponible	share.glide.me
+GlobalPlayerAudio	Disponible	www.globalplayer.com
+GlobalPlayerAudioEpisode	Disponible	www.globalplayer.com
+GlobalPlayerLive	Disponible	www.globalplayer.com
+GlobalPlayerLivePlaylist	Disponible	www.globalplayer.com
+GlobalPlayerVideo	Disponible	www.globalplayer.com
+Globo	Disponible	globoplay.globo.com
+GloboArticle	Disponible	g1.globo.com, ge.globo.com, gq.globo.com, gshow.globo.com, oglobo.globo.com, redeglobo.globo.com
+glomex	Disponible	video.glomex.com
+glomex:embed	Disponible	player.glomex.com
+GMANetworkVideo	Disponible	www.gmanetwork.com
+Go	Disponible	abc.com, disneynow.com, freeform.com, fxnow.fxnetworks.com, nationalgeographic.com, www.abc.com, www.disneynow.com, www.freeform.com, www.nationalgeographic.com
+GoDiscovery	Disponible	discovery.com, go.discovery.com
+GodResource	Disponible	new.godresource.com
+GodTube	En panne	—
+Golem	Disponible	video.golem.de
+goodgame:stream	Disponible	goodgame.ru
+GoogleDrive	Disponible	drive.google.com, drive.usercontent.google.com
+GoogleDrive:Folder	Disponible	drive.google.com
+GoPro	Disponible	gopro.com, www.gopro.com
+GoToStage	Disponible	gotostage.com, www.gotostage.com
+Graspop	Disponible	vod.graspop.be
+Gronkh	Disponible	gronkh.tv, www.gronkh.tv
+gronkh:feed	Disponible	gronkh.tv, www.gronkh.tv
+gronkh:vods	Disponible	gronkh.tv, www.gronkh.tv
+Groupon	Disponible	groupon.com, www.groupon.com
+Harpodeon	Disponible	harpodeon.com, www.harpodeon.com
+hbo	Disponible	hbo.com, www.hbo.com
+HearThisAt	Disponible	hearthis.at, www.hearthis.at
+Heise	Disponible	heise.de, www.heise.de
+HellPorno	Disponible	hellporno.com, hellporno.net, www.hellporno.com, www.hellporno.net
+hetklokhuis	Disponible	hetklokhuis.nl, www.hetklokhuis.nl
+hgtv.com:show	Disponible	hgtv.com, www.hgtv.com
+HGTVDe	Disponible	de.hgtv.com
+HGTVUsa	Disponible	watch.hgtv.com
+HiDive	Disponible	hidive.com, www.hidive.com
+HistoricFilms	Disponible	historicfilms.com, www.historicfilms.com
+history:player	Disponible	—
+history:topic	Disponible	history.com, www.history.com
+HitRecord	Disponible	hitrecord.org, www.hitrecord.org
+HollywoodReporter	Disponible	hollywoodreporter.com, www.hollywoodreporter.com
+HollywoodReporterPlaylist	Disponible	hollywoodreporter.com, www.hollywoodreporter.com
+Holodex	Disponible	holodex.net, staging.holodex.net, www.holodex.net
+HotNewHipHop	En panne	—
+hotstar	Disponible	hotstar.com, www.hotstar.com
+hotstar:series	Disponible	hotstar.com, www.hotstar.com
+HotStarPrefix	Disponible	—
+href.li	Disponible	href.li
+hrfernsehen	Disponible	www.hessenschau.de, www.hr-fernsehen.de
+HRTi	Disponible	hrti.hrt.hr
+HRTiPlaylist	Disponible	hrti.hrt.hr
+HSEProduct	Disponible	hse.de, www.hse.de
+HSEShow	Disponible	hse.de, www.hse.de
+html5	Disponible	—
+Huajiao	Disponible	huajiao.com, www.huajiao.com
+HuffPost	Disponible	live.huffingtonpost.com
+Hungama	Disponible	hungama.com, un.hungama.com, www.hungama.com
+HungamaAlbumPlaylist	Disponible	hungama.com, un.hungama.com, www.hungama.com
+HungamaSong	Disponible	hungama.com, un.hungama.com, www.hungama.com
+huya:live	Disponible	huya.com, www.huya.com
+huya:video	Disponible	huya.com, www.huya.com
+Hypem	Disponible	hypem.com, www.hypem.com
+Hytale	Disponible	hytale.com, www.hytale.com
+Icareus	Disponible	asahitv.fi, helsinkikanava.fi, hyvinvointitv.fi, inez.fi, permanto.fi, suite.icareus.com, videos.minifiddlers.org, www.asahitv.fi, www.helsinkikanava.fi, www.hyvinvointitv.fi, www.inez.fi, www.permanto.fi
+IdagioAlbum	Disponible	app.idagio.com
+IdagioPersonalPlaylist	Disponible	app.idagio.com
+IdagioPlaylist	Disponible	app.idagio.com
+IdagioRecording	Disponible	app.idagio.com
+IdagioTrack	Disponible	app.idagio.com
+iflix:episode	Disponible	iflix.com, www.iflix.com
+IflixSeries	Disponible	iflix.com, www.iflix.com
+ign.com	Disponible	www.ign.com, www.pcmag.com
+IGNArticle	Disponible	me.ign.com, www.ign.com
+IGNVideo	Disponible	adria.ign.com, kr.ign.com, me.ign.com
+iheartradio	Disponible	iheart.com, www.iheart.com
+iheartradio:podcast	Disponible	iheart.com, iheartpodcastnetwork.com, www.iheart.com, www.iheartpodcastnetwork.com
+IlPost	Disponible	ilpost.it, www.ilpost.it
+Iltalehti	Disponible	iltalehti.fi, www.iltalehti.fi
+imdb	Disponible	www.imdb.com
+imdb:list	Disponible	imdb.com, www.imdb.com
+Imgur	Disponible	i.imgur.com, imgur.com
+imgur:album	Disponible	imgur.com
+imgur:gallery	Disponible	imgur.com
+Ina	Disponible	ina.fr, m.ina.fr, www.ina.fr
+Inc	Disponible	inc.com, www.inc.com
+IndavideoEmbed	Disponible	embed.indavideo.hu, indavideo.hu
+InfoQ	Disponible	infoq.com, www.infoq.com
+Instagram	Disponible	instagram.com, www.instagram.com
+instagram:story	Disponible	instagram.com, www.instagram.com
+instagram:tag	Disponible	instagram.com, www.instagram.com
+instagram:user	En panne	—
+InstagramIOS	Disponible	—
+Internazionale	Disponible	internazionale.it, www.internazionale.it
+InvestigationDiscovery	Disponible	investigationdiscovery.com, www.investigationdiscovery.com
+IPrima	Disponible	cool.iprima.cz, krimi.iprima.cz, love.iprima.cz, play.iprima.cz, prima.iprima.cz, www.iprima.cz, zoom.iprima.cz
+IPrimaCNN	Disponible	cnn.iprima.cz
+iq.com	Disponible	iq.com, www.iq.com
+iq.com:album	Disponible	iq.com, www.iq.com
+iqiyi	Disponible	iqiyi.com, www.iqiyi.com, www.pps.tv, yule.iqiyi.com
+IslamChannel	Disponible	watch.islamchannel.tv
+IslamChannelSeries	Disponible	watch.islamchannel.tv
+IsraelNationalNews	Disponible	israelnationalnews.com, www.israelnationalnews.com
+ITProTV	Disponible	app.itpro.tv
+ITProTVCourse	Disponible	app.itpro.tv
+ITV	Disponible	itv.com, www.itv.com
+ITVBTCC	Disponible	itv.com, www.itv.com
+ivi	Disponible	ivi.ru, ivi.tv, www.ivi.ru, www.ivi.tv
+ivi:compilation	Disponible	ivi.ru, www.ivi.ru
+ivideon	Disponible	ivideon.com, www.ivideon.com
+Ivoox	Disponible	go.ivoox.com, ivoox.com, www.ivoox.com
+iwara	Disponible	iwara.tv, www.iwara.tv
+iwara:playlist	Disponible	iwara.tv, www.iwara.tv
+iwara:user	Disponible	iwara.tv, www.iwara.tv
+Ixigua	Disponible	ixigua.com, www.ixigua.com
+Jamendo	Disponible	jamendo.com, licensing.jamendo.com, www.jamendo.com
+JamendoAlbum	Disponible	jamendo.com, www.jamendo.com
+JeuxVideo	En panne	—
+jiosaavn:album	Disponible	jiosaavn.com, www.jiosaavn.com
+jiosaavn:artist	Disponible	jiosaavn.com, www.jiosaavn.com
+jiosaavn:playlist	Disponible	jiosaavn.com, www.jiosaavn.com
+jiosaavn:show	Disponible	jiosaavn.com, www.jiosaavn.com
+jiosaavn:show:playlist	Disponible	jiosaavn.com, www.jiosaavn.com
+jiosaavn:song	Disponible	jiosaavn.com, saavn.com, www.jiosaavn.com, www.saavn.com
+Joj	Disponible	media.joj.sk
+Jove	Disponible	jove.com, www.jove.com
+JStream	Disponible	—
+JTBC	Disponible	tv.jtbc.co.kr, vod.jtbc.co.kr
+JTBC:program	Disponible	tv.jtbc.co.kr, vod.jtbc.co.kr
+JWPlatform	Disponible	cdn.jwplayer.com, content.jwplatform.com
+Kakao	Disponible	tv.kakao.com
+Kaltura	Disponible	cdnapisec.kaltura.com, kaltura.com, www.kaltura.com
+KankaNews	En panne	—
+Karaoketv	En panne	—
+Katsomo	En panne	—
+KelbyOne	En panne	—
+Kenh14Playlist	Disponible	video.kenh14.vn
+Kenh14Video	Disponible	video.kenh14.vn
+khanacademy	Disponible	khanacademy.org, www.khanacademy.org
+khanacademy:unit	Disponible	khanacademy.org, www.khanacademy.org
+kick:clip	Disponible	kick.com, www.kick.com
+kick:clips	Disponible	kick.com, www.kick.com
+kick:live	Disponible	kick.com, www.kick.com
+kick:videos	Disponible	kick.com, www.kick.com
+kick:vod	Disponible	kick.com, www.kick.com
+Kicker	Disponible	www.kicker.de
+KickStarter	Disponible	kickstarter.com, www.kickstarter.com
+Kika	Disponible	kika.de, www.kika.de
+KikaPlaylist	Disponible	kika.de, www.kika.de
+KinoPoisk	Disponible	kinopoisk.ru, www.kinopoisk.ru
+Kommunetv	Disponible	oslo.kommunetv.no
+KompasVideo	Disponible	video.kompas.com
+KrasView	En panne	—
+KTH	Disponible	play.kth.se
+Ku6	Disponible	v.ku6.com
+KukuluLive	Disponible	live.erinn.biz
+kuwo:album	En panne	—
+kuwo:category	En panne	—
+kuwo:chart	En panne	—
+kuwo:mv	En panne	—
+kuwo:singer	En panne	—
+kuwo:song	En panne	—
+la7play.it	Disponible	la7play.it, www.la7play.it
+laracasts	Disponible	laracasts.com, www.laracasts.com
+laracasts:series	Disponible	laracasts.com, www.laracasts.com
+LastFM	Disponible	last.fm, www.last.fm
+LastFMPlaylist	Disponible	last.fm, www.last.fm
+LastFMUser	Disponible	last.fm, www.last.fm
+LaXarxaMes	Disponible	laxarxames.cat, www.laxarxames.cat
+lbry	Disponible	lbry.tv, odysee.com, www.lbry.tv, www.odysee.com
+lbry:channel	Disponible	lbry.tv, www.lbry.tv
+lbry:playlist	Disponible	odysee.com, www.odysee.com
+LCI	Disponible	lci.fr, tf1info.fr, www.lci.fr, www.tf1info.fr
+Lcp	En panne	—
+LcpPlay	En panne	—
+Le	Disponible	lesports.com, sports.le.com, www.le.com, www.lesports.com
+LearningOnScreen	Disponible	learningonscreen.ac.uk
+Lecture2Go	En panne	—
+Lecturio	Disponible	app.lecturio.com, lecturio.de, www.lecturio.de
+LecturioCourse	Disponible	app.lecturio.com
+LecturioDeCourse	Disponible	lecturio.de, www.lecturio.de
+LeFigaroVideoEmbed	Disponible	video.lefigaro.fr
+LeFigaroVideoSection	Disponible	video.lefigaro.fr
+LEGO	Disponible	lego.com, www.lego.com
+Lemonde	Disponible	lemonde.fr, redaction.actu.lemonde.fr, www.lemonde.fr
+Lenta	En panne	—
+LePlaylist	Disponible	list.le.com, tv.le.com, www.le.com
+Liability	Disponible	motherless.com, suno.com, udio.com, www.motherless.com, www.suno.com, www.udio.com
+Libsyn	Disponible	html5-player.libsyn.com
+life	Disponible	life.ru
+life:embed	Disponible	embed.life.ru
+likee	Disponible	likee.video, www.likee.video
+likee:user	Disponible	likee.video, www.likee.video
+LinkedIn	Disponible	linkedin.com, www.linkedin.com
+linkedin:events	Disponible	linkedin.com, www.linkedin.com
+linkedin:learning	Disponible	linkedin.com, www.linkedin.com
+linkedin:learning:course	Disponible	linkedin.com, www.linkedin.com
+Liputan6	Disponible	www.liputan6.com
+ListenNotes	Disponible	listennotes.com, www.listennotes.com
+LiTV	Disponible	litv.tv, www.litv.tv
+LiveJournal	En panne	—
+Livestreamfails	Disponible	livestreamfails.com, www.livestreamfails.com
+Lnk	Disponible	lnk.lt, www.lnk.lt
+loc	Disponible	loc.gov, www.loc.gov
+Locipo	Disponible	locipo.jp
+LocipoPlaylist	Disponible	locipo.jp
+Loco	Disponible	loco.com, www.loco.com
+loom	Disponible	loom.com, www.loom.com
+loom:folder	En panne	—
+LoveHomePorn	Disponible	lovehomeporn.com, www.lovehomeporn.com
+LRTRadio	Disponible	lrt.lt, www.lrt.lt
+LRTStream	Disponible	lrt.lt, www.lrt.lt
+LRTVOD	Disponible	archyvai.lrt.lt, lrt.lt, www.lrt.lt
+LSMLREmbed	Disponible	klasika.lsm.lv, latvijasradio.lsm.lv, lr1.lsm.lv, lr2.lsm.lv, lr4.lsm.lv, naba.lsm.lv, pieci.lv, radioteatris.lsm.lv
+LSMLTVEmbed	Disponible	ltv.lsm.lv
+LSMReplay	Disponible	replay.lsm.lv
+Lumni	Disponible	lumni.fr, www.lumni.fr
+maariv.co.il	Disponible	player.maariv.co.il
+MagellanTV	Disponible	magellantv.com, www.magellantv.com
+MagentaMusik	Disponible	magentamusik.de, www.magentamusik.de
+mailru	Disponible	m.my.mail.ru, my.mail.ru, videoapi.my.mail.ru
+mailru:music	Disponible	my.mail.ru
+mailru:music:search	Disponible	my.mail.ru
+MainStreaming	Disponible	859c1818ed614cc5b0047439470927b0.msvdn.net, f5842579ff984c1c98d63b8d789673eb.msvdn.net, webtools-859c1818ed614cc5b0047439470927b0.msvdn.net, webtools-e18da6642b684f8aa9ae449862783a56.msvdn.net, webtools-f5842579ff984c1c98d63b8d789673eb.msvdn.net, webtools.msvdn.net
+mangomolo:live	Disponible	—
+mangomolo:video	Disponible	player.mangomolo.com
+MangoTV	Disponible	mgtv.com, w.mgtv.com, www.mgtv.com
+ManyVids	Disponible	manyvids.com, www.manyvids.com
+MaoriTV	Disponible	maoritelevision.com, www.maoritelevision.com
+Markiza	En panne	—
+MarkizaPage	En panne	—
+massengeschmack.tv	Disponible	massengeschmack.tv, www.massengeschmack.tv
+Masters	Disponible	masters.com, www.masters.com
+MatchiTV	Disponible	matchi.tv, www.matchi.tv
+MatchTV	Disponible	matchtv.ru, video.matchtv.ru
+mave	Disponible	budem.mave.digital, ochenlichnoe.mave.digital
+mave:channel	Disponible	budem.mave.digital, geekcity.mave.digital, ochenlichnoe.mave.digital
+MBN	Disponible	mbn.co.kr, www.mbn.co.kr
+MDR	Disponible	mdr.de, www.mdr.de
+MedalTV	Disponible	medal.tv, www.medal.tv
+media.ccc.de	Disponible	media.ccc.de
+media.ccc.de:lists	Disponible	media.ccc.de
+Mediaite	Disponible	mediaite.com, www.mediaite.com
+MediaKlikk	Disponible	hirado.hu, m4sport.hu, mediaklikk.hu, www.hirado.hu, www.m4sport.hu, www.mediaklikk.hu
+Medialaan	Disponible	7sur7.be, bndestem.nl, embed.mychannels.video, gelderlander.nl, mychannels.video, www.7sur7.be, www.bndestem.nl, www.gelderlander.nl
+Mediaset	Disponible	mediasetinfinity.mediaset.it, mediasetplay.mediaset.it, static3.mediasetplay.mediaset.it, www.mediasetplay.mediaset.it
+MediasetShow	Disponible	mediasetinfinity.mediaset.it
+Mediasite	Disponible	collegerama.tudelft.nl, digitalops.sandia.gov, hitsmediaweb.h-its.org, mediasite.ntnu.no, mediasite.uib.no
+MediasiteCatalog	Disponible	events7.mediasite.com, live.libraries.psu.edu, medaudio.medicine.iu.edu, uipsyc.mediasite.com
+MediasiteNamedCatalog	Disponible	msite.misis.ru
+MediaStream	Disponible	mdstrm.com
+MediaWorksNZVOD	Disponible	vodupload-api.mediaworks.nz
+Medici	Disponible	edu.medici.tv, medici.tv, www.medici.tv
+megaphone.fm	Disponible	player.megaphone.fm
+megatvcom	Disponible	megatv.com, www.megatv.com
+megatvcom:embed	Disponible	megatv.com, www.megatv.com
+Meipai	Disponible	meipai.com, www.meipai.com
+mellowfan	Disponible	mellow-fan.com, openrec.tv, www.mellow-fan.com, www.openrec.tv
+mellowfan:capture	Disponible	mellow-fan.com, www.mellow-fan.com
+mellowfan:channel	Disponible	mellow-fan.com, www.mellow-fan.com
+mellowfan:channel:search	Disponible	mellow-fan.com, www.mellow-fan.com
+mellowfan:movie	Disponible	mellow-fan.com, www.mellow-fan.com
+mellowfan:playlist	Disponible	mellow-fan.com, www.mellow-fan.com
+MelonVOD	Disponible	vod.melon.com
+Metacritic	Disponible	metacritic.com, www.metacritic.com
+mewatch	Disponible	live.mewatch.sg, mewatch.sg, www.mewatch.sg
+MicrosoftBuild	Disponible	build.microsoft.com
+MicrosoftEmbed	Disponible	microsoft.com, www.microsoft.com
+MicrosoftLearnEpisode	Disponible	learn.microsoft.com
+MicrosoftLearnPlaylist	Disponible	learn.microsoft.com
+MicrosoftLearnSession	Disponible	learn.microsoft.com
+MicrosoftMedius	Disponible	medius.microsoft.com
+minds	Disponible	minds.com, www.minds.com
+minds:channel	Disponible	minds.com, www.minds.com
+minds:group	Disponible	minds.com, www.minds.com
+mir24.tv	Disponible	mir24.tv, www.mir24.tv
+mirrativ	Disponible	mirrativ.com, www.mirrativ.com
+mirrativ:user	Disponible	mirrativ.com, www.mirrativ.com
+MirrorCoUK	Disponible	mirror.co.uk, www.mirror.co.uk
+mixch	Disponible	mixch.tv
+mixch:archive	Disponible	mixch.tv
+mixch:movie	Disponible	mixch.tv
+mixcloud	Disponible	beta.mixcloud.com, mixcloud.com, www.mixcloud.com
+mixcloud:playlist	Disponible	mixcloud.com, www.mixcloud.com
+mixcloud:user	Disponible	mixcloud.com, www.mixcloud.com
+Mixlr	Disponible	brcountdown.mixlr.com, suncity-104-9fm.mixlr.com, www.brcountdown.mixlr.com
+MixlrRecoring	Disponible	biblewayng.mixlr.com
+MLB	Disponible	m.mlb.com, mlb.com, mlb.mlb.com, www.mlb.com
+MLBArticle	Disponible	www.mlb.com
+MLBTV	Disponible	mlb.com, www.mlb.com
+MLBVideo	Disponible	mlb.com, www.mlb.com
+MLSSoccer	Disponible	atlutd.com, austinfc.com, cfmontreal.com, chicagofirefc.com, coloradorapids.com, columbuscrew.com, dcunited.com, fccincinnati.com, fcdallas.com, houstondynamofc.com, intermiamicf.com, lafc.com, lagalaxy.com, mlssoccer.com, nashvillesc.com, newyorkredbulls.com, nycfc.com, orlandocitysc.com, philadelphiaunion.com, revolutionsoccer.net, rsl.com, sjearthquakes.com, soundersfc.com, sportingkc.com, timbers.com, torontofc.ca, whitecapsfc.com, www.atlutd.com, www.austinfc.com, www.cfmontreal.com, www.chicagofirefc.com, www.coloradorapids.com, www.columbuscrew.com, www.dcunited.com, www.fccincinnati.com, www.fcdallas.com, www.houstondynamofc.com, www.intermiamicf.com, www.lafc.com, www.lagalaxy.com, www.mlssoccer.com, www.nashvillesc.com, www.newyorkredbulls.com, www.nycfc.com, www.orlandocitysc.com, www.philadelphiaunion.com, www.revolutionsoccer.net, www.rsl.com, www.sjearthquakes.com, www.soundersfc.com, www.sportingkc.com, www.timbers.com, www.torontofc.ca, www.whitecapsfc.com
+MNetTV	Disponible	tvplus.m-net.de
+MNetTVLive	Disponible	tvplus.m-net.de
+MNetTVRecordings	Disponible	tvplus.m-net.de
+MochaVideo	Disponible	video.mocha.com.vn
+Mojevideo	Disponible	mojevideo.sk, www.mojevideo.sk
+Monstercat	Disponible	www.monstercat.com
+monstersiren	Disponible	monster-siren.hypergryph.com
+Motorsport	En panne	—
+MovieFap	Disponible	moviefap.com, www.moviefap.com
+moviepilot	Disponible	moviepilot.de, www.moviepilot.de
+MovingImage	Disponible	movingimage.nls.uk
+MSN	Disponible	msn.com, www.msn.com
+mtg	Disponible	play.tv3.lt, tv3play.ee, tv3play.tv3.ee, tvplay.lv, tvplay.skaties.lv, www.tv3play.ee, www.tvplay.lv
+mtv	Disponible	mtv.com, www.mtv.com
+MTVUutisetArticle	En panne	—
+MuenchenTV	En panne	—
+MujRozhlas	Disponible	mujrozhlas.cz, www.mujrozhlas.cz
+Murrtube	Disponible	murrtube.net
+MurrtubeUser	En panne	—
+MuseAI	Disponible	muse.ai, www.muse.ai
+MuseScore	Disponible	musescore.com, www.musescore.com
+Mux	Disponible	player.mux.com, stream.new
+Mx3	Disponible	mx3.ch, www.mx3.ch
+Mx3Neo	Disponible	neo.mx3.ch
+Mx3Volksmusik	Disponible	volksmusik.mx3.ch
+mxplayer	Disponible	mxplayer.in, www.mxplayer.in
+mxplayer:redirect	Disponible	mxplayer.in, www.mxplayer.in
+mxplayer:season	Disponible	mxplayer.in, www.mxplayer.in
+mxplayer:show	Disponible	mxplayer.in, www.mxplayer.in
+MySpace	Disponible	myspace.com
+MySpace:album	Disponible	myspace.com
+MySpass	Disponible	myspass.de, www.myspass.de
+MyVideoGe	Disponible	myvideo.ge, www.myvideo.ge
+MyVidster	Disponible	myvidster.com, www.myvidster.com
+Mzaalo	Disponible	mzaalo.com, www.mzaalo.com
+n-tv.de	Disponible	n-tv.de, www.n-tv.de
+N1Info:article	Disponible	hr.n1info.com, n1info.rs, n1info.si, nova.rs, sportklub.n1info.rs, www.n1info.rs, www.n1info.si
+N1InfoAsset	Disponible	best-vod.umn.cdn.united.cloud
+NascarClassics	Disponible	classics.nascar.com
+Nate	Disponible	tv.nate.com
+NateProgram	Disponible	tv.nate.com
+NationalGeographicTV	Disponible	nationalgeographic.com, www.nationalgeographic.com
+Naver	Disponible	tv.naver.com, tvcast.naver.com
+Naver:live	Disponible	tv.naver.com
+nba	En panne	—
+nba:channel	En panne	—
+nba:embed	En panne	—
+nba:watch	En panne	—
+nba:watch:collection	En panne	—
+nba:watch:embed	En panne	—
+NBC	Disponible	nbc.com, www.nbc.com
+NBCNews	Disponible	msnbc.com, nbcnews.com, today.com, www.msnbc.com, www.nbcnews.com, www.today.com
+nbcolympics	Disponible	www.nbcolympics.com
+nbcolympics:stream	En panne	—
+NBCSports	En panne	—
+NBCSportsStream	En panne	—
+NBCSportsVPlayer	En panne	—
+NBCStations	Disponible	nbcboston.com, nbclosangeles.com, telemundoarizona.com, www.nbcboston.com, www.nbclosangeles.com, www.telemundoarizona.com
+ndr	Disponible	ndr.de, www.ndr.de
+ndr:embed	Disponible	ndr.de, www.ndr.de
+ndr:embed:base	Disponible	www.ndr.de
+NDTV	En panne	—
+nebula:channel	Disponible	nebula.tv, www.nebula.tv
+nebula:media	Disponible	nebula.tv, www.nebula.tv
+nebula:season	Disponible	nebula.tv, www.nebula.tv
+nebula:subscriptions	Disponible	nebula.tv, www.nebula.tv
+nebula:video	Disponible	beta.nebula.tv, nebula.tv, watchnebula.com, www.nebula.tv, www.watchnebula.com
+NekoHacker	Disponible	nekohacker.com, www.nekohacker.com
+Nest	Disponible	video.nest.com
+NestClip	Disponible	video.nest.com
+NetAppCollection	Disponible	media.netapp.com
+NetAppVideo	Disponible	media.netapp.com
+netease:album	Disponible	music.163.com
+netease:djradio	Disponible	music.163.com
+netease:mv	Disponible	music.163.com
+netease:playlist	Disponible	music.163.com
+netease:program	Disponible	music.163.com
+netease:singer	Disponible	music.163.com
+netease:song	Disponible	music.163.com, y.music.163.com
+NetPlusTV	Disponible	netplus.tv, www.netplus.tv
+NetPlusTVLive	Disponible	netplus.tv, www.netplus.tv
+NetPlusTVRecordings	Disponible	netplus.tv, www.netplus.tv
+Netzkino	Disponible	netzkino.de, www.netzkino.de
+Newgrounds	Disponible	newgrounds.com, www.newgrounds.com
+Newgrounds:playlist	Disponible	newgrounds.com, www.newgrounds.com
+Newgrounds:user	Disponible	brian-beaton.newgrounds.com, burn7.newgrounds.com
+NewsPicks	Disponible	newspicks.com
+Newsy	Disponible	newsy.com, www.newsy.com
+Nexx	Disponible	api.nexx.cloud, api.nexxcdn.com, arc.nexx.cloud
+NexxEmbed	Disponible	embed.nexx.cloud
+nfb	Disponible	nfb.ca, onf.ca, www.nfb.ca, www.onf.ca
+nfb:series	Disponible	nfb.ca, onf.ca, www.nfb.ca, www.onf.ca
+NFHSNetwork	Disponible	nfhsnetwork.com, www.nfhsnetwork.com
+nfl.com	Disponible	buffalobills.com, chiefs.com, nfl.com, raiders.com, www.buffalobills.com, www.chiefs.com, www.nfl.com, www.raiders.com
+nfl.com:article	Disponible	buffalobills.com, www.buffalobills.com
+nfl.com:plus:episode	Disponible	nfl.com, www.nfl.com
+nfl.com:plus:replay	Disponible	nfl.com, www.nfl.com
+NhkForSchoolBangumi	Disponible	www2.nhk.or.jp
+NhkForSchoolProgramList	Disponible	www.nhk.or.jp
+NhkForSchoolSubject	Disponible	www.nhk.or.jp
+NhkRadioNewsPage	Disponible	www.nhk.or.jp
+NhkRadiru	Disponible	www.nhk.or.jp
+NhkRadiruLive	Disponible	www.nhk.or.jp
+NhkVod	Disponible	www3.nhk.or.jp
+NhkVodProgram	Disponible	www3.nhk.or.jp
+nhl.com	Disponible	nhl.com, wch2016.com, www.nhl.com, www.wch2016.com
+nick.com	Disponible	nick.com, www.nick.com
+niconico	Disponible	nicovideo.jp, www.nicovideo.jp
+niconico:channel	Disponible	ch.nicovideo.jp
+niconico:history	Disponible	nicovideo.jp, sp.nicovideo.jp, www.nicovideo.jp
+niconico:live	Disponible	live.nicovideo.jp
+niconico:playlist	Disponible	nicovideo.jp, www.nicovideo.jp
+niconico:series	Disponible	nico.ms, nicovideo.jp, www.nicovideo.jp
+niconico:tag	Disponible	nicovideo.jp, www.nicovideo.jp
+NiconicoChannelPlus	Disponible	nicochannel.jp
+NiconicoChannelPlus:channel:lives	Disponible	nicochannel.jp
+NiconicoChannelPlus:channel:videos	Disponible	nicochannel.jp
+NiconicoUser	Disponible	nicovideo.jp, www.nicovideo.jp
+nicovideo:search	Disponible	—
+nicovideo:search:date	Disponible	—
+nicovideo:search_url	Disponible	nicovideo.jp, www.nicovideo.jp
+NinaProtocol	Disponible	ninaprotocol.com, www.ninaprotocol.com
+Nintendo	Disponible	nintendo.com, www.nintendo.com
+Nitter	Disponible	nitter.privacy.com.de
+njoy	Disponible	n-joy.de, www.n-joy.de
+njoy:embed	Disponible	n-joy.de, www.n-joy.de
+NobelPrize	Disponible	mediaplayer.nobelprize.org, nobelprize.org, www.nobelprize.org
+NoicePodcast	Disponible	open.noice.id
+NonkTube	Disponible	nonktube.com, www.nonktube.com
+NoodleMagazine	Disponible	adult.noodlemagazine.com
+NOSNLArticle	Disponible	nos.nl
+Nova	Disponible	doma.nova.cz, fanda.nova.cz, novaplus.nova.cz, prask.nova.cz, sport.tn.nova.cz, tn.nova.cz, tv.nova.cz
+NovaEmbed	Disponible	media.cms.nova.cz, mediatn.cms.nova.cz
+NovaPlay	Disponible	play.nova.bg
+NowCanal	Disponible	nowcanal.pt, www.nowcanal.pt
+nowness	Disponible	cn.nowness.com, nowness.com, www.nowness.com
+nowness:playlist	Disponible	nowness.com, www.nowness.com
+nowness:series	Disponible	nowness.com, www.nowness.com
+Noz	En panne	—
+npo	Disponible	npo.nl, npo3.nl, npostart.nl, ntr.nl, omroepwnl.nl, www.npo.nl, www.npo3.nl, www.npostart.nl, www.ntr.nl, www.omroepwnl.nl, www.zapp.nl, zapp.nl
+npo.nl:live	Disponible	npo.nl, npostart.nl, www.npo.nl, www.npostart.nl
+npo.nl:radio	Disponible	npo.nl, www.npo.nl
+npo.nl:radio:fragment	Disponible	npo.nl, www.npo.nl
+Npr	Disponible	npr.org, www.npr.org
+NRK	Disponible	nrk.no, v8-psapi.nrk.no, www.nrk.no
+NRKPlaylist	Disponible	nrk.no, www.nrk.no
+NRKRadioPodkast	Disponible	radio.nrk.no
+NRKSkole	Disponible	nrk.no, www.nrk.no
+NRKTV	Disponible	radio.nrk.no, tv.nrk.no
+NRKTVDirekte	Disponible	radio.nrk.no, tv.nrk.no
+NRKTVEpisode	Disponible	tv.nrk.no
+NRKTVEpisodes	Disponible	tv.nrk.no
+NRKTVSeason	Disponible	radio.nrk.no, tv.nrk.no
+NRKTVSeries	Disponible	nrksuper.no, radio.nrk.no, tv.nrk.no, tv.nrksuper.no
+NRLTV	En panne	—
+nts.live	Disponible	nts.live, www.nts.live
+ntv.ru	Disponible	ntv.ru, www.ntv.ru
+NubilesPorn	Disponible	members.nubiles-porn.com
+Nuvid	Disponible	m.nuvid.com, www.nuvid.com
+NYTimes	Disponible	nytimes.com, www.nytimes.com
+NYTimesArticle	Disponible	nytimes.com, www.nytimes.com
+NYTimesCookingGuide	Disponible	cooking.nytimes.com
+NYTimesCookingRecipe	Disponible	cooking.nytimes.com
+nzherald	Disponible	nzherald.co.nz, www.nzherald.co.nz
+NZOnScreen	Disponible	www.nzonscreen.com
+NZZ	Disponible	nzz.ch, www.nzz.ch
+ocw.mit.edu	Disponible	ocw.mit.edu
+Odnoklassniki	Disponible	ok.ru, www.ok.ru
+OfTV	Disponible	of.tv, www.of.tv
+OfTVPlaylist	Disponible	of.tv, www.of.tv
+OktoberfestTV	En panne	—
+OlympicsReplay	Disponible	olympics.com, www.olympics.com
+Omnyfm	Disponible	omny.fm
+OmnyfmPlaylist	Disponible	omny.fm
+OmnyfmShow	Disponible	omny.fm
+on24	Disponible	event.on24.com
+OnDemandChinaEpisode	Disponible	www.ondemandchina.com
+OnDemandKorea	Disponible	ondemandkorea.com, www.ondemandkorea.com
+OnDemandKoreaProgram	Disponible	ondemandkorea.com, www.ondemandkorea.com
+OneFootball	Disponible	onefootball.com, www.onefootball.com
+OnePlacePodcast	Disponible	www.oneplace.com
+onet.pl	Disponible	businessinsider.com.pl, eurosport.onet.pl, film.onet.pl, moto.onet.pl, plejada.pl, www.plejada.pl
+onet.tv	Disponible	onet.tv, onet100.vod.pl, www.onet.tv
+onet.tv:channel	Disponible	onet.tv, onet100.vod.pl, www.onet.tv
+OnetMVP	Disponible	—
+onsen	Disponible	share.onsen.ag, www.onsen.ag
+Opencast	Disponible	oc-video1.ruhr-uni-bochum.de
+OpencastPlaylist	Disponible	electures.uni-muenster.de, oc-video1.ruhr-uni-bochum.de
+orf:fm4:story	Disponible	fm4.orf.at
+orf:iptv	Disponible	iptv.orf.at
+orf:on	Disponible	on.orf.at
+orf:podcast	Disponible	sound.orf.at
+orf:radio	Disponible	burgenland.orf.at, fm4.orf.at, kaernten.orf.at, noe.orf.at, oe1.orf.at, oe3.orf.at, ooe.orf.at, radiothek.orf.at, salzburg.orf.at, steiermark.orf.at, tirol.orf.at, vorarlberg.orf.at, wien.orf.at
+OsnatelTV	Disponible	tvonline.osnatel.de
+OsnatelTVLive	Disponible	tvonline.osnatel.de
+OsnatelTVRecordings	Disponible	tvonline.osnatel.de
+OutsideTV	Disponible	outsidetv.com, www.outsidetv.com
+OwnCloud	Disponible	ruhr-uni-bochum.sciebo.de
+PacktPub	Disponible	packtpub.com, subscription.packtpub.com, www.packtpub.com
+PacktPubCourse	Disponible	packtpub.com, subscription.packtpub.com, www.packtpub.com
+PalcoMP3:artist	Disponible	palcomp3.com.br, www.palcomp3.com.br
+PalcoMP3:song	Disponible	palcomp3.com, www.palcomp3.com
+PalcoMP3:video	Disponible	palcomp3.com, www.palcomp3.com
+PandaTv	Disponible	pandalive.co.kr, www.pandalive.co.kr
+Panopto	Disponible	brown.hosted.panopto.com, demo.hosted.panopto.com, howtovideos.hosted.panopto.com, na-training-1.hosted.panopto.com, ucc.cloud.panopto.eu, unisa.au.panopto.com
+PanoptoList	Disponible	demo.hosted.panopto.com, howtovideos.hosted.panopto.com
+PanoptoPlaylist	Disponible	howtovideos.hosted.panopto.com, utsa.hosted.panopto.com
+ParamountPressExpress	Disponible	paramountpressexpress.com, www.paramountpressexpress.com
+Parler	Disponible	parler.com
+parliamentlive.tv	Disponible	parliamentlive.tv, www.parliamentlive.tv
+Parlview	Disponible	aph.gov.au, www.aph.gov.au
+parti:livestream	Disponible	parti.com, www.parti.com
+parti:video	Disponible	parti.com, www.parti.com
+patreon	Disponible	patreon.com, www.patreon.com
+patreon:campaign	Disponible	patreon.com, www.patreon.com
+pbs	Disponible	player.pbs.org, watch.knpb.org, www.pbs.org, www.pbssocal.org, www.thirteen.org
+PBSKids	Disponible	pbskids.org, www.pbskids.org
+PearVideo	Disponible	pearvideo.com, www.pearvideo.com
+PeekVids	Disponible	peekvids.com, www.peekvids.com
+peer.tv	Disponible	peer.tv, www.peer.tv
+PeerTube	Disponible	framatube.org, peertube.debian.social, peertube.tv, peertube2.cpy.re, videos.john-livingston.fr, vod.ksite.de
+PeerTube:Playlist	Disponible	framatube.org, peertube.debian.social, peertube2.cpy.re
+peloton	Disponible	members.onepeloton.com
+peloton:live	Disponible	members.onepeloton.com
+PerformGroup	Disponible	player.performgroup.com
+PGATour	Disponible	pgatour.com, www.pgatour.com
+PhilharmonieDeParis	Disponible	live.philharmoniedeparis.fr, otoplayer.philharmoniedeparis.fr, philharmoniedeparis.fr
+phoenix.de	Disponible	phoenix.de, www.phoenix.de
+Photobucket	Disponible	media.photobucket.com
+PiaLive	Disponible	player.pia-live.jp
+Piapro	Disponible	piapro.jp
+picarto	Disponible	picarto.tv, www.picarto.tv
+picarto:vod	Disponible	picarto.tv, www.picarto.tv
+Piksel	Disponible	player.piksel.com, player.piksel.tech
+Pinkbike	Disponible	es.pinkbike.org, pinkbike.com, www.pinkbike.com
+Pinterest	Disponible	co.pinterest.com, pinterest.ca, pinterest.com, www.pinterest.ca, www.pinterest.com
+PinterestCollection	Disponible	pinterest.ca, www.pinterest.ca
+Piracy	Disponible	dood.to, gofile.io, thisav.com, www.dood.to, www.gofile.io, www.thisav.com
+Platzi	Disponible	courses.platzi.com, platzi.com
+PlatziCourse	Disponible	courses.platzi.com, platzi.com
+play.tv	Disponible	play.tv, www.play.tv
+player.sky.it	Disponible	—
+PlayerFm	Disponible	player.fm, www.player.fm
+PlaySuisse	Disponible	playsuisse.ch, www.playsuisse.ch
+Playtvak	En panne	—
+PlayVids	Disponible	playvids.com, www.playvids.com
+pluralsight	Disponible	app.pluralsight.com, pluralsight.com, www.pluralsight.com
+pluralsight:course	Disponible	app.pluralsight.com, pluralsight.com, www.pluralsight.com
+PlutoTV	En panne	—
+PlyrEmbed	Disponible	—
+PodbayFM	Disponible	podbay.fm
+PodbayFMChannel	Disponible	podbay.fm
+Podchaser	Disponible	podchaser.com, www.podchaser.com
+podomatic	En panne	—
+PokerGo	Disponible	pokergo.com, www.pokergo.com
+PokerGoCollection	Disponible	pokergo.com, www.pokergo.com
+PolsatGo	Disponible	polsatgo.pl, www.polsatgo.pl
+PolskieRadio	Disponible	jedynka.polskieradio.pl, radiokierowcow.pl, trojka.polskieradio.pl, www.radiokierowcow.pl
+polskieradio:audition	Disponible	jedynka.polskieradio.pl, trojka.polskieradio.pl
+polskieradio:category	Disponible	polskieradio.pl, www.polskieradio.pl
+polskieradio:legacy	Disponible	polskieradio.pl, polskieradio24.pl, www.polskieradio.pl, www.polskieradio24.pl
+polskieradio:player	Disponible	player.polskieradio.pl
+polskieradio:podcast	Disponible	podcasty.polskieradio.pl
+polskieradio:podcast:list	Disponible	podcasty.polskieradio.pl
+Popcorntimes	Disponible	popcorntimes.tv
+PopcornTV	Disponible	animemanga.popcorntv.it, cinema.popcorntv.it
+Pornbox	Disponible	pornbox.com, www.pornbox.com
+PornerBros	Disponible	m.pornerbros.com, pornerbros.com, www.pornerbros.com
+PornFlip	Disponible	pornflip.com, www.pornflip.com
+PornHub	Disponible	fr.pornhub.com, pornhub.com, pornhub.net, pornhub.org, pornhubpremium.com, thumbzilla.com, www.pornhub.com, www.pornhub.net, www.pornhub.org, www.pornhubpremium.com, www.thumbzilla.com
+PornHubPagedVideoList	Disponible	pornhub.com, www.pornhub.com
+PornHubPlaylist	Disponible	de.pornhub.com, pornhub.com, www.pornhub.com
+PornHubUser	Disponible	pornhub.com, pornhubpremium.com, www.pornhub.com, www.pornhubpremium.com
+PornHubUserVideosUpload	Disponible	pornhub.com, www.pornhub.com
+Pornotube	Disponible	pornotube.com, www.pornotube.com
+PornoVoisines	En panne	—
+PornoXO	En panne	—
+PornTop	Disponible	porntop.com, www.porntop.com
+PornTube	Disponible	m.porntube.com, porntube.com, www.porntube.com
+Pr0gramm	Disponible	pr0gramm.com
+PrankCast	Disponible	prankcast.com, www.prankcast.com
+PrankCastPost	Disponible	prankcast.com, www.prankcast.com
+PremiershipRugby	Disponible	www.premiershiprugby.com
+PressTV	Disponible	presstv.ir, www.presstv.ir
+ProjectVeritas	En panne	—
+PRXAccount	Disponible	beta.prx.org
+PRXSeries	Disponible	beta.prx.org
+prxseries:search	Disponible	—
+prxstories:search	Disponible	—
+PRXStory	Disponible	beta.prx.org, listen.prx.org
+puhutv	Disponible	puhutv.com, www.puhutv.com
+puhutv:serie	Disponible	puhutv.com, www.puhutv.com
+Pyvideo	Disponible	pyvideo.org, www.pyvideo.org
+QDance	Disponible	q-dance.com, www.q-dance.com
+QingTing	Disponible	m.qtfm.cn, qingting.fm, www.qingting.fm
+qqmusic	Disponible	y.qq.com
+qqmusic:album	Disponible	y.qq.com
+qqmusic:mv	Disponible	y.qq.com
+qqmusic:playlist	Disponible	y.qq.com
+qqmusic:singer	Disponible	y.qq.com
+qqmusic:toplist	Disponible	y.qq.com
+QuantumTV	Disponible	quantum-tv.com, www.quantum-tv.com
+QuantumTVLive	Disponible	quantum-tv.com, www.quantum-tv.com
+QuantumTVRecordings	Disponible	quantum-tv.com, www.quantum-tv.com
+R7	En panne	—
+R7Article	En panne	—
+Radiko	Disponible	radiko.jp, www.radiko.jp
+RadikoRadio	Disponible	radiko.jp, www.radiko.jp
+radio.de	En panne	—
+Radio1Be	Disponible	radio1.be
+radiocanada	Disponible	ici.radio-canada.ca
+radiocanada:audiovideo	Disponible	ici.radio-canada.ca
+radiofrance	Disponible	maison.radiofrance.fr
+RadioFranceLive	Disponible	radiofrance.fr, www.radiofrance.fr
+RadioFrancePodcast	Disponible	radiofrance.fr, www.radiofrance.fr
+RadioFranceProfile	Disponible	radiofrance.fr, www.radiofrance.fr
+RadioFranceProgramSchedule	Disponible	radiofrance.fr, www.radiofrance.fr
+RadioJavan	En panne	—
+radiokapital	Disponible	radiokapital.pl, www.radiokapital.pl
+radiokapital:show	Disponible	radiokapital.pl, www.radiokapital.pl
+RadioRadicale	Disponible	radioradicale.it, www.radioradicale.it
+RadioZetPodcast	Disponible	player.radiozet.pl
+radlive	Disponible	rad.live, www.rad.live
+radlive:channel	Disponible	rad.live, www.rad.live
+radlive:season	Disponible	rad.live, www.rad.live
+Rai	Disponible	raisport.rai.it, www.rai.it, www.raisport.rai.it
+RaiCultura	Disponible	raicultura.it, www.raicultura.it
+RaiNews	Disponible	rainews.it, www.rainews.it
+RaiPlay	Disponible	raiplay.it, www.raiplay.it
+RaiPlayLive	Disponible	raiplay.it, www.raiplay.it
+RaiPlayPlaylist	Disponible	raiplay.it, www.raiplay.it
+RaiPlaySound	Disponible	raiplaysound.it, www.raiplaysound.it
+RaiPlaySoundLive	Disponible	raiplaysound.it, www.raiplaysound.it
+RaiPlaySoundPlaylist	Disponible	raiplaysound.it, www.raiplaysound.it
+RaiSudtirol	Disponible	raibz.rai.it, raisudtirol.rai.it
+RayWenderlich	Disponible	raywenderlich.com, videos.raywenderlich.com, www.raywenderlich.com
+RayWenderlichCourse	Disponible	raywenderlich.com, www.raywenderlich.com
+RbgTum	Disponible	live.rbg.tum.de, tum.live
+RbgTumCourse	Disponible	live.rbg.tum.de, tum.live
+RbgTumNewCourse	Disponible	live.rbg.tum.de, tum.live
+RCS	Disponible	viaggi.corriere.it, video.corriere.it
+RCSEmbeds	Disponible	video.gazzanet.gazzetta.it, video.gazzetta.it, video.rcs.it
+RCSVarious	Disponible	www.amica.it, www.leitv.it, www.youreporter.it
+RCTIPlus	Disponible	www.rctiplus.com
+RCTIPlusSeries	Disponible	www.rctiplus.com
+RCTIPlusTV	Disponible	www.rctiplus.com
+RDS	En panne	—
+RedBull	Disponible	redbull.com, www.redbull.com
+RedBullEmbed	Disponible	redbull.com, www.redbull.com
+RedBullTV	Disponible	redbull.com, redbull.tv, www.redbull.com, www.redbull.tv
+RedBullTVRrnContent	Disponible	redbull.com, www.redbull.com
+Reddit	Disponible	nm.reddit.com, old.reddit.com, reddit.com, redditmedia.com, www.reddit.com, www.redditmedia.com
+RedGifs	Disponible	redgifs.com, thumbs2.redgifs.com, www.redgifs.com
+RedGifsSearch	Disponible	redgifs.com, www.redgifs.com
+RedGifsUser	Disponible	redgifs.com, www.redgifs.com
+RedTube	Disponible	embed.redtube.com, it.redtube.com, redtube.com, redtube.com.br, www.redtube.com, www.redtube.com.br
+RENTV	En panne	—
+RENTVArticle	En panne	—
+Restudy	En panne	—
+Reuters	En panne	—
+ReverbNation	Disponible	reverbnation.com, www.reverbnation.com
+RideHome	Disponible	ridehome.info, www.ridehome.info
+RinseFM	Disponible	rinse.fm, www.rinse.fm
+RinseFMArtistPlaylist	Disponible	rinse.fm, www.rinse.fm
+RockstarGames	En panne	—
+Rokfin	Disponible	rokfin.com, www.rokfin.com
+rokfin:channel	Disponible	rokfin.com, www.rokfin.com
+rokfin:search	Disponible	—
+rokfin:stack	Disponible	rokfin.com, www.rokfin.com
+RoosterTeeth	Disponible	achievementhunter.roosterteeth.com, funhaus.roosterteeth.com, roosterteeth.com, screwattack.roosterteeth.com, theknow.roosterteeth.com, www.roosterteeth.com
+RoosterTeethSeries	Disponible	roosterteeth.com, www.roosterteeth.com
+RottenTomatoes	Disponible	rottentomatoes.com, www.rottentomatoes.com
+RoyaLive	Disponible	en.roya.tv, roya.tv
+Rozhlas	Disponible	prehravac.rozhlas.cz
+RozhlasVltava	Disponible	dvojka.rozhlas.cz, wave.rozhlas.cz
+RTBF	En panne	—
+RTDocumentry	Disponible	rtd.rt.com
+RTDocumentryPlaylist	Disponible	rtd.rt.com
+rte	Disponible	rte.ie, www.rte.ie
+rte:radio	Disponible	rte.ie, www.rte.ie
+rtl.lu:article	Disponible	5minutes.rtl.lu, today.rtl.lu, www.rtl.lu
+rtl.lu:tele-vod	Disponible	rtl.lu, www.rtl.lu
+rtl.nl	Disponible	embed.rtl.nl, rtl.nl, rtlxl.nl, static.rtl.nl, www.rtl.nl, www.rtlxl.nl
+rtl2	En panne	—
+RTLLuLive	Disponible	www.rtl.lu
+RTLLuRadio	Disponible	www.rtl.lu
+Rtmp	Disponible	—
+RTNews	Disponible	rt.com, www.rt.com
+RTP	Disponible	rtp.pt, www.rtp.pt
+RTRFM	Disponible	rtrfm.com.au
+RTS	En panne	—
+RTVCKaltura	Disponible	media.rtvc.gov.co
+RTVCPlay	Disponible	rtvcplay.co, www.rtvcplay.co
+RTVCPlayEmbed	Disponible	rtvcplay.co, www.rtvcplay.co
+rtve.es:alacarta	Disponible	rtve.es, www.rtve.es
+rtve.es:audio	Disponible	rtve.es, www.rtve.es
+rtve.es:live	Disponible	rtve.es, www.rtve.es
+rtve.es:program	Disponible	rtve.es, www.rtve.es
+rtve.es:television	Disponible	rtve.es, www.rtve.es
+rtvslo.si	Disponible	365.rtvslo.si, 4d.rtvslo.si, rtvslo.si, www.rtvslo.si
+rtvslo.si:show	Disponible	365.rtvslo.si
+RudoVideo	Disponible	rudo.video
+Rule34Video	Disponible	rule34video.com, www.rule34video.com
+Rumble	Disponible	rumble.com, www.rumble.com
+RumbleChannel	Disponible	rumble.com, www.rumble.com
+RumbleEmbed	Disponible	rumble.com, www.rumble.com
+Ruptly	Disponible	ruptly.tv, www.ruptly.tv
+rutube	Disponible	rutube.ru
+rutube:channel	Disponible	rutube.ru
+rutube:embed	Disponible	rutube.ru
+rutube:movie	Disponible	—
+rutube:person	Disponible	rutube.ru
+rutube:playlist	Disponible	rutube.ru
+rutube:tags	Disponible	rutube.ru
+Ruutu	En panne	—
+Ruv	Disponible	ruv.is, www.ruv.is
+ruv.is:spila	Disponible	ruv.is, www.ruv.is
+S4C	Disponible	s4c.cymru, www.s4c.cymru
+S4CSeries	Disponible	s4c.cymru, www.s4c.cymru
+safari	Disponible	learning.oreilly.com, oreilly.com, safaribooksonline.com, www.oreilly.com, www.safaribooksonline.com
+safari:api	Disponible	safaribooksonline.com, www.safaribooksonline.com
+safari:course	Disponible	learning.oreilly.com, oreilly.com, safaribooksonline.com, techbus.safaribooksonline.com, www.oreilly.com, www.safaribooksonline.com
+Saitosan	En panne	—
+SAKTV	Disponible	saktv.ch, www.saktv.ch
+SAKTVLive	Disponible	saktv.ch, www.saktv.ch
+SAKTVRecordings	Disponible	saktv.ch, www.saktv.ch
+SaltTV	Disponible	tv.salt.ch
+SaltTVLive	Disponible	tv.salt.ch
+SaltTVRecordings	Disponible	tv.salt.ch
+SampleFocus	Disponible	samplefocus.com, www.samplefocus.com
+Sangiin	Disponible	www.webtv.sangiin.go.jp
+SangiinInstruction	Disponible	—
+Sapo	Disponible	v2.videos.sapo.pt, videos.sapo.pt
+SaucePlus	Disponible	sauceplus.com, www.sauceplus.com
+SaucePlusChannel	Disponible	sauceplus.com, www.sauceplus.com
+SBS	Disponible	sbs.com.au, www.sbs.com.au
+sbs.co.kr	Disponible	allvod.sbs.co.kr, programs.sbs.co.kr
+sbs.co.kr:allvod_program	Disponible	allvod.sbs.co.kr
+sbs.co.kr:programs_vod	Disponible	programs.sbs.co.kr
+schooltv	Disponible	schooltv.nl, www.schooltv.nl
+ScienceChannel	Disponible	sciencechannel.com, www.sciencechannel.com
+Screen9	Disponible	api.screen9.com, folkhogskolekanalen.screen9.tv, play.su.se
+Screencast	Disponible	screencast.com, www.screencast.com
+Screencastify	Disponible	app.screencastify.com, watch.screencastify.com
+ScreencastOMatic	Disponible	screencast-o-matic.com
+ScreenRec	Disponible	screenrec.com, www.screenrec.com
+ScrippsNetworks	Disponible	cookingchanneltv.com, discovery.com, diynetwork.com, foodnetwork.com, hgtv.com, travelchannel.com, www.cookingchanneltv.com, www.discovery.com, www.diynetwork.com, www.foodnetwork.com, www.hgtv.com, www.travelchannel.com
+scrippsnetworks:watch	Disponible	watch.geniuskitchen.com
+Scrolller	Disponible	scrolller.com, www.scrolller.com
+sejm	En panne	—
+Sen	Disponible	sen.com, www.sen.com
+SenalColombiaLive	En panne	—
+senate.gov	Disponible	aging.senate.gov, agriculture.senate.gov, appropriations.senate.gov, banking.senate.gov, budget.senate.gov, commerce.senate.gov, energy.senate.gov, epw.senate.gov, foreign.senate.gov, help.senate.gov, inaugural.senate.gov, intelligence.senate.gov, rules.senate.gov, sbc.senate.gov, veterans.senate.gov, www.aging.senate.gov, www.agriculture.senate.gov, www.appropriations.senate.gov, www.banking.senate.gov, www.budget.senate.gov, www.commerce.senate.gov, www.energy.senate.gov, www.epw.senate.gov, www.foreign.senate.gov, www.help.senate.gov, www.inaugural.senate.gov, www.intelligence.senate.gov, www.rules.senate.gov, www.sbc.senate.gov, www.veterans.senate.gov
+senate.gov:isvp	Disponible	senate.gov, www.senate.gov
+Servus	Disponible	pm-wissen.com, servus.com, servustv.com, www.pm-wissen.com, www.servus.com, www.servustv.com
+Sexu	En panne	—
+SeznamZpravy	Disponible	seznamzpravy.cz, www.seznamzpravy.cz
+SeznamZpravyArticle	Disponible	seznam.cz, seznamzpravy.cz, www.seznam.cz, www.seznamzpravy.cz
+Shahid	Disponible	shahid.mbc.net
+ShahidShow	Disponible	shahid.mbc.net
+SharePoint	Disponible	epam-my.sharepoint.com, greaternyace.sharepoint.com, izoobasisschool.sharepoint.com, lut-my.sharepoint.com, microsoft.sharepoint.com, uskudaredutr-my.sharepoint.com
+ShemarooMe	Disponible	shemaroome.com, www.shemaroome.com
+Shiey	Disponible	shiey.com, www.shiey.com
+showroom:live	Disponible	showroom-live.com, www.showroom-live.com
+showroom:vod	Disponible	showroom-live.com, www.showroom-live.com
+ShugiinItvLive	Disponible	shugiintv.go.jp, www.shugiintv.go.jp
+ShugiinItvLiveRoom	Disponible	shugiintv.go.jp, www.shugiintv.go.jp
+ShugiinItvVod	Disponible	shugiintv.go.jp, www.shugiintv.go.jp
+SibnetEmbed	Disponible	—
+simplecast	Disponible	api.simplecast.com, player.simplecast.com
+simplecast:episode	Disponible	the-re-bind-io-podcast.simplecast.com
+simplecast:podcast	Disponible	the-re-bind-io-podcast.simplecast.com
+Sina	Disponible	video.sina.com.cn
+Skeb	Disponible	skeb.jp
+sky.it	Disponible	sport.sky.it, tg24.sky.it
+sky:news	Disponible	news.sky.com
+sky:news:story	Disponible	news.sky.com
+sky:sports	Disponible	skysports.com, www.skysports.com
+sky:sports:news	Disponible	skysports.com, www.skysports.com
+SkylineWebcams	En panne	—
+skynewsarabia:article	En panne	—
+skynewsarabia:video	En panne	—
+SkyNewsAU	Disponible	skynews.com.au, www.skynews.com.au
+Slideshare	Disponible	slideshare.net, www.slideshare.net
+SlidesLive	Disponible	slideslive.com
+Slutload	Disponible	mobile.slutload.com, slutload.com, www.slutload.com
+smotrim	Disponible	player.smotrim.ru, smotrim.ru, www.smotrim.ru
+smotrim:audio	Disponible	player.smotrim.ru, smotrim.ru, www.smotrim.ru
+smotrim:live	Disponible	player.smotrim.ru, smotrim.ru, testplayer.vgtrk.com, www.smotrim.ru
+smotrim:playlist	Disponible	smotrim.ru
+SnapchatSpotlight	Disponible	snapchat.com, www.snapchat.com
+SoftWhiteUnderbelly	Disponible	softwhiteunderbelly.com, www.softwhiteunderbelly.com
+Sohu	Disponible	my.tv.sohu.com, tv.sohu.com
+SohuV	Disponible	tv.sohu.com
+SonyLIV	Disponible	sonyliv.com, www.sonyliv.com
+SonyLIVSeries	Disponible	sonyliv.com, www.sonyliv.com
+soop	Disponible	vod.sooplive.com
+soop:catchstory	Disponible	vod.sooplive.com
+soop:live	Disponible	play.sooplive.com
+soop:user	Disponible	sooplive.com, www.sooplive.com
+soundcloud	Disponible	api.soundcloud.com, soundcloud.com, www.soundcloud.com
+soundcloud:playlist	Disponible	api.soundcloud.com
+soundcloud:related	Disponible	soundcloud.com, www.soundcloud.com
+soundcloud:search	Disponible	—
+soundcloud:set	Disponible	soundcloud.com, www.soundcloud.com
+soundcloud:trackstation	Disponible	soundcloud.com, www.soundcloud.com
+soundcloud:user	Disponible	soundcloud.com, www.soundcloud.com
+soundcloud:user:permalink	Disponible	api.soundcloud.com
+SoundcloudEmbed	Disponible	w.soundcloud.com
+soundgasm	Disponible	soundgasm.net, www.soundgasm.net
+soundgasm:profile	Disponible	soundgasm.net, www.soundgasm.net
+southpark.cc.com	Disponible	southpark.cc.com, southparkstudios.com, www.southparkstudios.com
+southpark.cc.com:español	Disponible	southpark.cc.com
+southpark.de	Disponible	southpark.de, www.southpark.de
+southpark.lat	Disponible	southpark.lat, www.southpark.lat
+southparkstudios.co.uk	Disponible	southparkstudios.co.uk, www.southparkstudios.co.uk
+southparkstudios.com.br	Disponible	southparkstudios.com.br, www.southparkstudios.com.br
+southparkstudios.nu	Disponible	southparkstudios.nu, www.southparkstudios.nu
+SovietsCloset	Disponible	sovietscloset.com, www.sovietscloset.com
+SovietsClosetPlaylist	Disponible	sovietscloset.com, www.sovietscloset.com
+SpankBang	Disponible	m.spankbang.com, spankbang.com, www.spankbang.com
+SpankBangPlaylist	Disponible	spankbang.com, www.spankbang.com
+Spiegel	Disponible	spiegel.de, www.spiegel.de
+Sport5	Disponible	vod.sport5.co.il, www.sport5.co.il
+SportBox	En panne	—
+sporteurope	Disponible	player.sporteurope.tv, sporteurope.tv
+Spreaker	Disponible	api.spreaker.com, spreaker.com, www.spreaker.com
+SpreakerShow	Disponible	api.spreaker.com, spreaker.com, www.spreaker.com
+SproutVideo	Disponible	videos.sproutvideo.com
+sr:mediathek	Disponible	sr-mediathek.de, www.sr-mediathek.de
+SRGSSR	Disponible	—
+SRGSSRPlay	Disponible	play.swissinfo.ch, rtr.ch, rts.ch, srf.ch, www.rtr.ch, www.rts.ch, www.srf.ch
+StacommuLive	Disponible	www.stacommu.jp
+StacommuVOD	Disponible	www.stacommu.jp
+StagePlusVODConcert	Disponible	stage-plus.com, www.stage-plus.com
+startrek	Disponible	startrek.com, www.startrek.com
+startv	Disponible	startv.com.tr, www.startv.com.tr
+Steam	Disponible	store.steampowered.com
+SteamCommunity	Disponible	steamcommunity.com, www.steamcommunity.com
+SteamCommunityBroadcast	Disponible	steamcommunity.com, www.steamcommunity.com
+StoryFire	Disponible	storyfire.com, www.storyfire.com
+StoryFireSeries	Disponible	storyfire.com, www.storyfire.com
+StoryFireUser	Disponible	storyfire.com, www.storyfire.com
+Streaks	Disponible	playback.api.streaks.jp, players.streaks.jp
+Streamable	Disponible	streamable.com
+StreamCZ	Disponible	stream.cz, televizeseznam.cz, www.stream.cz, www.televizeseznam.cz
+StreetVoice	Disponible	streetvoice.com, tw.streetvoice.com, www.streetvoice.com
+Stripchat	Disponible	stripchat.com
+Studyflix	Disponible	studyflix.de, www.studyflix.de
+stv:player	Disponible	player.stv.tv
+stvr	Disponible	rtvs.sk, stvr.sk, www.rtvs.sk, www.stvr.sk
+Subsplash	Disponible	prophecywatchers.subspla.sh, subsplash.com, www.subsplash.com
+subsplash:playlist	Disponible	subsplash.com, www.subsplash.com
+Substack	Disponible	andrewzimmern.substack.com, haleynahman.substack.com, persuasion1.substack.com
+SunPorno	Disponible	embeds.sunporno.com, sunporno.com, www.sunporno.com
+sverigesradio:episode	Disponible	sverigesradio.se, www.sverigesradio.se
+sverigesradio:publication	Disponible	sverigesradio.se, www.sverigesradio.se
+svt:page	Disponible	svt.se, www.svt.se
+svt:play	Disponible	oppetarkiv.se, svt.se, svtplay.se, www.oppetarkiv.se, www.svt.se, www.svtplay.se
+svt:play:series	Disponible	svtplay.se, www.svtplay.se
+Syfy	Disponible	syfy.com, www.syfy.com
+SztvHu	Disponible	sztv.hu, www.sztv.hu
+t-online.de	En panne	—
+Tagesschau	En panne	—
+TapTapApp	Disponible	www.taptap.cn
+TapTapAppIntl	Disponible	www.taptap.io
+TapTapMoment	Disponible	www.taptap.cn
+TapTapPostIntl	Disponible	www.taptap.io
+tarangplus:episodes	Disponible	tarangplus.in, www.tarangplus.in
+tarangplus:playlist	Disponible	tarangplus.in, www.tarangplus.in
+tarangplus:video	Disponible	tarangplus.in, www.tarangplus.in
+Tass	En panne	—
+TBS	Disponible	tbs.com, tntdrama.com, trutv.com, www.tbs.com, www.tntdrama.com, www.trutv.com
+TBSJPEpisode	Disponible	cu.tbs.co.jp
+TBSJPPlaylist	Disponible	cu.tbs.co.jp
+TBSJPProgram	Disponible	cu.tbs.co.jp
+Teachable	En panne	—
+TeachableCourse	Disponible	gns3.teachable.com, v1.upskillcourses.com
+teachertube	En panne	—
+teachertube:user:collection	En panne	—
+TeachingChannel	En panne	—
+Teamcoco	Disponible	teamcoco.com, www.teamcoco.com
+TeamTreeHouse	Disponible	teamtreehouse.com, www.teamtreehouse.com
+techtv.mit.edu	Disponible	techtv.mit.edu
+TedEmbed	Disponible	embed.ted.com
+TedPlaylist	Disponible	www.ted.com
+TedSeries	Disponible	www.ted.com
+TedTalk	Disponible	www.ted.com
+Tele13	Disponible	t13.cl, www.t13.cl
+Tele5	Disponible	tele5.de, www.tele5.de
+TeleBruxelles	Disponible	bx1.be, www.bx1.be
+TelecaribePlay	Disponible	play.telecaribe.co, www.play.telecaribe.co
+Telecinco	Disponible	cuatro.com, mediaset.es, telecinco.es, www.cuatro.com, www.mediaset.es, www.telecinco.es
+Telegraaf	Disponible	telegraaf.nl, www.telegraaf.nl
+telegram:embed	Disponible	t.me
+TeleMB	En panne	—
+Telemundo	En panne	—
+TeleQuebec	Disponible	coucou.telequebec.tv, zonevideo.telequebec.tv
+TeleQuebecEmission	Disponible	bancpublic.telequebec.tv, lindicemcsween.telequebec.tv, telequebec.tv, www.telequebec.tv
+TeleQuebecLive	Disponible	zonevideo.telequebec.tv
+TeleQuebecSquat	Disponible	squat.telequebec.tv
+TeleQuebecVideo	Disponible	video.telequebec.tv
+TeleTask	En panne	—
+Telewebion	Disponible	telewebion.ir, www.telewebion.ir
+TennisTV	Disponible	tennistv.com, www.tennistv.com
+TestURL	Disponible	—
+TF1	Disponible	tf1.fr, www.tf1.fr
+TFO	En panne	—
+theatercomplextown:ppv	Disponible	theater-complex.town, www.theater-complex.town
+theatercomplextown:vod	Disponible	theater-complex.town, www.theater-complex.town
+TheChosen	Disponible	watch.thechosen.tv
+TheChosenGroup	En panne	—
+TheGuardianPodcast	Disponible	theguardian.com, www.theguardian.com
+TheGuardianPodcastPlaylist	Disponible	theguardian.com, www.theguardian.com
+TheHighWire	Disponible	thehighwire.com, www.thehighwire.com
+TheIntercept	Disponible	theintercept.com
+ThePlatform	Disponible	link.theplatform.com, player.theplatform.com
+ThePlatformFeed	Disponible	feed.theplatform.com
+TheStar	Disponible	thestar.com, www.thestar.com
+TheSun	Disponible	the-sun.com, thesun.co.uk, www.the-sun.com, www.thesun.co.uk
+TheWeatherChannel	Disponible	weather.com, www.weather.com
+ThisAmericanLife	Disponible	thisamericanlife.org, www.thisamericanlife.org
+ThisOldHouse	Disponible	thisoldhouse.com, www.thisoldhouse.com
+ThisVid	Disponible	thisvid.com, www.thisvid.com
+ThisVidMember	Disponible	thisvid.com
+ThisVidPlaylist	Disponible	thisvid.com
+ThreeSpeak	Disponible	3speak.tv, www.3speak.tv
+ThreeSpeakUser	Disponible	3speak.tv, www.3speak.tv
+TikTok	Disponible	www.tiktok.com, www.tiktokv.com
+tiktok:collection	Disponible	www.tiktok.com
+tiktok:effect	En panne	—
+tiktok:live	Disponible	m.tiktok.com, tiktok.com, www.tiktok.com
+tiktok:sound	En panne	—
+tiktok:tag	En panne	—
+tiktok:user	Disponible	tiktok.com, www.tiktok.com
+TLC	Disponible	go.tlc.com
+TMZ	Disponible	tmz.com, www.tmz.com
+TNAFlix	Disponible	tnaflix.com, www.tnaflix.com
+TNAFlixNetworkEmbed	Disponible	player.empflix.com, player.tnaflix.com
+toggle	Disponible	mewatch.sg, video.toggle.sg, www.mewatch.sg
+toggo	Disponible	toggo.de, www.toggo.de
+tokfm:audition	Disponible	audycje.tokfm.pl
+tokfm:podcast	Disponible	audycje.tokfm.pl
+ToonGoggles	Disponible	toongoggles.com, www.toongoggles.com
+tou.tv	Disponible	ici.tou.tv
+toutiao	Disponible	www.toutiao.com
+Toypics	En panne	—
+ToypicsUser	En panne	—
+TravelChannel	Disponible	watch.travelchannel.com
+TrtCocukVideo	Disponible	www.trtcocuk.net.tr
+TrtWorld	Disponible	www.trtworld.com
+TrueID	Disponible	trueid.id, trueid.ph, vn.trueid.net
+TruNews	Disponible	trunews.com, www.trunews.com
+Truth	Disponible	truthsocial.com
+ttinglive	Disponible	flextv.co.kr, www.flextv.co.kr
+Tube8	En panne	—
+TubeTuGraz	Disponible	tube.tugraz.at
+TubeTuGrazSeries	Disponible	tube.tugraz.at
+tubitv	Disponible	tubitv.com, www.tubitv.com
+tubitv:series	Disponible	tubitv.com, www.tubitv.com
+Tumblr	Disponible	afloweroutofstone.tumblr.com, bartlebyshop.tumblr.com, dominustempori.tumblr.com, fansofcolor.tumblr.com, jujanon.tumblr.com, maskofthedragon.tumblr.com, patricia-taxxon.tumblr.com, prozdvoices.tumblr.com, shieldfoss.tumblr.com, silami.tumblr.com, silverfoxstole.tumblr.com, tatianamaslanydaily.tumblr.com, www.tumblr.com
+tunein:embed	Disponible	tunein.com
+tunein:podcast	Disponible	tunein.com
+tunein:podcast:program	Disponible	tunein.com
+tunein:shortener	Disponible	tun.in
+tunein:station	Disponible	tunein.com
+tv.dfb.de	Disponible	tv.dfb.de
+TV2	Disponible	tv2.no, www.tv2.no
+TV2Article	Disponible	tv2.no, www.tv2.no
+TV2DK	Disponible	tv2east.dk, tv2fyn.dk, tv2kosmopol.dk, tv2lorry.dk, tv2nord.dk, tv2ostjylland.dk, tvmidtvest.dk, tvsyd.dk, www.tv2east.dk, www.tv2fyn.dk, www.tv2kosmopol.dk, www.tv2lorry.dk, www.tv2nord.dk, www.tv2ostjylland.dk, www.tvmidtvest.dk, www.tvsyd.dk
+TV2DKBornholmPlay	Disponible	play.tv2bornholm.dk
+tv2play.hu	Disponible	tv2play.hu, www.tv2play.hu
+tv2playseries.hu	Disponible	tv2play.hu, www.tv2play.hu
+TV4	Disponible	tv4.se, tv4play.se, www.tv4.se, www.tv4play.se
+TV5MONDE	Disponible	tv5monde.com, www.tv5monde.com
+tv5unis	Disponible	tv5unis.ca, www.tv5unis.ca
+tv5unis:video	Disponible	tv5unis.ca, www.tv5unis.ca
+tv8.it	Disponible	tv8.it, www.tv8.it
+tv8.it:live	Disponible	tv8.it, www.tv8.it
+tv8.it:playlist	Disponible	tv8.it, www.tv8.it
+TVANouvelles	Disponible	tvanouvelles.ca, www.tvanouvelles.ca
+TVANouvellesArticle	Disponible	tvanouvelles.ca, www.tvanouvelles.ca
+tvaplus	Disponible	tvaplus.ca, www.tvaplus.ca
+TVC	Disponible	tvc.ru, www.tvc.ru
+TVCArticle	Disponible	tvc.ru, www.tvc.ru
+TVer	Disponible	tver.jp, www.tver.jp
+tver:olympic	Disponible	tver.jp, www.tver.jp
+tvigle	Disponible	cloud.tvigle.ru, tvigle.ru, www.tvigle.ru
+TVIPlayer	Disponible	tviplayer.iol.pt
+TVN24	En panne	—
+tvnoe	Disponible	tvnoe.cz, www.tvnoe.cz
+TVO	Disponible	tvo.org, www.tvo.org
+tvopengr:embed	Disponible	cdn.ethnos.gr
+tvopengr:watch	Disponible	ethnos.gr, tvopen.gr, www.ethnos.gr, www.tvopen.gr
+tvp	Disponible	abc.tvp.pl, jp2.tvp.pl, krakow.tvp.pl, opole.tvp.pl, sport.tvp.pl, swipeto.pl, teleexpress.tvp.pl, tvp.info, tvp.pl, tvpparlament.pl, tvpworld.com, vod.tvp.pl, warszawa.tvp.pl, wiadomosci.tvp.pl, www.swipeto.pl, www.tvp.info, www.tvp.pl, www.tvpparlament.pl, www.tvpworld.com
+tvp:embed	Disponible	tvp.info, tvp.pl, wiadomosci.tvp.pl, www.tvp.info, www.tvp.pl
+tvp:stream	Disponible	stream.tvp.pl, tvpstream.vod.tvp.pl
+tvp:vod	Disponible	vod.tvp.pl
+tvp:vod:series	Disponible	vod.tvp.pl
+TVPlayHome	Disponible	play.tv3.ee, play.tv3.lt, tv3play.skaties.lv
+tvw	Disponible	tvw.org, www.tvw.org
+tvw:news	Disponible	tvw.org, www.tvw.org
+tvw:tvchannels	Disponible	tvw.org, www.tvw.org
+Tweakers	Disponible	tweakers.net
+TwitCasting	Disponible	twitcasting.tv, www.twitcasting.tv
+TwitCastingLive	Disponible	twitcasting.tv, www.twitcasting.tv
+TwitCastingUser	Disponible	twitcasting.tv, www.twitcasting.tv
+twitch:clips	Disponible	clips.twitch.tv, go.twitch.tv, m.twitch.tv, twitch.tv, www.twitch.tv
+twitch:collection	Disponible	twitch.tv, www.twitch.tv
+twitch:stream	Disponible	go.twitch.tv, m.twitch.tv, player.twitch.tv, twitch.tv, www.twitch.tv
+twitch:videos	Disponible	m.twitch.tv, twitch.tv, www.twitch.tv
+twitch:videos:clips	Disponible	twitch.tv, www.twitch.tv
+twitch:videos:collections	Disponible	twitch.tv, www.twitch.tv
+twitch:vod	Disponible	m.twitch.tv, player.twitch.tv, twitch.tv, www.twitch.tv
+twitter	Disponible	twitter.com, www.twitter.com, www.x.com, x.com
+twitter:amplify	Disponible	amp.twimg.com
+twitter:broadcast	Disponible	www.x.com, x.com
+twitter:card	Disponible	twitter.com, www.twitter.com
+twitter:event	Disponible	www.x.com, x.com
+twitter:shortener	Disponible	—
+twitter:spaces	Disponible	twitter.com, www.twitter.com, www.x.com, x.com
+Txxx	Disponible	hclips.com, hdzog.com, hdzog.tube, hotmovs.com, hotmovs.tube, inporn.com, privatehomeclips.com, tubepornclassic.com, txxx.com, txxx.tube, upornia.com, upornia.tube, vjav.com, vjav.tube, voyeurhit.com, voyeurhit.tube, vxxx.com, www.hclips.com, www.hdzog.com, www.hdzog.tube, www.hotmovs.com, www.hotmovs.tube, www.inporn.com, www.privatehomeclips.com, www.tubepornclassic.com, www.txxx.com, www.txxx.tube, www.upornia.com, www.upornia.tube, www.vjav.com, www.vjav.tube, www.voyeurhit.com, www.voyeurhit.tube, www.vxxx.com
+udemy	Disponible	udemy.com, wipro.udemy.com, www.udemy.com
+udemy:course	Disponible	udemy.com, wipro.udemy.com, www.udemy.com
+UDNEmbed	Disponible	video.udn.com
+UFCTV	Disponible	—
+ukcolumn	En panne	—
+UlizaPlayer	Disponible	player-api.p.uliza.jp
+UlizaPortal	Disponible	ulizaportal.jp, www.ulizaportal.jp
+umg:de	Disponible	universal-music.de, www.universal-music.de
+UnicodeBOM	Disponible	—
+Unistra	Disponible	utv.unistra.fr
+UnitedNationsWebTv	Disponible	webtv.un.org
+Unity	En panne	—
+uol.com.br	Disponible	mais.uol.com.br, noticias.band.uol.com.br, noticias.uol.com.br, player.mais.uol.com.br, tvuol.uol.com.br, videos.band.uol.com.br
+uplynk	Disponible	content.uplynk.com
+uplynk:preplay	Disponible	—
+Urort	En panne	—
+URPlay	Disponible	urplay.se, urskola.se, www.urplay.se, www.urskola.se
+USANetwork	Disponible	usanetwork.com, www.usanetwork.com
+USAToday	Disponible	usatoday.com, www.usatoday.com
+ustream	Disponible	ustream.tv, video.ibm.com, www.ustream.tv
+ustream:channel	Disponible	ustream.tv, www.ustream.tv
+ustudio	Disponible	ustudio.com, www.ustudio.com
+ustudio:embed	Disponible	app.ustudio.com
+Varzesh3	En panne	—
+Vbox7	Disponible	i49.vbox7.com, vbox7.com, www.vbox7.com
+Veo	Disponible	app.veo.co
+Vevo	Disponible	embed.vevo.com, tv.vevo.com, vevo.com, www.vevo.com
+VevoPlaylist	Disponible	vevo.com, www.vevo.com
+VGTV	En panne	—
+vh1.com	Disponible	vh1.com, www.vh1.com
+vhx:embed	Disponible	—
+vice	En panne	—
+vice:article	En panne	—
+vice:show	En panne	—
+Viddler	En panne	—
+Videa	Disponible	videa.hu, videakid.hu
+video.arnes.si	Disponible	video.arnes.si
+video.google:search	Disponible	—
+video.sky.it	Disponible	masterchef.sky.it, video.sky.it, xfactor.sky.it
+video.sky.it:live	Disponible	video.sky.it
+VideoKenPlayer	Disponible	player.videoken.com
+VideoPress	Disponible	video.wordpress.com, videopress.com
+Vidflex	Disponible	albertalacrossetv.com, figureitoutbaseball.com, jphl.vidflex.tv, myfbcgreenville.vidflex.tv, silenticetv.com, tuffhedemantv.com, video.hockeycanada.ca, videos.telusworldofscienceedmonton.ca, www.albertalacrossetv.com, www.figureitoutbaseball.com, www.silenticetv.com, www.tuffhedemantv.com
+Vidio	Disponible	vidio.com, www.vidio.com
+VidioLive	Disponible	vidio.com, www.vidio.com
+VidioPremier	Disponible	vidio.com, www.vidio.com
+VidLii	Disponible	vidlii.com, www.vidlii.com
+Vidly	Disponible	s.vid.ly, vid.ly
+vids.io	Disponible	how-to-video.vids.io
+Vidyard	Disponible	embed.vidyard.com, play.vidyard.com, salesforce.vidyard.com, share.vidyard.com, thelink.hubs.vidyard.com, vyexample03.hubs.vidyard.com
+viewlift	Disponible	chorki.com, hoichoi.tv, main.snagfilms.com, marquee.tv, monumentalsportsnetwork.com, snagfilms.com, winnersview.com, www.chorki.com, www.hoichoi.tv, www.marquee.tv, www.monumentalsportsnetwork.com, www.snagfilms.com, www.winnersview.com
+viewlift:embed	Disponible	embed.snagfilms.com, snagfilms.com, www.snagfilms.com
+ViewSource	Disponible	—
+Viidea	Disponible	videolectures.net, www.videolectures.net
+vimeo	Disponible	player.vimeo.com, vimeo.com, www.vimeo.com
+vimeo:album	Disponible	vimeo.com
+vimeo:channel	Disponible	vimeo.com
+vimeo:event	Disponible	vimeo.com, www.vimeo.com
+vimeo:group	Disponible	vimeo.com
+vimeo:likes	Disponible	vimeo.com, www.vimeo.com
+vimeo:ondemand	Disponible	vimeo.com, www.vimeo.com
+vimeo:pro	Disponible	vimeopro.com, www.vimeopro.com
+vimeo:review	Disponible	vimeo.com
+vimeo:user	Disponible	vimeo.com
+vimeo:watchlater	Disponible	vimeo.com
+ViMP	Disponible	videocampus.sachsen.de, vimp.weka-fachmedien.de, www2.univ-sba.dz
+ViMP:Playlist	Disponible	videocampus.sachsen.de, vimp.oth-regensburg.de, www.hsbi.de
+Viously	Disponible	—
+Viqeo	En panne	—
+Visir	Disponible	visir.is, www.visir.is
+Viu	Disponible	india.viu.com, www.viu.com
+viu:ott	Disponible	viu.com, www.viu.com
+viu:playlist	Disponible	www.viu.com
+ViuOTTIndonesia	Disponible	www.viu.com
+vk	Disponible	new.vk.com, vk.com, vk.ru, vksport.vkvideo.ru, vkvideo.ru
+vk:uservideos	Disponible	vk.com, vkvideo.ru
+vk:wallpost	Disponible	m.vk.com, vk.com
+VKPlay	Disponible	live.vkplay.ru, live.vkvideo.ru, vkplay.live
+VKPlayLive	Disponible	live.vkplay.ru, live.vkvideo.ru, vkplay.live
+vm.tiktok	Disponible	vm.tiktok.com, vt.tiktok.com, www.tiktok.com
+Vocaroo	Disponible	voca.ro, vocaroo.com, www.voca.ro, www.vocaroo.com
+VODPlatform	Disponible	embed.kwikmotion.com, vod-platform.net, www.vod-platform.net
+voicy	En panne	—
+voicy:channel	En panne	—
+volejtv:category	Disponible	volej.tv
+volejtv:club	Disponible	volej.tv
+volejtv:match	Disponible	volej.tv
+VoxMedia	Disponible	sbnation.com, theverge.com, vox.com, www.sbnation.com, www.theverge.com, www.vox.com
+VoxMediaVolume	Disponible	—
+vpro	Disponible	2doc.nl, tegenlicht.vpro.nl, vpro.nl, www.2doc.nl, www.vpro.nl
+vqq:series	Disponible	v.qq.com
+vqq:video	Disponible	v.qq.com
+vrsquare	Disponible	livr.jp
+vrsquare:channel	Disponible	livr.jp
+vrsquare:search	Disponible	livr.jp
+vrsquare:section	Disponible	livr.jp
+VRT	Disponible	sporza.be, vrt.be, www.sporza.be, www.vrt.be
+vrtmax	Disponible	vrt.be, www.vrt.be
+VTM	Disponible	vtm.be, www.vtm.be
+VTV	Disponible	vtv.vn, www.vtv.vn
+VTVGo	Disponible	vtvgo.vn, www.vtvgo.vn
+VTXTV	Disponible	vtxtv.ch, www.vtxtv.ch
+VTXTVLive	Disponible	vtxtv.ch, www.vtxtv.ch
+VTXTVRecordings	Disponible	vtxtv.ch, www.vtxtv.ch
+Walla	En panne	—
+WalyTV	Disponible	player.waly.tv
+WalyTVLive	Disponible	player.waly.tv
+WalyTVRecordings	Disponible	player.waly.tv
+washingtonpost	Disponible	washingtonpost.com, www.washingtonpost.com
+washingtonpost:article	Disponible	washingtonpost.com, www.washingtonpost.com
+wat.tv	Disponible	wat.tv, www.wat.tv
+WatchESPN	Disponible	espn.com, www.espn.com
+WDR	Disponible	deviceids-medp.wdr.de
+WDRElefant	Disponible	www.wdrmaus.de
+WDRPage	Disponible	kinder.wdr.de, sportschau.de, www.sportschau.de, www.wdrmaus.de, www1.wdr.de
+web.archive:youtube	Disponible	web.archive.org
+Webcamerapl	Disponible	gdansk-stare-miasto.webcamera.pl, warszawa-plac-zamkowy.webcamera.pl
+Webcaster	Disponible	bl.webcaster.pro
+WebcasterFeed	Disponible	bl.webcaster.pro
+WebOfStories	Disponible	webofstories.com, www.webofstories.com
+WebOfStoriesPlaylist	Disponible	webofstories.com, www.webofstories.com
+Weibo	Disponible	m.weibo.cn, weibo.com, www.weibo.com
+WeiboUser	Disponible	weibo.com, www.weibo.com
+WeiboVideo	Disponible	video.weibo.com, weibo.com, www.weibo.com
+WeiqiTV	En panne	—
+wetv:episode	Disponible	wetv.vip, www.wetv.vip
+WeTvSeries	Disponible	wetv.vip, www.wetv.vip
+Weverse	Disponible	weverse.io, www.weverse.io
+WeverseLive	Disponible	weverse.io, www.weverse.io
+WeverseLiveTab	Disponible	weverse.io, www.weverse.io
+WeverseMedia	Disponible	weverse.io, www.weverse.io
+WeverseMediaTab	Disponible	weverse.io, www.weverse.io
+WeverseMoment	Disponible	weverse.io, www.weverse.io
+WeVidi	Disponible	wevidi.net, www.wevidi.net
+whowatch	Disponible	whowatch.tv
+Whyp	Disponible	whyp.it, www.whyp.it
+wikimedia.org	Disponible	commons.wikimedia.org
+Wimbledon	Disponible	wimbledon.com, www.wimbledon.com
+WimTV	Disponible	platform.wim.tv
+WinSportsVideo	Disponible	www.winsports.co
+Wistia	Disponible	fast.wistia.com, fast.wistia.net
+WistiaChannel	Disponible	fast.wistia.net
+WistiaPlaylist	Disponible	fast.wistia.net
+wnl	Disponible	omroepwnl.nl, www.omroepwnl.nl
+wordpress:mb.miniAudioPlayer	Disponible	—
+wordpress:playlist	Disponible	—
+WorldStarHipHop	Disponible	m.worldstarhiphop.com, www.worldstarhiphop.com
+wppilot	Disponible	pilot.wp.pl
+wppilot:channels	Disponible	pilot.wp.pl
+wrestleuniverse:ppv	Disponible	wrestle-universe.com, www.wrestle-universe.com
+wrestleuniverse:vod	Disponible	wrestle-universe.com, www.wrestle-universe.com
+WSJ	Disponible	barrons.com, video-api.wsj.com, wsj.com, www.barrons.com, www.wsj.com
+WSJArticle	Disponible	wsj.com, www.wsj.com
+WWE	Disponible	de.wwe.com, wwe.com, www.wwe.com
+wyborcza:video	Disponible	wyborcza.pl
+WyborczaPodcast	Disponible	www.wyborcza.pl, www.wysokieobcasy.pl, wyborcza.pl, wysokieobcasy.pl
+wykop:dig	Disponible	www.wykop.pl, wykop.pl
+wykop:dig:comment	Disponible	www.wykop.pl, wykop.pl
+wykop:post	Disponible	www.wykop.pl, wykop.pl
+wykop:post:comment	Disponible	www.wykop.pl, wykop.pl
+XboxClips	Disponible	gameclips.io, www.gameclips.io, www.xboxclips.com, xboxclips.com
+XHamster	Disponible	de.xhamster.com, it.xhamster.com, m.xhamster.com, pt.xhamster.com, www.xhamster.com, www.xhamster.desi, www.xhamster.one, www.xhamster11.com, www.xhamster2.com, www.xhamster20.desi, www.xhamster26.com, www.xhday.com, www.xhvid.com, xhamster.com, xhamster.desi, xhamster.one, xhamster11.com, xhamster2.com, xhamster20.desi, xhamster26.com, xhday.com, xhvid.com
+XHamsterEmbed	Disponible	www.xhamster.com, xhamster.com
+XHamsterUser	Disponible	www.xhamster.com, www.xhday.com, www.xhvid.com, xhamster.com, xhday.com, xhvid.com
+XiaoHongShu	Disponible	www.xiaohongshu.com
+ximalaya	Disponible	m.ximalaya.com, www.ximalaya.com, ximalaya.com
+ximalaya:album	Disponible	www.ximalaya.com, ximalaya.com
+Xinpianchang	Disponible	www.xinpianchang.com, xinpianchang.com
+XMinus	En panne	—
+XNXX	Disponible	video.xnxx.com, www.xnxx.com, www.xnxx3.com
+XVideos	Disponible	de.xvideos.com, flashservice.xvideos.com, fr.xvideos.com, it.xvideos.com, static-hw.xvideos.com, www.xvideos.com, www.xvideos.es, xvideos.com, xvideos.es
+xvideos:quickies	Disponible	www.xvideos.com, xvideos.com
+XXXYMovies	Disponible	www.xxxymovies.com, xxxymovies.com
+yahoo	Disponible	es-us.noticias.yahoo.com, gma.yahoo.com, malaysia.news.yahoo.com, news.yahoo.com, sports.yahoo.com, tw.news.yahoo.com, tw.video.yahoo.com, www.yahoo.com, yahoo.com
+yahoo:japannews	Disponible	news.yahoo.co.jp
+yahoo:search	Disponible	—
+YandexDisk	Disponible	disk.360.yandex.ru, yadi.sk
+yandexmusic:album	Disponible	music.yandex.ru
+yandexmusic:artist:albums	Disponible	music.yandex.ru
+yandexmusic:artist:tracks	Disponible	music.yandex.ru
+yandexmusic:playlist	Disponible	music.yandex.ru
+yandexmusic:track	Disponible	music.yandex.com, music.yandex.ru
+YandexVideo	Disponible	frontend.vh.yandex.ru, yandex.ru
+YandexVideoPreview	Disponible	www.yandex.com, www.yandex.ru, yandex.com, yandex.ru
+YapFiles	En panne	—
+Yappy	En panne	—
+YappyProfile	Disponible	yappy.media
+yfanefa	Disponible	www.yfanefa.com, yfanefa.com
+YleAreena	Disponible	areena.yle.fi
+YouJizz	Disponible	www.youjizz.com, youjizz.com
+youku	Disponible	play.tudou.com, player.youku.com, v.youku.com
+youku:show	Disponible	list.youku.com
+YouNowChannel	Disponible	www.younow.com, younow.com
+YouNowLive	Disponible	www.younow.com, younow.com
+YouNowMoment	Disponible	www.younow.com, younow.com
+YouPorn	Disponible	www.youporn.com, youporn.com
+YouPornCategory	Disponible	www.youporn.com, youporn.com
+YouPornChannel	Disponible	www.youporn.com, youporn.com
+YouPornCollection	Disponible	www.youporn.com, youporn.com
+YouPornStar	Disponible	www.youporn.com, youporn.com
+YouPornTag	Disponible	www.youporn.com, youporn.com
+YouPornVideos	Disponible	www.youporn.com, youporn.com
+youtube	Disponible	invidio.us, music.youtube.com, redirect.invidious.io, vid.plus, www.invidio.us, www.youtube.com, www.youtubekids.com, youtube.com, youtubekids.com, zwearz.com
+youtube:clip	Disponible	www.youtube.com, youtube.com
+youtube:consent	Disponible	consent.youtube.com
+youtube:favorites	Disponible	—
+youtube:history	Disponible	—
+youtube:music:search_url	Disponible	music.youtube.com
+youtube:notif	Disponible	—
+youtube:playlist	Disponible	www.youtube.com, youtube.com
+youtube:recommended	Disponible	www.youtube.com, youtube.com
+youtube:search	Disponible	—
+youtube:search_url	Disponible	www.youtube.com, youtube.com
+youtube:shorts:pivot:audio	Disponible	www.youtube.com, youtube.com
+youtube:subscriptions	Disponible	—
+youtube:tab	Disponible	invidio.us, music.youtube.com, www.invidio.us, www.youtube.com, www.youtubekids.com, youtube.com, youtubekids.com
+youtube:truncated_id	Disponible	www.youtube.com, youtube.com
+youtube:truncated_url	Disponible	www.youtube.com, youtube.com
+youtube:user	Disponible	—
+youtube:watchlater	Disponible	—
+YoutubeLivestreamEmbed	Disponible	www.youtube.com, youtube.com
+YoutubeYtBe	Disponible	youtu.be
+Zaiko	Disponible	www.zaiko.io, zaiko.io
+ZaikoETicket	Disponible	www.zaiko.io, zaiko.io
+zan	Disponible	www.zan-live.com, zan-live.com
+Zapiks	Disponible	www.zapiks.com, www.zapiks.fr, zapiks.com, zapiks.fr
+Zattoo	Disponible	www.zattoo.com, zattoo.com
+ZattooLive	Disponible	www.zattoo.com, zattoo.com
+ZattooMovies	Disponible	www.zattoo.com, zattoo.com
+ZattooRecordings	Disponible	www.zattoo.com, zattoo.com
+zdf	Disponible	logo.de, www.logo.de, www.zdf.de, www.zdfheute.de, zdf.de, zdfheute.de
+zdf:channel	Disponible	www.zdf.de
+ZeeNews	En panne	—
+ZenPorn	Disponible	www.zenporn.com, zenporn.com
+ZetlandDKArticle	Disponible	www.zetland.dk
+Zhihu	Disponible	www.zhihu.com, zhihu.com
+zingmp3	Disponible	mp3.zing.vn, zingmp3.vn
+zingmp3:album	Disponible	mp3.zing.vn, zingmp3.vn
+zingmp3:chart-home	Disponible	zingmp3.vn
+zingmp3:chart-music-video	Disponible	zingmp3.vn
+zingmp3:hub	Disponible	zingmp3.vn
+zingmp3:liveradio	Disponible	zingmp3.vn
+zingmp3:podcast	Disponible	zingmp3.vn
+zingmp3:podcast-episode	Disponible	zingmp3.vn
+zingmp3:user	Disponible	zingmp3.vn
+zingmp3:week-chart	Disponible	zingmp3.vn
+zoom	Disponible	cityofdetroit.zoom.us, economist.zoom.us, ffgolf.zoom.us, us02web.zoom.us
+zoom:clips	Disponible	www.zoom.us, zoom.us
+Zype	Disponible	player.zype.com

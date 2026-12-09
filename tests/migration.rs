@@ -66,3 +66,18 @@ async fn maintenance_transmet_uniquement_les_formules_demandees() {
     assert!(upgrade_with(exe, &["--force".into()]).await.is_err());
     assert!(upgrade_with(exe, &["deno".into()]).await.is_err());
 }
+
+#[test]
+fn erreurs_homebrew_identifiees_sans_journal_prive() {
+    let license =
+        b"Error: You have not agreed to the Xcode license. Run sudo xcodebuild -license accept";
+    assert!(xcode_license(license));
+    assert!(brew_error(license).contains("licence de Xcode"));
+    assert!(!xcode_license(
+        b"Failed to download /private/path/license.txt"
+    ));
+    assert!(brew_error(b"Failed to download /private/path").contains("connexion"));
+    assert!(brew_error(b"another active Homebrew process has already locked").contains("occupé"));
+    assert!(brew_error(b"No space left on device").contains("disque"));
+    assert!(!brew_error(b"unknown /private/path").contains("/private/path"));
+}

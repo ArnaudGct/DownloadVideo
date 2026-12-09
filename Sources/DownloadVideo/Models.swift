@@ -51,16 +51,50 @@ struct Draft: Codable {
   var text = ""
   var rows: [String: DraftRow] = [:]
 }
+struct MediaDrop: Codable, Equatable {
+  let date: Date
+  let application: String?
+
+  var label: String {
+    guard let application else { return "Fichier déposé" }
+    return application == "Finder" ? "Déposé dans le Finder" : "Déposé dans " + application
+  }
+  var clearLabel: String { application.map { "Effacer le repère " + $0 } ?? "Effacer le repère de dépôt" }
+
+  static func name(identifier: String?, localizedName: String?) -> String? {
+    let id = identifier?.lowercased() ?? ""
+    if id.range(of: #"^com\.adobe\.premierepro(?:beta)?(?:\.[0-9]+)?$"#, options: .regularExpression) != nil {
+      return "Premiere Pro"
+    }
+    if id.range(of: #"^com\.adobe\.aftereffects(?:beta)?(?:\.application)?(?:\.[0-9]+)?$"#, options: .regularExpression) != nil {
+      return "After Effects"
+    }
+    let name = localizedName?.trimmingCharacters(in: .whitespacesAndNewlines)
+    return name?.isEmpty == false ? name : nil
+  }
+}
+
 struct Media: Codable {
   var path: String
   var fingerprint: String?
   var title: String?
+  var width: Int?
+  var height: Int?
   var duration: Double?
   var video: String?
   var audio: String?
   var sourceVideo: String?
   var videoProcessing: String?
-  var premiereDropDate: Date?
+  // Older profiles only recorded drops accepted by Premiere Pro.
+  private(set) var premiereDropDate: Date? = nil
+  private(set) var lastDrop: MediaDrop? = nil
+  var drop: MediaDrop? {
+    get { lastDrop ?? premiereDropDate.map { MediaDrop(date: $0, application: "Premiere Pro") } }
+    set {
+      lastDrop = newValue
+      premiereDropDate = nil
+    }
+  }
 
   // Match the file identity recorded by the engine before handing its URL to another app.
   var readableDragURL: URL? {
@@ -75,13 +109,23 @@ struct Media: Codable {
     }
     return url
   }
-  static func isPremiereApplication(_ identifier: String) -> Bool {
-    identifier.range(of: #"^com\.adobe\.premierepro(?:beta)?(?:\.[0-9]+)?$"#,
-      options: [.regularExpression, .caseInsensitive]) != nil
-  }
   var summary: String {
-    ([duration.map { String(format: "%.1f s", $0) }] + [video, audio].map { $0?.uppercased() })
+    [duration.map(Media.time), video.flatMap { $0.isEmpty ? nil : Options.codecName($0) },
+     Self.definition(width, height), audio?.uppercased()]
       .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+  }
+  static func definition(_ width: Int?, _ height: Int?) -> String? {
+    guard let width, let height, min(width, height) > 0 else { return nil }
+    switch min(width, height) {
+    case 2160: return "4K"
+    case 4320: return "8K"
+    case let p: return "\(p)p"
+    }
+  }
+  static func time(_ seconds: Double) -> String {
+    let n = Int(max(0, seconds.rounded()))
+    return n >= 3600 ? String(format: "%d h %02d min %02d s", n/3600, n/60%60, n%60)
+      : n >= 60 ? String(format: "%d min %02d s", n/60, n%60) : "\(n) s"
   }
 }
 struct Problem: Codable, Error, LocalizedError {
@@ -95,22 +139,29 @@ struct Problem: Codable, Error, LocalizedError {
 }
 struct ProgressInfo: Decodable {
   var title: String?
+  var duration: Double?
+  var width: Int?
+  var height: Int?
+  var creator: String?
+  var percent: Double?
   var bytes: Double?
   var total: Double?
   var estimate: Double?
   var speed: Double?
   var eta: Double?
   var fraction: Double? {
+    if let percent { return min(1, max(0, percent)) }
     guard let bytes, let goal = total ?? estimate, goal > 0 else { return nil }
     return max(0, min(1, bytes / goal))
   }
   var summary: String {
     var parts = [String]()
     if let fraction { parts.append("\(Int(fraction * 100)) %") }
+    if fraction == nil, let bytes { parts.append(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)) }
     if let speed, speed > 0 {
       parts.append(ByteCountFormatter.string(fromByteCount: Int64(speed), countStyle: .file) + "/s")
     }
-    if let eta, eta >= 0 { parts.append("\(Int(eta)) s restantes") }
+    if let eta, eta >= 0 { parts.append("Reste " + Media.time(eta)) }
     return parts.joined(separator: " · ")
   }
 }
@@ -124,6 +175,27 @@ struct Operation: Identifiable, Codable {
   var stage = "En attente"
   var result: Media?
   var error: Problem?
+  var previousError: Problem?
+  var completed: Double?
+  var date: Date? { (completed ?? created).map { Date(timeIntervalSince1970: $0 / 1000) } }
+  var dateText: String? {
+    guard let date else { return nil }
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "fr_FR")
+    formatter.dateFormat = Calendar.current.isDate(date, equalTo: Date(), toGranularity: .year)
+      ? "d MMMM 'à' HH'h'mm" : "d MMMM yyyy 'à' HH'h'mm"
+    return formatter.string(from: date)
+  }
+  func section(at now: Date, calendar: Calendar = .current) -> String {
+    if active { return "En cours" }
+    guard let date else { return "Sans date" }
+    if now.timeIntervalSince(date) < 3600 { return "Dernière heure" }
+    if calendar.isDate(date, inSameDayAs: now) { return "Aujourd’hui" }
+    let start = calendar.startOfDay(for: now)
+    if date >= calendar.date(byAdding: .day, value: -1, to: start)! { return "Hier" }
+    if date >= calendar.date(byAdding: .day, value: -6, to: start)! { return "7 derniers jours" }
+    return "Plus anciens"
+  }
   var legacy: Bool?
   var sessionOnly: Bool?
   var available: Bool?

@@ -1,6 +1,6 @@
 {
   "name": "downloadvideo",
-  "version": "1.4.0",
+  "version": "1.7.2",
   "private": true,
   "scripts": {
     "build": "bash scripts/build.sh",

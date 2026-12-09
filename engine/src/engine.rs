@@ -784,7 +784,7 @@ async fn transfer(
     let cookie_jar = session
         .map(|s| s.configure(&mut c, &media_url))
         .transpose()?;
-    c.args(["--no-simulate","--newline","--progress","--progress-delta","0.3","--progress-template",r#"download:DV {"bytes":%(progress.downloaded_bytes)j,"total":%(progress.total_bytes)j,"estimate":%(progress.total_bytes_estimate)j,"speed":%(progress.speed)j,"eta":%(progress.eta)j}"#,"--progress-template","postprocess:PP %(progress.postprocessor)s","--print",r#"before_dl:TITLE %(title)j"#,"--print",r#"after_move:FILE %(filepath)j"#,"--merge-output-format","mkv","-P"]).arg(root);
+    c.args(["--no-simulate","--newline","--progress","--progress-delta","0.3","--progress-template",r#"download:DV {"bytes":%(progress.downloaded_bytes)j,"total":%(progress.total_bytes)j,"estimate":%(progress.total_bytes_estimate)j,"speed":%(progress.speed)j,"eta":%(progress.eta)j}"#,"--progress-template","postprocess:PP %(progress.postprocessor)s","--print",r#"before_dl:META {"title":%(title)j,"duration":%(duration)j,"creator":%(uploader)j,"width":%(width)j,"height":%(height)j}"#,"--print",r#"after_move:FILE %(filepath)j"#,"--merge-output-format","mkv","-P"]).arg(root);
     c.args([
         "-o",
         "%(title).100B [%(id).40B].%(ext)s",
@@ -817,14 +817,16 @@ async fn transfer(
     let result = run(j, c, "yt-dlp", "Téléchargement", |s| {
         if let Some(s) = s.strip_prefix("FILE ") {
             input = serde_json::from_str::<String>(s).ok().map(PathBuf::from)
-        } else if let Some(s) = s.strip_prefix("TITLE ") {
+        } else if let Some(s) = s.strip_prefix("META ") {
+            let mut meta = serde_json::from_str::<Value>(s).unwrap_or_else(|_| json!({}));
             title = clip_title
                 .clone()
-                .unwrap_or_else(|| serde_json::from_str(s).unwrap_or_default());
-            phase = "Transfert";
-            event(id, phase, json!({"title":title}))
+                .unwrap_or_else(|| meta["title"].as_str().unwrap_or_default().into());
+            meta["title"] = json!(title);
+            phase = "Téléchargement";
+            event(id, phase, meta)
         } else if let Some(s) = s.strip_prefix("DV ") {
-            phase = "Transfert";
+            phase = "Téléchargement";
             if let Ok(v) = serde_json::from_str(s) {
                 event(id, phase, v)
             }
@@ -928,8 +930,18 @@ async fn transfer(
         if matches!(ext, "mp4" | "mov" | "m4a") {
             f.args(["-movflags", "+faststart"]);
         }
-        f.arg(&out);
+        f.args(["-progress", "pipe:1", "-nostats"]).arg(&out);
         f
+    };
+    let total_seconds = duration(&info);
+    let report = |stage: &'static str| {
+        move |line: &str| {
+            if let Some(us) = line.strip_prefix("out_time_us=").and_then(|v| v.parse::<f64>().ok()) {
+                if total_seconds > 0. {
+                    event(id, stage, json!({"percent":(us / 1e6 / total_seconds).clamp(0., 1.)}));
+                }
+            }
+        }
     };
     if audio_only || copy_video {
         let stage = if audio_only {
@@ -938,19 +950,19 @@ async fn transfer(
             "Copie vidéo H.264"
         };
         event(id, stage, Value::Null);
-        run(j, encode(false), "FFmpeg", stage, |_| {}).await?;
+        run(j, encode(false), "FFmpeg", stage, report(stage)).await?;
         if !audio_only {
             method = Some("H.264 copié");
         }
     } else {
         let stage = "Conversion H.264 matérielle";
         event(id, stage, Value::Null);
-        match run(j, encode(true), "FFmpeg", stage, |_| {}).await {
+        match run(j, encode(true), "FFmpeg", stage, report(stage)).await {
             Ok(()) => method = Some("H.264 matériel"),
             Err(e) if !e.stopped && e.message == "Encodeur matériel H.264 indisponible." => {
                 let stage = "Conversion H.264 logicielle";
                 event(id, stage, Value::Null);
-                run(j, encode(false), "FFmpeg", stage, |_| {}).await?;
+                run(j, encode(false), "FFmpeg", stage, report(stage)).await?;
                 method = Some("H.264 logiciel");
             }
             Err(e) => return Err(e),
@@ -960,6 +972,7 @@ async fn transfer(
     let check = probe(j, &out).await?;
     let (v, a, p) = streams(&check);
     let seconds = duration(&check);
+    let dimensions = image_size(&check);
     let valid = a == audio_codec
         && if audio_only {
             v.is_empty()
@@ -999,7 +1012,7 @@ async fn transfer(
             Ok(()) => {
                 c.published = true;
                 return Ok(
-                    json!({"path":path,"title":title,"fingerprint":fingerprint(&path),"duration":seconds,"video":v,"audio":a,"sourceVideo":if audio_only {None} else {Some(video)},"videoProcessing":method}),
+                    json!({"path":path,"title":title,"fingerprint":fingerprint(&path),"duration":seconds,"width":dimensions.map(|s| s.0),"height":dimensions.map(|s| s.1),"video":v,"audio":a,"sourceVideo":if audio_only {None} else {Some(video)},"videoProcessing":method}),
                 );
             }
             Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,

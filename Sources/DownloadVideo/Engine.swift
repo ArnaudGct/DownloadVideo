@@ -45,7 +45,10 @@ final class Engine {
         var result: T?
         var failure: Error?
         do {
-          while let chunk = try stream.read(upToCount: 16384), !chunk.isEmpty {
+          // A bounded Foundation read may wait for the full count or EOF on a pipe.
+          while true {
+            let chunk = stream.availableData
+            if chunk.isEmpty { break }
             buffer.append(chunk)
             while let newline = buffer.firstIndex(of: 10) {
               let line = Data(buffer[..<newline])

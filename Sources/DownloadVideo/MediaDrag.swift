@@ -5,8 +5,9 @@ import SwiftUI
 struct MediaDragHandle: View {
   let media: Media
   let title: String
+  let reveal: () -> Void
   let missing: () -> Void
-  let delivered: () -> Void
+  let delivered: (MediaDrop) -> Void
   @ViewState private var preview: NSImage?
 
   private static let previews: NSCache<NSString, NSImage> = {
@@ -33,9 +34,9 @@ struct MediaDragHandle: View {
     }
     .accessibilityHidden(true)
     .overlay {
-      DragSurface(media: media, title: title, preview: preview, missing: missing, delivered: delivered)
+      DragSurface(media: media, title: title, preview: preview, reveal: reveal, missing: missing, delivered: delivered)
     }
-    .help("Glisser le fichier vers Premiere Pro")
+    .help("Glisser vers une autre application ou double-cliquer pour afficher dans le Finder")
     .task(id: key) {
       let cacheKey = key as NSString
       preview = Self.previews.object(forKey: cacheKey)
@@ -57,20 +58,24 @@ private struct DragSurface: NSViewRepresentable {
   let media: Media
   let title: String
   let preview: NSImage?
+  let reveal: () -> Void
   let missing: () -> Void
-  let delivered: () -> Void
+  let delivered: (MediaDrop) -> Void
 
   final class Handle: NSView, NSDraggingSource {
     var content: DragSurface?
     private var start: NSPoint?
-    private var completion: (() -> Void)?
+    private var completion: ((MediaDrop) -> Void)?
 
     override func resetCursorRects() {
       super.resetCursorRects()
       addCursorRect(bounds, cursor: .openHand)
     }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
-    override func mouseDown(with event: NSEvent) { start = event.locationInWindow }
+    override func mouseDown(with event: NSEvent) {
+      start = event.clickCount == 2 ? nil : event.locationInWindow
+      if event.clickCount == 2 { content?.reveal() }
+    }
     override func mouseUp(with event: NSEvent) { start = nil }
 
     override func mouseDragged(with event: NSEvent) {
@@ -92,14 +97,22 @@ private struct DragSurface: NSViewRepresentable {
     func draggingSession(_ session: NSDraggingSession, endedAt point: NSPoint, operation: NSDragOperation) {
       defer { completion = nil }
       guard !operation.intersection([.copy, .link, .generic]).isEmpty else { return }
+      let drop = MediaDrop(date: Date(), application: Self.destination(at: point))
+      if let completion { Task { @MainActor in completion(drop) } }
+    }
+
+    // Resolve the window at the drop point before another app can take focus.
+    static func destination(at point: NSPoint) -> String? {
       let number = NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: 0)
       guard number > 0, let windows = CGWindowListCopyWindowInfo(.optionIncludingWindow, CGWindowID(number)) as? [[String: Any]],
         let window = windows.first(where: { ($0[kCGWindowNumber as String] as? Int) == number }),
         let pid = window[kCGWindowOwnerPID as String] as? Int32,
-        let id = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier,
-        Media.isPremiereApplication(id)
-      else { return }
-      completion?()
+        pid != ProcessInfo.processInfo.processIdentifier,
+        let app = NSRunningApplication(processIdentifier: pid),
+        app.bundleIdentifier != "com.apple.dock",
+        app.activationPolicy == .regular
+      else { return nil }
+      return MediaDrop.name(identifier: app.bundleIdentifier, localizedName: app.localizedName)
     }
   }
 
@@ -107,12 +120,12 @@ private struct DragSurface: NSViewRepresentable {
     let view = Handle()
     view.setAccessibilityElement(true)
     view.setAccessibilityRole(.image)
-    view.setAccessibilityHelp("Glisser ce fichier dans le chutier ou la timeline de Premiere Pro.")
+    view.setAccessibilityHelp("Glisser ce fichier vers une autre application.")
     return view
   }
   func updateNSView(_ view: Handle, context: Context) {
     view.content = self
     view.setAccessibilityLabel("Glisser le fichier " + title)
-    view.toolTip = "Glisser le fichier vers Premiere Pro"
+    view.toolTip = "Glisser vers une autre application ou double-cliquer pour afficher dans le Finder"
   }
 }

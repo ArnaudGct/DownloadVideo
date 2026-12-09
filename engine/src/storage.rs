@@ -32,7 +32,7 @@ pub async fn engines() -> Vec<Value> {
     list
 }
 pub async fn upgrade_packages(packages: &[String]) -> Result<bool, engine::Failure> {
-    upgrade_with("/opt/homebrew/bin/brew", packages).await
+    upgrade_with(BREW, packages).await
 }
 
 async fn upgrade_with(brew: &str, packages: &[String]) -> Result<bool, engine::Failure> {
@@ -46,34 +46,121 @@ async fn upgrade_with(brew: &str, packages: &[String]) -> Result<bool, engine::F
             "Sélection de moteurs invalide.",
         ));
     }
-    let output = tokio::process::Command::new(brew)
+    let mut command = tokio::process::Command::new(brew);
+    command.env("PATH", BREW_PATH);
+    let mut output = run_upgrade(command, packages).await?;
+    if !output.status.success() && brew == BREW && xcode_license(&output.stderr) {
+        if let Some(command) = command_line_brew() {
+            output = run_upgrade(command, packages).await?;
+        }
+    }
+    if !output.status.success() {
+        return Err(engine::fail("Mise à jour", brew_error(&output.stderr)));
+    }
+    Ok(true)
+}
+
+const BREW: &str = "/opt/homebrew/bin/brew";
+const BREW_PATH: &str = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin";
+
+async fn run_upgrade(
+    mut command: tokio::process::Command,
+    packages: &[String],
+) -> Result<std::process::Output, engine::Failure> {
+    command
         .args(["upgrade", "--formula"])
         .args(packages)
-        .env(
-            "PATH",
-            "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin",
-        )
         .env("HOMEBREW_NO_INSTALL_CLEANUP", "1")
         .env("HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK", "1")
         .stdin(std::process::Stdio::null())
         .output()
         .await
-        .map_err(|_| engine::fail("Mise à jour", "Homebrew est introuvable ou inaccessible."))?;
-    if !output.status.success() {
-        let detail = String::from_utf8_lossy(&output.stderr).to_lowercase();
-        let cause = if detail.contains("lock") {
-            "Homebrew est déjà occupé."
-        } else if detail.contains("permission") || detail.contains("writable") {
-            "Homebrew ne peut pas écrire dans son dossier."
-        } else if detail.contains("pinned") {
-            "Une formule Homebrew est épinglée."
-        } else {
-            "Homebrew n’a pas terminé la mise à jour. Vérifie la connexion et les formules installées."
-        };
-        return Err(engine::fail("Mise à jour", cause));
-    }
-    Ok(true)
+        .map_err(|_| engine::fail("Mise à jour", "Homebrew est introuvable ou inaccessible."))
 }
+
+fn xcode_license(stderr: &[u8]) -> bool {
+    let detail = String::from_utf8_lossy(stderr).to_lowercase();
+    detail.contains("not agreed to the xcode license") || detail.contains("xcodebuild -license")
+}
+
+// bin/brew filters out DEVELOPER_DIR. Only on the Xcode license error, start
+// Homebrew's own shell entry point with the standalone CLT in a clean child.
+// Never change xcode-select, accept a license, or override a brew.env policy.
+fn command_line_brew() -> Option<tokio::process::Command> {
+    const SCRIPT: &str = "/opt/homebrew/Library/Homebrew/brew.sh";
+    const CLT: &str = "/Library/Developer/CommandLineTools";
+    let home = PathBuf::from(std::env::var_os("HOME")?);
+    let config = std::env::var_os("XDG_CONFIG_HOME")
+        .or_else(|| std::env::var_os("HOMEBREW_XDG_CONFIG_HOME"))
+        .map(|dir| PathBuf::from(dir).join("homebrew"))
+        .unwrap_or_else(|| home.join(".homebrew"));
+    if !Path::new(SCRIPT).is_file()
+        || !Path::new(CLT).join("usr/bin/clang").is_file()
+        || [
+            PathBuf::from("/etc/homebrew/brew.env"),
+            PathBuf::from("/opt/homebrew/etc/homebrew/brew.env"),
+            config.join("brew.env"),
+        ]
+        .iter()
+        .any(|file| file.try_exists().unwrap_or(true))
+    {
+        return None;
+    }
+    let mut command = tokio::process::Command::new("/bin/bash");
+    command.args(["-p", SCRIPT]).env_clear();
+    for key in [
+        "USER",
+        "LOGNAME",
+        "SHELL",
+        "http_proxy",
+        "https_proxy",
+        "no_proxy",
+        "HTTPS_PROXY",
+        "ALL_PROXY",
+        "all_proxy",
+    ] {
+        if let Some(value) = std::env::var_os(key) {
+            command.env(key, value);
+        }
+    }
+    command
+        .env("HOME", home)
+        .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
+        .env("DEVELOPER_DIR", CLT)
+        .env("HOMEBREW_PATH", BREW_PATH)
+        .env("HOMEBREW_PREFIX", "/opt/homebrew")
+        .env("HOMEBREW_REPOSITORY", "/opt/homebrew")
+        .env("HOMEBREW_LIBRARY", "/opt/homebrew/Library")
+        .env("HOMEBREW_BREW_FILE", BREW)
+        .env("HOMEBREW_USER_CONFIG_HOME", config)
+        // Avoid recursive bin/brew calls while keeping signed package data current.
+        .env("HOMEBREW_NO_AUTO_UPDATE", "1")
+        .env("HOMEBREW_FORCE_API_AUTO_UPDATE", "1")
+        .env("HOMEBREW_API_AUTO_UPDATE_SECS", "1");
+    Some(command)
+}
+
+fn brew_error(stderr: &[u8]) -> &'static str {
+    let detail = String::from_utf8_lossy(stderr).to_lowercase();
+    if xcode_license(stderr) {
+        "La licence de Xcode bloque Homebrew. Ouvre Xcode pour consulter la licence, puis réessaie."
+    } else if detail.contains("command line tools") {
+        "Vérifie les outils en ligne de commande Apple dans Réglages Système → Mise à jour de logiciels."
+    } else if detail.contains("already locked") || detail.contains("another active homebrew") {
+        "Homebrew est déjà occupé. Réessaie à la fin de l’autre opération."
+    } else if detail.contains("permission") || detail.contains("not writable") {
+        "Homebrew ne peut pas écrire dans son dossier."
+    } else if detail.contains("pinned") {
+        "Une formule Homebrew est épinglée."
+    } else if detail.contains("no space left") {
+        "L’espace disque disponible est insuffisant pour la mise à jour."
+    } else if detail.contains("failed to download") || detail.contains("could not resolve") {
+        "Homebrew n’a pas pu télécharger les fichiers. Vérifie la connexion puis réessaie."
+    } else {
+        "Homebrew n’a pas terminé la mise à jour. Vérifie les formules installées avec brew doctor."
+    }
+}
+
 fn legacy_dbs(root: &Path, depth: u8, found: &mut Vec<PathBuf>) {
     if depth == 0 {
         return;

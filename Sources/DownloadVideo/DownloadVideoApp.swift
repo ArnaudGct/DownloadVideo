@@ -23,7 +23,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     workspace.onMovesFinished = { sender.reply(toApplicationShouldTerminate: true) }
     return .terminateLater
   }
-  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+    workspace?.operations.contains(where: \.active) != true && workspace?.widgetVisible != true
+  }
+  func applicationWillTerminate(_ notification: Notification) { workspace?.shutdown() }
 }
 
 @main
@@ -44,9 +47,6 @@ struct DownloadVideoApp: App {
         .modifier(UpdatePrompt(updates: updates))
         .environment(\.locale, Locale(identifier: "fr"))
         .tint(Studio.primary)
-        .onReceive(
-          NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)
-        ) { _ in model.shutdown() }
     }
     .defaultSize(width: 930, height: 625)
     .windowResizability(.contentMinSize)

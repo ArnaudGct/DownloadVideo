@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import SwiftUI
 
 @MainActor
@@ -7,6 +8,7 @@ final class Workspace: ObservableObject {
   @Published var draft = Draft()
   @Published var operations = [Operation]()
   @Published var progress = [String: ProgressInfo]()
+  @Published var transferDetails = [String: String]()
   @Published var metadata = ""
   @Published private(set) var youtubePause: YouTubePause?
   private var resumeTimer: Task<Void, Never>?
@@ -15,7 +17,15 @@ final class Workspace: ObservableObject {
   var onMovesFinished: (() -> Void)?
   @Published var notice: String?
   @Published var ready = false
-  @Published var clipKey = ""
+  let clipCredential = ClipCredential()
+  @Published var widgetSettings = WidgetSettings() {
+    didSet {
+      widgetSettings.save()
+      widget.settingsChanged()
+    }
+  }
+  var widgetVisible: Bool { widget.isVisible }
+  func resetWidgetPosition() { widget.resetPosition() }
   @Published var formulaUpdates = [FormulaUpdate]()
   @Published var engineUpdateMessage = ""
   @Published private(set) var checkingEngines = false
@@ -27,6 +37,13 @@ final class Workspace: ObservableObject {
       && !pendingFormulas.isEmpty
   }
   private let engine = Engine()
+  private lazy var dock = DockActivity(frame: NSRect(x: 0, y: 0, width: 128, height: 128))
+  private lazy var widget = CompletionPanel()
+  private func updateDock() {
+    let fractions = running.compactMap { progress[$0]?.fraction }
+    dock.update(count: running.count + queue.count, progress: fractions.isEmpty ? nil :
+      fractions.reduce(0, +) / Double(running.count))
+  }
   private var running = Set<String>(), stopping = Set<String>(), queue = [String]()
   private var analysis: Task<Void, Never>?, analysisID: String?, analyzedTitle = ""
   private var closing = false, loading = false
@@ -39,7 +56,9 @@ final class Workspace: ObservableObject {
   var links: [String] { SourceLinks.parse(draft.text) }
   var selected: [String] { links.filter { draft.rows[$0]?.selected != false } }
   var recent: [Operation] {
-    operations.filter(\.active) + operations.filter { !$0.active }.prefix(4)
+    operations.filter(\.active) + operations.filter { !$0.active }.sorted {
+      ($0.completed ?? $0.created ?? 0) > ($1.completed ?? $1.created ?? 0)
+    }.prefix(4)
   }
 
   func load() async {
@@ -69,6 +88,8 @@ final class Workspace: ObservableObject {
         operations[i].stage = "Interrompu à la fermeture"
       }
       ready = true
+      DistributedNotificationCenter.default().addObserver(self, selector: #selector(browserRequest(_:)),
+        name: BrowserBridge.notification, object: nil, suspensionBehavior: .deliverImmediately)
       scheduleYouTubeResume()
       pump()
       updateDraft(draft.text)
@@ -120,7 +141,7 @@ final class Workspace: ObservableObject {
           let duration: Double?
         }
         let info = try await engine.request(
-          Metadata.self, ["action": "analyze", "url": url, "key": clipKey], id: id)
+          Metadata.self, ["action": "analyze", "url": url, "key": try clipCredential.key(for: url)], id: id)
         guard analysisID == id else { return }
         if info.requiresAccount == true {
           if let browser = YouTubeBrowser(rawValue: preferences.youtubeBrowser ?? "") {
@@ -131,7 +152,7 @@ final class Workspace: ObservableObject {
           return
         }
         analyzedTitle = info.title ?? ""
-        metadata = [info.title, info.creator, info.duration.map { "\(Int($0)) s" }].compactMap {
+        metadata = [info.title, info.creator, info.duration.map(Media.time)].compactMap {
           $0
         }.joined(separator: " · ")
       } catch {
@@ -169,6 +190,19 @@ final class Workspace: ObservableObject {
     }
     save()
   }
+  func enqueueVideo(_ url: String) -> Bool {
+    guard ready, !closing, !upgradingEngines else { return false }
+    if operations.contains(where: { $0.active && $0.url == url }) { return true }
+    var options = preferences.options.forDownload
+    options.mode = "edit"
+    let entry = Operation(url: url, directory: preferences.directory, options: options,
+      sessionOnly: !preferences.keep)
+    operations.insert(entry, at: 0)
+    queue.append(entry.id)
+    save()
+    pump()
+    return true
+  }
   func launch() {
     guard ready, !closing, !upgradingEngines, !selected.isEmpty else { return }
     let title = links.count == 1 ? analyzedTitle : ""
@@ -188,6 +222,7 @@ final class Workspace: ObservableObject {
   func retry(_ id: String, url: String? = nil, directory: String? = nil, options: Options? = nil) {
     guard !upgradingEngines, let i = index(id), !operations[i].active,
       !isMoving(operations[i]) else { return }
+    let previous = url == nil || url == operations[i].url ? operations[i].error : nil
     if let url {
       operations[i].url = url
       operations[i].title = ""
@@ -197,9 +232,15 @@ final class Workspace: ObservableObject {
     operations[i].sessionOnly = !preferences.keep
     operations[i].state = "waiting"
     operations[i].stage = "En attente"
+    operations[i].previousError = previous
+    operations[i].created = Date().timeIntervalSince1970 * 1000
+    operations[i].completed = nil
     operations[i].error = nil
     operations[i].result = nil
     operations[i].available = nil
+    widget.dismiss(id)
+    let retried = operations.remove(at: i)
+    operations.insert(retried, at: 0)
     queue.append(id)
     save()
     pump()
@@ -251,6 +292,7 @@ final class Workspace: ObservableObject {
       started = true
       Task { await execute(entry) }
     }
+    updateDock()
     if started { save() }
   }
   private func execute(_ entry: Operation) async {
@@ -259,6 +301,7 @@ final class Workspace: ObservableObject {
       running.remove(id)
       stopping.remove(id)
       progress[id] = nil
+      transferDetails[id] = nil
       save()
       pump()
     }
@@ -271,7 +314,7 @@ final class Workspace: ObservableObject {
         Media.self,
         [
           "action": "download", "id": id, "url": entry.url, "directory": entry.directory,
-          "options": options, "key": clipKey,
+          "options": options, "key": try clipCredential.key(for: entry.url),
         ].merging(preferences.youtubeSession) { _, value in value }, id: id
       ) { [weak self] event in
         guard let self, let i = self.index(id), self.operations[i].state == "running" else {
@@ -279,14 +322,21 @@ final class Workspace: ObservableObject {
         }
         self.operations[i].stage = event.stage
         self.progress[id] = event.info
-        if let title = event.info?.title { self.operations[i].title = title }
+        self.updateDock()
+        if let info = event.info, let title = info.title, !title.isEmpty {
+          self.operations[i].title = title
+          self.transferDetails[id] = [info.creator, info.duration.map(Media.time),
+            Media.definition(info.width, info.height)].compactMap { $0 }.joined(separator: " · ")
+        }
       }
       guard let i = index(id) else { return }
+      operations[i].completed = Date().timeIntervalSince1970 * 1000
       operations[i].result = media
       operations[i].available = true
       operations[i].state = "done"
       operations[i].stage = "Fichier disponible"
       if let title = media.title, !title.isEmpty { operations[i].title = title }
+      if !closing { widget.show(id, in: self) }
     } catch {
       guard let i = index(id) else { return }
       let problem = error as? Problem ?? Problem(message: error.localizedDescription)
@@ -307,6 +357,7 @@ final class Workspace: ObservableObject {
     guard let i = index(entry.id) else { return }
     if entry.state == "waiting" {
       queue.removeAll { $0 == entry.id }
+      updateDock()
       operations[i].state = "stopped"
       save()
     } else {
@@ -336,11 +387,26 @@ final class Workspace: ObservableObject {
       }
     } catch { notice = error.localizedDescription }
   }
-  func setPremiereDrop(_ date: Date?, for id: String, media: Media) {
+  // Read only visible, available older files. Never infer resolution from the requested cap.
+  func fillDetails(_ op: Operation) async {
+    guard let media = op.result, media.width == nil, op.available == true,
+      op.options.mode != "audio", let url = media.readableDragURL else { return }
+    let asset = AVURLAsset(url: url)
+    guard let track = try? await asset.loadTracks(withMediaType: .video).first,
+      let size = try? await track.load(.naturalSize), size.width > 0, size.height > 0 else { return }
+    let seconds = try? await asset.load(.duration).seconds
+    guard !Task.isCancelled, let i = index(op.id), operations[i].result?.path == media.path,
+      operations[i].result?.fingerprint == media.fingerprint else { return }
+    operations[i].result?.width = Int(size.width)
+    operations[i].result?.height = Int(size.height)
+    if let seconds, seconds.isFinite, seconds > 0 { operations[i].result?.duration = seconds }
+  }
+  func setDrop(_ drop: MediaDrop?, for id: String, media: Media) {
     guard let i = index(id), operations[i].state == "done",
       operations[i].result?.path == media.path, operations[i].result?.fingerprint == media.fingerprint
     else { return }
-    operations[i].result?.premiereDropDate = date
+    operations[i].result?.drop = drop
+    if drop != nil && widgetSettings.hideAfterDrop { widget.dismiss(id) }
     save()
   }
 
@@ -372,8 +438,10 @@ final class Workspace: ObservableObject {
     guard !closing, let i = index(op.id), operations[i].state == "done",
       let media = operations[i].result, !movingPaths.contains(media.path) else { return }
     guard let source = media.readableDragURL else { missingDragFile(op.id, media: media); return }
-    let message = media.premiereDropDate == nil ? source.lastPathComponent :
-      "\(source.lastPathComponent)\nSi Premiere Pro signale ce média hors ligne, relie-le à son nouvel emplacement."
+    var message = source.lastPathComponent
+    if let drop = media.drop {
+      message += "\n" + drop.label + ". Si le média apparaît hors ligne après le déplacement, relie-le à son nouvel emplacement."
+    }
     guard let folder = chooseFolder(source.deletingLastPathComponent().path,
       title: "Modifier l’emplacement", prompt: "Déplacer", message: message),
       movingPaths.insert(media.path).inserted else { return }
@@ -411,12 +479,14 @@ final class Workspace: ObservableObject {
     return panel.runModal() == .OK ? panel.url?.path : nil
   }
   func clear() {
+    widget.dismissAll()
     operations.removeAll { !$0.active }
     save()
   }
   func setKeep(_ value: Bool) {
     preferences.keep = value
     if !value {
+      widget.dismissAll()
       operations.removeAll { !$0.active }
       for i in operations.indices { operations[i].sessionOnly = true }
     }
@@ -465,10 +535,15 @@ final class Workspace: ObservableObject {
     do {
       _ = try await engine.request(Bool.self, ["action": "upgradeEngines", "packages": packages])
       await refreshEngineCatalog()
+      let remaining = pendingFormulas.filter { packages.contains($0) }
+      if !remaining.isEmpty {
+        engineUpdateMessage = "Homebrew n’a pas encore installé la version annoncée pour "
+          + remaining.joined(separator: ", ") + ". Réessaie après l’actualisation de son catalogue."
+      }
     } catch {
       let message = error.localizedDescription
       await refreshEngineCatalog()
-      engineUpdateMessage = message + " " + engineUpdateMessage
+      engineUpdateMessage = message
     }
   }
   func oldProfile() async -> OldProfile? {
@@ -502,7 +577,7 @@ final class Workspace: ObservableObject {
             directory: old.outputDir ?? preferences.directory,
             options: opts, state: done ? "done" : (old.state == "error" ? "error" : "interrupted"),
             stage: "Ancien téléchargement",
-            result: done ? old.outputPath.map { Media(path: $0) } : nil, legacy: true))
+            result: done ? old.outputPath.map { Media(path: $0) } : nil, legacy: true, created: nil))
       }
     }
     save()
